@@ -7,7 +7,7 @@
     <ul>
       <li><%= link_to @collection.title, gobierto_cms_pages_path(@collection.slug) %></a>
         <ul>
-          <%= render partial: "gobierto_cms/shared/page", collection: @pages, cached: true %>
+          <%= render partial: "gobierto_cms/shared/page", collection: @pages, cached: ->(page) { [page, I18n.locale] } %>
         </ul>
       </li>
     </ul>

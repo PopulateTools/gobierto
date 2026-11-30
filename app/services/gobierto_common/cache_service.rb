@@ -18,10 +18,6 @@ module GobiertoCommon
       Rails.cache.delete(prefixed(name), options)
     end
 
-    def delete_including(name)
-      Rails.cache.delete_matched(clear_match_middle(prefixed(name)))
-    end
-
     def cache_prefix
       @cache_prefix ||= "#{gobierto_module.cache_base_key}#{site.id}"
     end

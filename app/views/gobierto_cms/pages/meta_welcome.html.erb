@@ -1,4 +1,6 @@
-<% cache_service_fragment(["gobierto_cms/pages/meta_welcome", I18n.locale]) do %>
+<%# Pages and sections touch the site, so any CMS change gives every locale a new key. %>
+<%# The expiry covers changes that don't touch the site, such as restoring an archived page. %>
+<% cache_service_fragment(["gobierto_cms/pages/meta_welcome", I18n.locale, current_site.cache_key_with_version], expires_in: 1.hour) do %>
   <% title(@page.title) %>
   <% description(truncate(strip_tags(@page.body), length: 100)) %>
 

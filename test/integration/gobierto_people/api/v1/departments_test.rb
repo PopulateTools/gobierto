@@ -153,6 +153,46 @@ module GobiertoPeople
           end
         end
 
+        def count_departments_queries(&block)
+          count = 0
+          callback = ->(_name, _start, _finish, _id, payload) { count += 1 if payload[:sql].include?("custom_events_count") }
+          ActiveSupport::Notifications.subscribed(callback, "sql.active_record", &block)
+          count
+        end
+
+        def test_departments_index_reuses_the_cached_response_of_the_same_request
+          with_current_site(madrid) do
+            queries = count_departments_queries do
+              2.times { get gobierto_people_api_v1_departments_path(start_date: FAR_PAST) }
+            end
+
+            assert_response :success
+            assert_equal 1, queries
+          end
+        end
+
+        def test_departments_index_caches_each_combination_of_parameters_separately
+          with_current_site(madrid) do
+            get gobierto_people_api_v1_departments_path(start_date: FAR_PAST)
+            all_departments = JSON.parse(response.body)
+            get gobierto_people_api_v1_departments_path(start_date: FAR_PAST, limit: 1)
+
+            assert_operator all_departments.size, :>, 1
+            assert_equal all_departments.first(1), JSON.parse(response.body)
+          end
+        end
+
+        def test_departments_index_recomputes_the_response_once_the_cache_expires
+          with_current_site(madrid) do
+            queries = count_departments_queries do
+              get gobierto_people_api_v1_departments_path(start_date: FAR_PAST)
+              Timecop.travel(61.minutes.from_now) { get gobierto_people_api_v1_departments_path(start_date: FAR_PAST) }
+            end
+
+            assert_equal 2, queries
+          end
+        end
+
       end
     end
   end

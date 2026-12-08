@@ -143,6 +143,20 @@ module GobiertoPeople
           end
         end
 
+        def test_departments_index_groups_the_history_of_a_department_by_month
+          ::GobiertoCalendars::Event.destroy_all
+          create_event(person: richard, starts_at: "16-01-2000")
+          create_event(person: richard, starts_at: "16-02-2000")
+
+          with_current_site(madrid) do
+            get gobierto_people_api_v1_departments_path, params: { include_history: true }
+
+            tourism_department_data = JSON.parse(response.body).detect { |item| item["key"] == tourism_department.short_name }
+
+            assert_equal [Time.zone.parse("2000/01"), Time.zone.parse("2000/02")], tourism_department_data["value"].map { |item| item["key"] }.sort
+          end
+        end
+
         def test_departments_index_test_with_submodule_disabled
           disable_submodule(madrid, :departments)
 
@@ -186,7 +200,7 @@ module GobiertoPeople
           with_current_site(madrid) do
             queries = count_departments_queries do
               get gobierto_people_api_v1_departments_path(start_date: FAR_PAST)
-              Timecop.travel(61.minutes.from_now) { get gobierto_people_api_v1_departments_path(start_date: FAR_PAST) }
+              Timecop.travel(DepartmentsController::CACHE_TTL.from_now + 1.minute) { get gobierto_people_api_v1_departments_path(start_date: FAR_PAST) }
             end
 
             assert_equal 2, queries

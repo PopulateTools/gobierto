@@ -37,7 +37,7 @@ class GobiertoPeople::PersonEventsControllerTest < GobiertoControllerTest
     with_current_site(site) do
       queries = count_present_groups_queries do
         get gobierto_people_events_path
-        Timecop.travel(61.minutes.from_now)
+        Timecop.travel(GobiertoPeople::PersonEventsController::PRESENT_GROUPS_CACHE_TTL.from_now + 1.minute)
         get gobierto_people_events_path
       end
 

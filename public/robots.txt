@@ -3,4 +3,7 @@ Crawl-Delay: 30
 
 User-agent: *
 Disallow: /agendas/
+Disallow: /es/agendas/
+Disallow: /en/agendas/
+Disallow: /ca/agendas/
 Disallow: /presupuestos/partidas/

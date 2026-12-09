@@ -11,23 +11,28 @@ module RackAttackRules
   # Agenda routes are declared with a string path, so route_translator leaves
   # the segment untranslated and only adds the locale prefix. The trailing group
   # accepts "." so that /agendas.json is covered too.
-  AGENDAS_PATH = %r{\A(?:/(?:es|en|ca))?/agendas(?:[/.]|\z)}.freeze
+  AGENDAS_PATH = %r{\A(?:/(?:es|en|ca))?/agendas(?:[/.]|\z)}
 
   # gobierto_budgets is not inside `localized do`, so its paths never carry a
   # locale prefix.
-  BUDGETS_EXECUTION_PATH = %r{\A/presupuestos/ejecucion(?:[/.]|\z)}.freeze
-  NEGATIVE_YEAR_PATH = %r{\A/presupuestos/ejecucion/-\d+\z}.freeze
+  BUDGETS_EXECUTION_PATH = %r{\A/presupuestos/ejecucion(?:[/.]|\z)}
+  NEGATIVE_YEAR_PATH = %r{\A/presupuestos/ejecucion/-\d+\z}
 
-  STATIC_PATH = %r{\A/(?:assets|packs|fonts|images|javascripts|stylesheets)/|\A/(?:favicon|robots\.txt|sitemap)}.freeze
+  STATIC_PATH = %r{\A/(?:assets|packs|fonts|images|javascripts|stylesheets)/|\A/(?:favicon|robots\.txt|sitemap)}
 
   CLIENT_IP_KEY = "gobierto.client_ip"
 
+  # Crawlers that collect training data for language models. Each one crawls
+  # from many addresses at once, so a per-address limit never stops it.
+  AI_CRAWLER_USER_AGENT = /\b(GPTBot|ClaudeBot|CCBot|PerplexityBot|Bytespider|Amazonbot|meta-externalagent)\b/i
+
   DEFAULTS = {
-    "REQ_BURST" => { limit: 240, period: 60 },
-    "REQ_SUSTAINED" => { limit: 4000, period: 3600 },
-    "AGENDAS" => { limit: 90, period: 60 },
+    "REQ_BURST" => { limit: 20, period: 10 },
+    "REQ_SUSTAINED" => { limit: 1000, period: 3600 },
+    "AGENDAS" => { limit: 10, period: 10 },
     "AGENDAS_BOGUS_DATE" => { limit: 10, period: 3600 },
-    "BUDGETS_EXECUTION" => { limit: 60, period: 60 }
+    "BUDGETS_EXECUTION" => { limit: 10, period: 10 },
+    "AI_CRAWLERS" => { limit: 30, period: 60 }
   }.freeze
 
   class << self
@@ -38,7 +43,7 @@ module RackAttackRules
     end
 
     def enabled?
-      return ENV["RACK_ATTACK_ENABLED"] == "true" if ENV.key?("RACK_ATTACK_ENABLED")
+      return ENV["RACK_ATTACK_ENABLED"] == "true" if ENV.has_key?("RACK_ATTACK_ENABLED")
 
       Rails.env.production? || Rails.env.staging?
     end
@@ -59,7 +64,10 @@ module RackAttackRules
       return @safelisted_ranges if @safelisted_ranges_source == configured
 
       @safelisted_ranges = configured.split(",").filter_map do |entry|
-        IPAddr.new(entry.strip) rescue nil
+        IPAddr.new(entry.strip)
+      rescue StandardError
+        nil
+
       end
       @safelisted_ranges_source = configured
       @safelisted_ranges
@@ -74,7 +82,7 @@ module RackAttackRules
     # headers are supplied by the client. An unrescued raise here is a 500.
     def client_ip(request)
       env = request.env
-      return env[CLIENT_IP_KEY] if env.key?(CLIENT_IP_KEY)
+      return env[CLIENT_IP_KEY] if env.has_key?(CLIENT_IP_KEY)
 
       env[CLIENT_IP_KEY] = begin
         env["action_dispatch.remote_ip"].try(:calculate_ip).presence || request.ip
@@ -88,7 +96,7 @@ module RackAttackRules
 
       address = IPAddr.new(ip)
       ActionDispatch::RemoteIp::TRUSTED_PROXIES.any? { |proxy| proxy.include?(address) }
-    rescue IPAddr::Error, ArgumentError
+    rescue ArgumentError
       false
     end
 
@@ -97,8 +105,12 @@ module RackAttackRules
 
       address = IPAddr.new(ip)
       safelisted_ranges.any? { |range| range.include?(address) }
-    rescue IPAddr::Error, ArgumentError
+    rescue ArgumentError
       false
+    end
+
+    def ai_crawler(request)
+      request.user_agent.to_s[AI_CRAWLER_USER_AGENT, 1]&.downcase
     end
 
     def read_request?(request)
@@ -116,7 +128,11 @@ module RackAttackRules
         raw = request.GET[key]
         next false if raw.blank?
 
-        parsed = Time.zone.parse(raw.to_s) rescue nil
+        parsed = begin
+          Time.zone.parse(raw.to_s)
+        rescue StandardError
+          nil
+        end
         parsed.nil? || !window.cover?(parsed.to_date)
       end
     rescue Rack::QueryParser::ParameterTypeError, Rack::QueryParser::InvalidParameterError
@@ -161,6 +177,8 @@ module RackAttackRules
       # exceeded, so registering the path rules first means the log names the
       # most specific rule. A rule that returns no discriminator never touches
       # the cache, so a request outside those paths still costs two counters.
+      throttle("ai crawlers by name", "AI_CRAWLERS") { |request| ai_crawler(request) }
+
       throttle("agendas by ip", "AGENDAS") do |request|
         client_ip(request) if read_request?(request) && AGENDAS_PATH.match?(request.path)
       end

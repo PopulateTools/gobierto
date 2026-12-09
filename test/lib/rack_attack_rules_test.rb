@@ -81,6 +81,31 @@ class RackAttackRulesTest < ActiveSupport::TestCase
     end
   end
 
+  def test_default_limits_keep_the_production_budget
+    assert_equal({ limit: 20, period: 10 }, RackAttackRules::DEFAULTS["REQ_BURST"])
+    assert_equal({ limit: 1000, period: 3600 }, RackAttackRules::DEFAULTS["REQ_SUSTAINED"])
+    assert_equal({ limit: 10, period: 10 }, RackAttackRules::DEFAULTS["AGENDAS"])
+    assert_equal({ limit: 10, period: 10 }, RackAttackRules::DEFAULTS["BUDGETS_EXECUTION"])
+  end
+
+  def test_ai_crawler_names_the_crawler_from_its_user_agent
+    {
+      "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.4; +https://openai.com/gptbot)" => "gptbot",
+      "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)" => "claudebot",
+      "CCBot/2.0 (https://commoncrawl.org/faq/)" => "ccbot"
+    }.each do |user_agent, name|
+      assert_equal name, RackAttackRules.ai_crawler(request_for("/", "HTTP_USER_AGENT" => user_agent))
+    end
+  end
+
+  def test_ai_crawler_ignores_browsers_and_other_bots
+    ["Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+     "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+     ""].each do |user_agent|
+      assert_nil RackAttackRules.ai_crawler(request_for("/", "HTTP_USER_AGENT" => user_agent))
+    end
+  end
+
   def test_dates_the_calendar_sends_are_not_bogus
     ["2026-07-26", Date.current.iso8601, "#{Date.current.iso8601}T00:00:00+02:00"].each do |value|
       assert_not RackAttackRules.agendas_bogus_date?(request_for("/agendas?start=#{CGI.escape(value)}")),

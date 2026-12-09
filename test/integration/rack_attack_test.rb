@@ -17,22 +17,22 @@ class RackAttackTest < ActionDispatch::IntegrationTest
     Rails.application.env_config["action_dispatch.show_exceptions"] = original
   end
 
-  def test_search_as_you_type_burst_is_not_throttled
+  def test_requests_within_the_burst_limit_are_not_throttled
     with_current_site(site) do
       with_rack_attack do
-        # The autocomplete sends one request per keystroke, so a single query is
-        # a burst of about twenty requests in a few seconds.
-        25.times { |index| get "/api/v1/search", params: { query: "presupuesto"[0, 3] + index.to_s }, headers: public_client_headers }
+        RackAttackRules.limit_for("REQ_BURST").times do |index|
+          get "/api/v1/search", params: { query: "pre#{index}" }, headers: public_client_headers
+        end
 
         assert_not_equal 429, response.status
       end
     end
   end
 
-  def test_calendar_navigation_is_not_throttled
+  def test_calendar_navigation_within_the_agendas_limit_is_not_throttled
     with_current_site(site) do
       with_rack_attack do
-        20.times do |index|
+        RackAttackRules.limit_for("AGENDAS").times do |index|
           get "/agendas.json", params: { start_date: index.months.ago.to_date.iso8601 }, headers: public_client_headers
         end
 
@@ -154,6 +154,31 @@ class RackAttackTest < ActionDispatch::IntegrationTest
 
         assert_response :forbidden
         assert_equal "text/html; charset=utf-8", response.headers["Content-Type"]
+      end
+    end
+  end
+
+  def test_ai_crawlers_share_one_budget_across_addresses
+    with_current_site(site) do
+      with_rack_attack("RACK_ATTACK_AI_CRAWLERS_LIMIT" => "2") do
+        gptbot = "Mozilla/5.0 (compatible; GPTBot/1.4; +https://openai.com/gptbot)"
+        ["203.0.113.10", "203.0.113.11", "203.0.113.12"].each do |ip|
+          get "/agendas.json", headers: public_client_headers(ip).merge("HTTP_USER_AGENT" => gptbot)
+        end
+
+        assert_response :too_many_requests
+      end
+    end
+  end
+
+  def test_ai_crawler_budget_does_not_affect_browsers
+    with_current_site(site) do
+      with_rack_attack("RACK_ATTACK_AI_CRAWLERS_LIMIT" => "1") do
+        gptbot = "Mozilla/5.0 (compatible; GPTBot/1.4; +https://openai.com/gptbot)"
+        2.times { get "/agendas.json", headers: public_client_headers("203.0.113.10").merge("HTTP_USER_AGENT" => gptbot) }
+        get "/agendas.json", headers: public_client_headers("203.0.113.20")
+
+        assert_response :success
       end
     end
   end

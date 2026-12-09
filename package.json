@@ -4,7 +4,7 @@
     "@appsignal/javascript": "^1.3.28",
     "@appsignal/plugin-window-events": "^1.0.20",
     "@appsignal/vue": "^1.1.5",
-    "@claviska/jquery-minicolors": "^2.3.2",
+    "@claviska/jquery-minicolors": "^2.3.6",
     "@fortawesome/fontawesome-free": "^5.15.4",
     "@fullcalendar/core": "^6.1.15",
     "@fullcalendar/daygrid": "^6.1.15",

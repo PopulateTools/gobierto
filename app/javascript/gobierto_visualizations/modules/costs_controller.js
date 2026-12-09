@@ -1,6 +1,6 @@
 import Vue from 'vue';
 import VueRouter from 'vue-router';
-import { getRemoteData } from '../webapp/lib/utils';
+import { costCoverage, getRemoteData } from '../webapp/lib/utils';
 import { EventBus } from '../webapp/lib/mixins/event_bus';
 import { checkAndReportAccessibility } from '../../lib/vue/accessibility';
 
@@ -153,13 +153,20 @@ export class CostsController {
 
     let yearsCosts = [...new Set(rawData.map(item => item.any_))];
 
+    const populationByYear = populationData.data;
+    const populationForYear = (year) => {
+      const previousYears = populationByYear.filter(x => x.year <= year);
+      const { value } = previousYears[previousYears.length - 1] || populationByYear[0] || {};
+      return value;
+    };
+
     const data = rawData.map((item) => {
       for (let amounts of amountStrings) {
         item[amounts] = toNumber(item[amounts]);
       }
 
       return {
-        population: populationData.data.find(x => x.year === +item["any_"]).value,
+        population: populationForYear(+item["any_"]),
         ...item
       }
     })
@@ -198,7 +205,7 @@ export class CostsController {
             item.ingressos += o.ingressos;
             //New item with the sum of values of each agrupacio
             item.total += (o.total || 0) + 1;
-            item.coverage = (item.ingressos * 100) / item.costtotal;
+            item.coverage = costCoverage(item.ingressos, item.costtotal);
             item.totalPerHabitant = item.costtotal / o.population;
 
             return r.set(key, item);

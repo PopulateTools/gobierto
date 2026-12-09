@@ -79,7 +79,7 @@ gem "google-api-client"
 gem "exchanger"
 
 # Web Services: Alcobendas, Valencia
-gem "savon", "~> 2.12.0"
+gem "savon", "~> 2.17.2"
 
 # Gobierto budgets data
 gem "gobierto_budgets_data", git: "https://github.com/PopulateTools/gobierto_budgets_data.git"
@@ -141,7 +141,7 @@ group :test do
   gem "capybara"
   gem "capybara-email"
   gem "simplecov"
-  gem "simplecov-cobertura"
+  gem "simplecov-cobertura", "~> 3.2"
   gem "launchy"
   gem "minitest"
   gem "minitest-reporters"

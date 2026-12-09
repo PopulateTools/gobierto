@@ -1,5 +1,32 @@
 # frozen_string_literal: true
 
+require "capybara/selenium/driver"
+
+# Chrome 158 rejects the "*" origin that Capybara 3.40 passes to
+# Storage.clearDataForOrigin when it resets the session between tests
+# (https://github.com/teamcapybara/capybara/issues/2865), so every browser test
+# errors in its teardown. When Chrome rejects it, clear the cookies of every
+# origin and the local storage of the app server instead, as
+# https://github.com/teamcapybara/capybara/pull/2868 does. Remove this once a
+# Capybara release includes that fix.
+module ClearStorageWithoutWildcardOrigin
+  private
+
+  def execute_cdp(cmd, params = {})
+    super
+  rescue Selenium::WebDriver::Error::InvalidArgumentError
+    raise unless cmd == "Storage.clearDataForOrigin" && params[:origin] == "*"
+
+    super("Network.clearBrowserCookies")
+    origin = Capybara.current_session.server&.base_url
+    return unless origin && params[:storageTypes].to_s.split(",").include?("local_storage")
+
+    super(cmd, { origin: origin, storageTypes: "local_storage" })
+  end
+end
+
+Capybara::Selenium::Driver::ChromeDriver.prepend(ClearStorageWithoutWildcardOrigin)
+
 # Capybara keeps a single browser alive for the whole run and only clears
 # cookies and storage between tests -- never the HTTP cache. Public pages ship
 # `Cache-Control: public, max-age=...` (see HttpCache), so a page fetched by one

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module LogrageHost
   extend ActiveSupport::Concern
 

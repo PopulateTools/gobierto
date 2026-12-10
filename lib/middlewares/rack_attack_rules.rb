@@ -18,9 +18,7 @@ module RackAttackRules
   BUDGETS_EXECUTION_PATH = %r{\A/presupuestos/ejecucion(?:[/.]|\z)}
   NEGATIVE_YEAR_PATH = %r{\A/presupuestos/ejecucion/-\d+\z}
 
-  STATIC_PATH = %r{\A/(?:assets|packs|fonts|images|javascripts|stylesheets)/|\A/(?:favicon|robots\.txt|sitemap)}
-
-  CLIENT_IP_KEY = "gobierto.client_ip"
+  STATIC_PATH = %r{\A/(?:assets|packs|fonts|images|javascripts|stylesheets)/|\A/(?:favicon\.ico|robots\.txt)\z}
 
   # Crawlers that collect training data for language models. Each one crawls
   # from many addresses at once, so a per-address limit never stops it.
@@ -43,17 +41,18 @@ module RackAttackRules
     end
 
     def enabled?
-      return ENV["RACK_ATTACK_ENABLED"] == "true" if ENV.has_key?("RACK_ATTACK_ENABLED")
+      configured = ENV["RACK_ATTACK_ENABLED"].presence
+      return ActiveModel::Type::Boolean.new.cast(configured) if configured
 
       Rails.env.production? || Rails.env.staging?
     end
 
     def limit_for(key)
-      Integer(ENV.fetch("RACK_ATTACK_#{key}_LIMIT") { DEFAULTS.fetch(key)[:limit] })
+      Integer(ENV["RACK_ATTACK_#{key}_LIMIT"].presence || DEFAULTS.fetch(key)[:limit])
     end
 
     def period_for(key)
-      Integer(ENV.fetch("RACK_ATTACK_#{key}_PERIOD") { DEFAULTS.fetch(key)[:period] }).seconds
+      Integer(ENV["RACK_ATTACK_#{key}_PERIOD"].presence || DEFAULTS.fetch(key)[:period]).seconds
     end
 
     # Parsed once per configured value: this runs on every request. The source
@@ -67,32 +66,21 @@ module RackAttackRules
         IPAddr.new(entry.strip)
       rescue StandardError
         nil
-
       end
       @safelisted_ranges_source = configured
       @safelisted_ranges
     end
 
-    # Rack::Attack is appended at the end of the middleware stack, so
-    # ActionDispatch::RemoteIp has already resolved the client address. Use its
-    # result, the same one ApplicationConcern#remote_ip records in the audit
-    # trail, so a throttle log line and an audited action name the same address.
-    #
-    # calculate_ip raises IpSpoofAttackError on contradictory headers, and both
-    # headers are supplied by the client. An unrescued raise here is a 500.
+    # Rack only reads X-Forwarded-For when the peer is a private address, a
+    # proxy of ours. ActionDispatch::RemoteIp prefers the header over a public
+    # peer, so a client sending a different forged address on every request
+    # would land in a fresh bucket each time and never be limited.
     def client_ip(request)
-      env = request.env
-      return env[CLIENT_IP_KEY] if env.has_key?(CLIENT_IP_KEY)
-
-      env[CLIENT_IP_KEY] = begin
-        env["action_dispatch.remote_ip"].try(:calculate_ip).presence || request.ip
-      rescue StandardError
-        request.ip
-      end
+      request.ip
     end
 
     def private_ip?(ip)
-      return true if ip.blank?
+      return false if ip.blank?
 
       address = IPAddr.new(ip)
       ActionDispatch::RemoteIp::TRUSTED_PROXIES.any? { |proxy| proxy.include?(address) }

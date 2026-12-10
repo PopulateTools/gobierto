@@ -24,7 +24,7 @@ The main branch is `master`. The repository lives at `PopulateTools/gobierto` on
 - **JS testing**: Jest 27 + Babel.
 - **Linting**: RuboCop, ESLint with `eslint-plugin-vue`, Stylelint with `stylelint-config-standard-scss`. Husky + lint-staged enforce checks on commit.
 - **Monitoring**: Appsignal (Ruby + JS).
-- **Deploy**: staging via `script/staging_deploy.sh` (webhook); production via `script/production_deploy.sh`.
+- **Deploy**: staging by pushing to the `staging` branch (see the `deploy-to-staging` skill); production via `script/production_deploy.sh`.
 
 ### Architecture Patterns
 
@@ -123,7 +123,7 @@ For detailed coding standards and best practices, consult the rules in `.agents/
 - **Language**: write PR titles and descriptions in English. Capitalize the title.
 - **Template**: fill in `.github/PULL_REQUEST_TEMPLATE.md` — the "What does this PR do?", "How should this be manually tested?", and configuration-impact checkboxes.
 - **One-time scripts**: if the PR requires a one-off backfill or data migration, paste the exact command in the PR description rather than checking in a rake task.
-- **Manual testing**: include the path or staging URL where the change can be exercised. For UI-visible changes, deploy to staging first via `script/staging_deploy.sh` and link the resulting URL.
+- **Manual testing**: include the path or staging URL where the change can be exercised. For UI-visible changes, deploy to staging first with the `deploy-to-staging` skill and link the resulting URL.
 
 ### What to Avoid
 

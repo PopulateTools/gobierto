@@ -25,34 +25,26 @@ class RackAttackRulesTest < ActiveSupport::TestCase
   end
 
   def test_static_path_matches_assets_and_crawler_files
-    matching = ["/assets/application.css", "/packs/js/people.js", "/favicon.ico", "/robots.txt", "/sitemap.xml"]
+    matching = ["/assets/application.css", "/packs/js/people.js", "/favicon.ico", "/robots.txt"]
+    not_matching = ["/agendas", "/favicon-anything", "/robots.txtx", "/sitemap", "/sitemap-anything"]
 
     matching.each { |path| assert RackAttackRules::STATIC_PATH.match?(path), "expected #{path} to match" }
-    assert_not RackAttackRules::STATIC_PATH.match?("/agendas")
+    not_matching.each { |path| assert_not RackAttackRules::STATIC_PATH.match?(path), "expected #{path} not to match" }
   end
 
-  def test_client_ip_uses_the_address_resolved_by_action_dispatch
-    request = request_for("/agendas", "REMOTE_ADDR" => "172.17.0.1", "HTTP_X_FORWARDED_FOR" => "203.0.113.10")
-    request.env["action_dispatch.remote_ip"] = ActionDispatch::RemoteIp::GetIp.new(request, true, [])
-
-    assert_equal "203.0.113.10", RackAttackRules.client_ip(request)
-  end
-
-  def test_client_ip_falls_back_to_the_rack_address_when_the_headers_are_contradictory
+  def test_client_ip_ignores_forwarded_headers_from_a_public_peer
     request = request_for("/agendas",
-                          "REMOTE_ADDR" => "172.17.0.1",
-                          "HTTP_CLIENT_IP" => "198.51.100.7",
-                          "HTTP_X_FORWARDED_FOR" => "203.0.113.10")
-    request.env["action_dispatch.remote_ip"] = ActionDispatch::RemoteIp::GetIp.new(request, false, [])
+                          "REMOTE_ADDR" => "198.51.100.20",
+                          "HTTP_X_FORWARDED_FOR" => "203.0.113.10",
+                          "HTTP_CLIENT_IP" => "10.0.0.1")
 
-    assert_equal request.ip, RackAttackRules.client_ip(request)
+    assert_equal "198.51.100.20", RackAttackRules.client_ip(request)
   end
 
-  def test_client_ip_is_memoized_in_the_rack_environment
-    request = request_for("/agendas", "REMOTE_ADDR" => "203.0.113.10")
+  def test_client_ip_reads_the_forwarded_address_behind_a_private_proxy
+    request = request_for("/agendas", "REMOTE_ADDR" => "172.17.0.1", "HTTP_X_FORWARDED_FOR" => "203.0.113.10")
 
     assert_equal "203.0.113.10", RackAttackRules.client_ip(request)
-    assert_equal "203.0.113.10", request.env[RackAttackRules::CLIENT_IP_KEY]
   end
 
   def test_private_ip_recognizes_loopback_and_internal_ranges
@@ -62,6 +54,8 @@ class RackAttackRulesTest < ActiveSupport::TestCase
 
     assert_not RackAttackRules.private_ip?("203.0.113.10")
     assert_not RackAttackRules.private_ip?("not an address")
+    assert_not RackAttackRules.private_ip?("")
+    assert_not RackAttackRules.private_ip?(nil)
   end
 
   def test_safelisted_ip_reads_the_configured_ranges
@@ -78,6 +72,25 @@ class RackAttackRulesTest < ActiveSupport::TestCase
     with_environment("RACK_ATTACK_AGENDAS_LIMIT" => "7", "RACK_ATTACK_AGENDAS_PERIOD" => "30") do
       assert_equal 7, RackAttackRules.limit_for("AGENDAS")
       assert_equal 30.seconds, RackAttackRules.period_for("AGENDAS")
+    end
+  end
+
+  def test_empty_limits_and_periods_fall_back_to_the_defaults
+    with_environment("RACK_ATTACK_AGENDAS_LIMIT" => "", "RACK_ATTACK_AGENDAS_PERIOD" => " ") do
+      assert_equal RackAttackRules::DEFAULTS["AGENDAS"][:limit], RackAttackRules.limit_for("AGENDAS")
+      assert_equal RackAttackRules::DEFAULTS["AGENDAS"][:period].seconds, RackAttackRules.period_for("AGENDAS")
+    end
+  end
+
+  def test_enabled_reads_boolean_values_and_ignores_an_empty_one
+    { "true" => true, "1" => true, "TRUE" => true, "false" => false, "0" => false }.each do |value, expected|
+      with_environment("RACK_ATTACK_ENABLED" => value) do
+        assert_equal expected, RackAttackRules.enabled?, "expected RACK_ATTACK_ENABLED=#{value} to give #{expected}"
+      end
+    end
+
+    with_environment("RACK_ATTACK_ENABLED" => "") do
+      assert_equal Rails.env.production? || Rails.env.staging?, RackAttackRules.enabled?
     end
   end
 

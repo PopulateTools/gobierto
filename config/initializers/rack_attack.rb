@@ -29,7 +29,6 @@ ActiveSupport::Notifications.subscribe(/\.rack_attack\z/) do |_name, _start, _fi
       limit: match_data[:limit],
       period: match_data[:period],
       client_ip: RackAttackRules.client_ip(request),
-      rack_ip: request.ip,
       x_forwarded_for: request.get_header("HTTP_X_FORWARDED_FOR"),
       cf_connecting_ip: request.get_header("HTTP_CF_CONNECTING_IP"),
       host: request.host,

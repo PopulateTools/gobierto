@@ -137,6 +137,17 @@ class RackAttackTest < ActionDispatch::IntegrationTest
     end
   end
 
+  def test_forged_forwarded_headers_neither_exempt_nor_reset_the_limit
+    with_current_site(site) do
+      with_rack_attack("RACK_ATTACK_AGENDAS_LIMIT" => "1") do
+        get "/agendas.json", headers: public_client_headers.merge("HTTP_X_FORWARDED_FOR" => "10.0.0.1")
+        get "/agendas.json", headers: public_client_headers.merge("HTTP_X_FORWARDED_FOR" => "198.51.100.99")
+
+        assert_response :too_many_requests
+      end
+    end
+  end
+
   def test_configured_ip_allowlist_is_not_throttled
     with_current_site(site) do
       with_rack_attack("RACK_ATTACK_AGENDAS_LIMIT" => "1", "RACK_ATTACK_SAFELIST_IPS" => "203.0.113.0/24") do

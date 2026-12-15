@@ -5,6 +5,16 @@
     }
   }
 
+  .jsgrid-interval-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    input {
+      margin: 0;
+    }
+  }
+
   .jsgrid-cell {
     &.break {
       word-break: break-all;

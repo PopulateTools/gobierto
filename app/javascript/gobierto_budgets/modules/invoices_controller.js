@@ -607,7 +607,7 @@ window.GobiertoBudgets.InvoicesController = (function() {
                   .indexOf(filter.provider_id.toLowerCase()) > -1) &&
               (!filter.date || row.datel10n.indexOf(filter.date) > -1) &&
               (filter.paid === undefined || row.paid === filter.paid) &&
-              (!filter.value || row.value === filter.value) &&
+              (!filter.value || _isInInterval(row.value, filter.value)) &&
               (!filter.subject.toLowerCase() ||
                 row.subject
                   .toLowerCase()
@@ -681,7 +681,9 @@ window.GobiertoBudgets.InvoicesController = (function() {
           name: "value",
           title: I18n.t("gobierto_budgets.invoices.show.table.fields.value"),
           type: "number",
-          width: 20,
+          width: 30,
+          filterTemplate: _intervalFilterTemplate,
+          filterValue: _intervalFilterValue,
           itemTemplate: function(value) {
             return value.toLocaleString(I18n.locale, {
               style: "currency",
@@ -729,6 +731,38 @@ window.GobiertoBudgets.InvoicesController = (function() {
         resetFilters = isEqual(_empty, $tableHTML.jsGrid("getFilter"));
       }.bind(this)
     );
+  }
+
+  // jsGrid calls the next two functions with the field as `this`.
+  // They replace the single input of a number field with the two ends of an interval
+  function _intervalFilterTemplate() {
+    const createInput = label =>
+      this._createTextBox()
+        .attr({ step: 1, placeholder: label, "aria-label": `${this.title}: ${label}` })
+        .on("keypress", e => {
+          if (e.which === 13) {
+            this._grid.search();
+            e.preventDefault();
+          }
+        });
+
+    this.filterFrom = createInput(I18n.t("gobierto_budgets.invoices.show.table.filters.value_from"));
+    this.filterTo = createInput(I18n.t("gobierto_budgets.invoices.show.table.filters.value_to"));
+
+    return $("<div>").addClass("jsgrid-interval-filter").append(this.filterFrom, this.filterTo);
+  }
+
+  // An empty input leaves its end of the interval open, so 0 must not be taken as empty
+  function _intervalFilterValue() {
+    const toInteger = (text, openEnd) => text === "" ? openEnd : Math.trunc(text);
+    const from = toInteger(this.filterFrom.val(), -Infinity);
+    const to = toInteger(this.filterTo.val(), Infinity);
+
+    return from === -Infinity && to === Infinity ? undefined : { from, to };
+  }
+
+  function _isInInterval(value, { from, to }) {
+    return value >= from && value <= to;
   }
 
   function _abbrevLargeCurrency(num, props = {}, currency = "EUR") {

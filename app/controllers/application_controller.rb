@@ -52,6 +52,9 @@ class ApplicationController < ActionController::Base
       response.headers["X-Frame-Options"] = "ALLOW-FROM #{current_site.configuration.configuration_variables["allowed_iframe_origin"]}"
       # Rest of modern browsers
       response.headers["Content-Security-Policy"] = "frame-ancestors #{current_site.configuration.configuration_variables["allowed_iframe_origin"]};"
+      # Rails sends no policy when the response already has one, so the report-only
+      # policy of config/initializers/content_security_policy.rb goes here too.
+      response.headers["Content-Security-Policy-Report-Only"] = request.content_security_policy.build(self)
     end
   end
 

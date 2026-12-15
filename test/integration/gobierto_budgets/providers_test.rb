@@ -30,7 +30,7 @@ class GobiertoBudgets::ProvidersTest < ActionDispatch::IntegrationTest
   def test_filter_invoices_by_amount_interval
     with_invoices_table do
       filter_by_amount("100 - 200")
-      assert_amount_filter "100 — 200"
+      assert_amount_filter "100 → 200"
       assert_invoices "Chairs", "Tables", "Screens"
     end
   end
@@ -44,7 +44,7 @@ class GobiertoBudgets::ProvidersTest < ActionDispatch::IntegrationTest
       assert_invoices "Refund", "Free sample"
 
       filter_by_amount(:backspace)
-      assert_amount_filter " — "
+      assert_amount_filter " → "
       assert_invoices(*INVOICES.keys)
     end
   end
@@ -70,11 +70,11 @@ class GobiertoBudgets::ProvidersTest < ActionDispatch::IntegrationTest
   def test_amount_filter_only_accepts_numbers_around_the_separator
     with_invoices_table do
       type_amount("1a0.0€-x200")
-      assert_amount_filter "100 — 200"
+      assert_amount_filter "100 → 200"
 
       # Three delete the 200, the fourth skips the separator and the fifth deletes from the 100
       amount_filter.send_keys(*[:backspace] * 5)
-      assert_amount_filter "10 — "
+      assert_amount_filter "10 → "
     end
   end
 

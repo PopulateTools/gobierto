@@ -1,11 +1,11 @@
 /**
- * Text input for an interval of integers: "23 — 40000", "23 — " or " — 40000".
+ * Text input for an interval of integers: "23 → 40000", "23 → " or " → 40000".
  *
  * The separator is always in the input and only integers are accepted around
- * it. It is an em dash to tell it apart from a minus sign: "-50 — -10". As
+ * it. It is an arrow to tell it apart from a minus sign: "-50 → -10". As
  * keyboards do not have it, a hyphen typed after a number is also a separator.
  */
-const SEPARATOR = " — ";
+const SEPARATOR = " → ";
 
 const onlyDigits = text => text.replace(/\D/g, "");
 
@@ -23,8 +23,8 @@ export function maskInterval(previous, text, caret) {
   const [from, to] = previous.split(SEPARATOR);
   const toStart = from.length + SEPARATOR.length;
 
-  caret = text.slice(0, caret).replace(/[^\d\s—-]/g, "").length;
-  text = text.replace(/[^\d\s—-]/g, "");
+  caret = text.slice(0, caret).replace(/[^\d\s→-]/g, "").length;
+  text = text.replace(/[^\d\s→-]/g, "");
 
   if (text === previous) return { value: previous, caret };
 
@@ -59,7 +59,7 @@ export function maskInterval(previous, text, caret) {
   const upper = isLowerLimit ? to : "";
 
   // A hyphen after a number, or before a space, is the separator and not a sign
-  const [, newFrom, newTo] = lower.match(/^\s*(-?\d+)\s*[—-](.*)$/) || lower.match(/^\s*()(?:—|-\s)(.*)$/) || [];
+  const [, newFrom, newTo] = lower.match(/^\s*(-?\d+)\s*[→-](.*)$/) || lower.match(/^\s*()(?:→|-\s)(.*)$/) || [];
   if (newFrom !== undefined) {
     return {
       value: newFrom + SEPARATOR + (toLimit(newTo) || upper),

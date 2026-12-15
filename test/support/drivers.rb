@@ -27,6 +27,21 @@ end
 
 Capybara::Selenium::Driver::ChromeDriver.prepend(ClearStorageWithoutWildcardOrigin)
 
+# When Chrome crashes mid-test (CI has seen "Unable to receive message from
+# renderer"), Capybara keeps the dead session and resetting it raises
+# InvalidSessionIdError, so the retries of that test and every browser test
+# after it fail too. Quit the driver instead: the next command starts a new
+# browser.
+module RestartCrashedBrowser
+  def reset!
+    super
+  rescue Selenium::WebDriver::Error::InvalidSessionIdError
+    quit
+  end
+end
+
+Capybara::Selenium::Driver::ChromeDriver.prepend(RestartCrashedBrowser)
+
 # Capybara keeps a single browser alive for the whole run and only clears
 # cookies and storage between tests -- never the HTTP cache. Public pages ship
 # `Cache-Control: public, max-age=...` (see HttpCache), so a page fetched by one

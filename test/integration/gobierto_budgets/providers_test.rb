@@ -29,42 +29,52 @@ class GobiertoBudgets::ProvidersTest < ActionDispatch::IntegrationTest
 
   def test_filter_invoices_by_amount_interval
     with_invoices_table do
-      filter_by_amount(from: 100, to: 200)
+      filter_by_amount("100 - 200")
+      assert_amount_filter "100 - 200"
       assert_invoices "Chairs", "Tables", "Screens"
     end
   end
 
   def test_filter_invoices_with_an_open_interval
     with_invoices_table do
-      filter_by_amount(from: 200)
+      filter_by_amount("200 - ")
       assert_invoices "Screens", "Laptops"
 
-      filter_by_amount(to: 99)
+      filter_by_amount(" - 99")
       assert_invoices "Refund", "Free sample"
 
-      filter_by_amount
+      filter_by_amount(:backspace)
+      assert_amount_filter " - "
       assert_invoices(*INVOICES.keys)
     end
   end
 
   def test_filter_invoices_by_zero_and_negative_amounts
     with_invoices_table do
-      filter_by_amount(from: 0, to: 0)
-      assert_invoices "Free sample"
-
-      filter_by_amount(to: 0)
-      assert_invoices "Refund", "Free sample"
-
-      filter_by_amount(from: -51, to: -50)
+      filter_by_amount("-51 - -50")
       assert_invoices "Refund"
+
+      filter_by_amount("0 - 0")
+      assert_invoices "Free sample"
     end
   end
 
   def test_filter_invoices_by_amount_and_provider
     with_invoices_table do
       find(".jsgrid-filter-row td:nth-child(2) input").set("wadus")
-      filter_by_amount(to: 200)
+      filter_by_amount(" - 200")
       assert_invoices "Chairs", "Screens"
+    end
+  end
+
+  def test_amount_filter_only_accepts_numbers_around_the_separator
+    with_invoices_table do
+      type_amount("1a0.0€-x200")
+      assert_amount_filter "100 - 200"
+
+      # Three delete the 200, the fourth skips the separator and the fifth deletes from the 100
+      amount_filter.send_keys(*[:backspace] * 5)
+      assert_amount_filter "10 - "
     end
   end
 
@@ -81,10 +91,21 @@ class GobiertoBudgets::ProvidersTest < ActionDispatch::IntegrationTest
     end
   end
 
-  def filter_by_amount(from: "", to: "")
-    fill_in "From", with: from
-    fill_in "To", with: to
-    find_field("To").send_keys(:enter)
+  def amount_filter
+    find(".jsgrid-interval-filter")
+  end
+
+  def type_amount(keys)
+    amount_filter.send_keys([:control, "a"], keys)
+  end
+
+  def filter_by_amount(keys)
+    type_amount(keys)
+    amount_filter.send_keys(:enter)
+  end
+
+  def assert_amount_filter(value)
+    assert_equal value, amount_filter.value
   end
 
   def assert_invoices(*subjects)

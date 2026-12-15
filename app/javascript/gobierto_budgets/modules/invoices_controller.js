@@ -4,6 +4,7 @@ import 'jsgrid';
 import { filter as _filter, extend, groupBy, isEmpty, isEqual, map, max, mean, sum, sumBy, uniqBy } from 'lodash';
 import { d3locale } from '../../lib/shared';
 import { AmountDistributionBars } from '../../lib/visualizations';
+import { createIntervalInput, isInInterval, parseInterval } from './components/intervalInput.js';
 
 /**
  * NOTE: dc@4 has been imported via CDN due to d3 compatibility issues
@@ -607,7 +608,7 @@ window.GobiertoBudgets.InvoicesController = (function() {
                   .indexOf(filter.provider_id.toLowerCase()) > -1) &&
               (!filter.date || row.datel10n.indexOf(filter.date) > -1) &&
               (filter.paid === undefined || row.paid === filter.paid) &&
-              (!filter.value || _isInInterval(row.value, filter.value)) &&
+              (!filter.value || isInInterval(row.value, filter.value)) &&
               (!filter.subject.toLowerCase() ||
                 row.subject
                   .toLowerCase()
@@ -733,36 +734,23 @@ window.GobiertoBudgets.InvoicesController = (function() {
     );
   }
 
-  // jsGrid calls the next two functions with the field as `this`.
-  // They replace the single input of a number field with the two ends of an interval
+  // jsGrid calls the next two functions with the field as `this`
   function _intervalFilterTemplate() {
-    const createInput = label =>
-      this._createTextBox()
-        .attr({ step: 1, placeholder: label, "aria-label": `${this.title}: ${label}` })
-        .on("keypress", e => {
-          if (e.which === 13) {
-            this._grid.search();
-            e.preventDefault();
-          }
-        });
+    this.filterControl = createIntervalInput()
+      .addClass("jsgrid-interval-filter")
+      .attr("aria-label", this.title)
+      .on("keypress", e => {
+        if (e.which === 13) {
+          this._grid.search();
+          e.preventDefault();
+        }
+      });
 
-    this.filterFrom = createInput(I18n.t("gobierto_budgets.invoices.show.table.filters.value_from"));
-    this.filterTo = createInput(I18n.t("gobierto_budgets.invoices.show.table.filters.value_to"));
-
-    return $("<div>").addClass("jsgrid-interval-filter").append(this.filterFrom, this.filterTo);
+    return this.filterControl;
   }
 
-  // An empty input leaves its end of the interval open, so 0 must not be taken as empty
   function _intervalFilterValue() {
-    const toInteger = (text, openEnd) => text === "" ? openEnd : Math.trunc(text);
-    const from = toInteger(this.filterFrom.val(), -Infinity);
-    const to = toInteger(this.filterTo.val(), Infinity);
-
-    return from === -Infinity && to === Infinity ? undefined : { from, to };
-  }
-
-  function _isInInterval(value, { from, to }) {
-    return value >= from && value <= to;
+    return parseInterval(this.filterControl.val());
   }
 
   function _abbrevLargeCurrency(num, props = {}, currency = "EUR") {

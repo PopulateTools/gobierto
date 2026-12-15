@@ -492,6 +492,9 @@ en:
             provider_name: Supplier
             subject: Reason
             value: Charge
+          filters:
+            value_from: From
+            value_to: To
           pager:
             first: First
             format: Pages %{tpl} of %{tpl2}

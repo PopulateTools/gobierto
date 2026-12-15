@@ -508,6 +508,9 @@ es:
             provider_name: Proveedor
             subject: Concepto
             value: Cantidad
+          filters:
+            value_from: Desde
+            value_to: Hasta
           pager:
             first: Primero
             format: Páginas %{tpl} de %{tpl2}

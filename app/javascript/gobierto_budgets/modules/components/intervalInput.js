@@ -1,10 +1,11 @@
 /**
- * Text input for an interval of integers: "23 - 40000", "23 - " or " - 40000".
+ * Text input for an interval of integers: "23 — 40000", "23 — " or " — 40000".
  *
  * The separator is always in the input and only integers are accepted around
- * it. Its spaces tell it apart from a minus sign: "-50 - -10".
+ * it. It is an em dash to tell it apart from a minus sign: "-50 — -10". As
+ * keyboards do not have it, a hyphen typed after a number is also a separator.
  */
-const SEPARATOR = " - ";
+const SEPARATOR = " — ";
 
 const onlyDigits = text => text.replace(/\D/g, "");
 
@@ -22,8 +23,8 @@ export function maskInterval(previous, text, caret) {
   const [from, to] = previous.split(SEPARATOR);
   const toStart = from.length + SEPARATOR.length;
 
-  caret = text.slice(0, caret).replace(/[^\d\s-]/g, "").length;
-  text = text.replace(/[^\d\s-]/g, "");
+  caret = text.slice(0, caret).replace(/[^\d\s—-]/g, "").length;
+  text = text.replace(/[^\d\s—-]/g, "");
 
   if (text === previous) return { value: previous, caret };
 
@@ -57,8 +58,8 @@ export function maskInterval(previous, text, caret) {
   const lower = isLowerLimit ? text.slice(0, -(SEPARATOR + to).length) : text;
   const upper = isLowerLimit ? to : "";
 
-  // A dash after a number, or before a space, is the separator and not a sign
-  const [, newFrom, newTo] = lower.match(/^\s*(-?\d+)\s*-(.*)$/) || lower.match(/^\s*()-\s(.*)$/) || [];
+  // A hyphen after a number, or before a space, is the separator and not a sign
+  const [, newFrom, newTo] = lower.match(/^\s*(-?\d+)\s*[—-](.*)$/) || lower.match(/^\s*()(?:—|-\s)(.*)$/) || [];
   if (newFrom !== undefined) {
     return {
       value: newFrom + SEPARATOR + (toLimit(newTo) || upper),
@@ -83,16 +84,37 @@ export function isInInterval(value, { from = -Infinity, to = Infinity }) {
   return value >= from && value <= to;
 }
 
+/**
+ * Returns a container with the input. Inputs cannot style a part of their text,
+ * so the text of this one is transparent and a layer over it shows the same
+ * text with the separator in another color
+ */
 export function createIntervalInput() {
   let previous = SEPARATOR;
 
-  return $("<input>").attr("type", "text").val(SEPARATOR).on("input", function() {
-    const { value, caret } = maskInterval(previous, this.value, this.selectionStart);
+  const $from = $("<span>");
+  const $to = $("<span>");
+  const $separator = $("<span>").addClass("interval-input-separator").text(SEPARATOR);
+  const $text = $("<div>").addClass("interval-input-text").attr("aria-hidden", true).append($from, $separator, $to);
 
-    previous = value;
-    if (this.value !== value) {
-      this.value = value;
-      this.setSelectionRange(caret, caret);
-    }
-  });
+  const $input = $("<input>").attr("type", "text").val(SEPARATOR)
+    .on("input", function() {
+      const { value, caret } = maskInterval(previous, this.value, this.selectionStart);
+      const [from, to] = value.split(SEPARATOR);
+
+      previous = value;
+      if (this.value !== value) {
+        this.value = value;
+        this.setSelectionRange(caret, caret);
+      }
+
+      $from.text(from);
+      $to.text(to);
+    })
+    // A text longer than the input scrolls with the caret
+    .on("input scroll", function() {
+      $text.scrollLeft(this.scrollLeft);
+    });
+
+  return $("<div>").addClass("interval-input").append($input, $text);
 }

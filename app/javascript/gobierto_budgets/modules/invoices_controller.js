@@ -736,8 +736,9 @@ window.GobiertoBudgets.InvoicesController = (function() {
 
   // jsGrid calls the next two functions with the field as `this`
   function _intervalFilterTemplate() {
-    this.filterControl = createIntervalInput()
-      .addClass("jsgrid-interval-filter")
+    const $intervalInput = createIntervalInput();
+
+    this.filterControl = $intervalInput.find("input")
       .attr("aria-label", this.title)
       .on("keypress", e => {
         if (e.which === 13) {
@@ -746,7 +747,7 @@ window.GobiertoBudgets.InvoicesController = (function() {
         }
       });
 
-    return this.filterControl;
+    return $intervalInput;
   }
 
   function _intervalFilterValue() {

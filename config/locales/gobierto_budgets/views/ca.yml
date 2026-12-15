@@ -513,9 +513,6 @@ ca:
             provider_name: Proveïdor
             subject: Concepte
             value: Quantitat
-          filters:
-            value_from: Des de
-            value_to: Fins a
           pager:
             first: Primer
             format: Pàgines %{tpl} de %{tpl2}

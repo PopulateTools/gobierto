@@ -141,5 +141,27 @@ module GobiertoData
       refute_kind_of Hash, result, result.to_s
       assert_equal User.count, result.first["test_count"]
     end
+
+    def test_execute_query_including_stats_does_not_leak_notification_subscribers
+      result = nil
+
+      assert_no_difference -> { ActiveSupport::Notifications.notifier.listeners_for("sql.active_record").size } do
+        result = Connection.execute_query(site, "SELECT COUNT(*) AS test_count FROM users", include_stats: true)
+      end
+
+      assert_kind_of Numeric, result[:duration]
+      assert_equal 1, result[:rows]
+      assert_equal "SELECT 1", result[:status]
+    end
+
+    def test_execute_query_including_stats_does_not_leak_notification_subscribers_on_error
+      result = nil
+
+      assert_no_difference -> { ActiveSupport::Notifications.notifier.listeners_for("sql.active_record").size } do
+        result = Connection.execute_query(site, "SELECT COUNT(*) FROM not_existing_table", include_stats: true)
+      end
+
+      assert result.has_key?(:errors)
+    end
   end
 end

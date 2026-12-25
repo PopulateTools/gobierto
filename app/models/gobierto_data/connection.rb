@@ -28,26 +28,10 @@ module GobiertoData
         end
 
         with_connection(db_config(site), fallback: null_query, connection_key: connection_key_from_options(write, include_draft), draft: write || include_draft) do
-          event = nil
           if include_stats
-            ActiveSupport::Notifications.subscribe("sql.active_record") do |name, start, finish, id, payload|
-              if event.blank? && payload[:sql] == query
-                event = ActiveSupport::Notifications::Event.new(name, start, finish, id, payload)
-              end
-            end
-          end
-
-          execution = connection_pool.connection.execute(query) || null_query
-
-          if include_stats
-            {
-              result: execution,
-              duration: event&.duration,
-              rows: execution.ntuples,
-              status: execution.cmd_status
-            }
+            execute_with_stats(query)
           else
-            execution
+            connection_pool.connection.execute(query) || null_query
           end
         end
       rescue ActiveRecord::StatementInvalid => e
@@ -137,6 +121,29 @@ module GobiertoData
       end
 
       private
+
+      def execute_with_stats(query)
+        event = nil
+        caller_thread = Thread.current
+        callback =
+          lambda do |name, start, finish, id, payload|
+            if Thread.current == caller_thread && event.blank? && payload[:sql] == query
+              event = ActiveSupport::Notifications::Event.new(name, start, finish, id, payload)
+            end
+          end
+
+        execution =
+          ActiveSupport::Notifications.subscribed(callback, "sql.active_record") do
+            connection_pool.connection.execute(query) || null_query
+          end
+
+        {
+          result: execution,
+          duration: event&.duration,
+          rows: execution.ntuples,
+          status: execution.cmd_status
+        }
+      end
 
       def with_connection(db_conf, fallback: nil, connection_key: :read_db_config, draft: false)
         return fallback if db_conf.nil?

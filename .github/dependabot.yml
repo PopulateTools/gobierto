@@ -1,0 +1,34 @@
+version: 2
+
+# Major updates are planned by hand in https://github.com/PopulateTools/issues/issues/2178,
+# so Dependabot only proposes them when they fix a vulnerability.
+updates:
+  - package-ecosystem: bundler
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      gems-minor-and-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+      gems-security-minor-and-patch:
+        applies-to: security-updates
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      npm-minor-and-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+      npm-security-minor-and-patch:
+        applies-to: security-updates
+        update-types: [minor, patch]

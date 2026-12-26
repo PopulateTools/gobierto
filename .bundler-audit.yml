@@ -1,0 +1,51 @@
+---
+# Advisories without a fix in the versions we can install today. Each block says
+# which step of https://github.com/PopulateTools/issues/issues/2178 removes it.
+ignore:
+  # Rails 6.1 gets no security releases: fixed from Rails 7.0 to 8.1 (step 4).
+  # Action Mailbox and Active Storage are not loaded, see config/application.rb.
+  # actionmailbox
+  - GHSA-5957-c7qm-m469
+  # actionpack
+  - CVE-2024-54133
+  - GHSA-2586-8ghr-69fj
+  - GHSA-gmj8-hvj3-49mw
+  - GHSA-r9jg-fmfx-2gv6
+  - GHSA-rwvh-fw6r-pwvp
+  - GHSA-wm3x-v3qw-4jh3
+  - GHSA-x6mj-8jx9-qhqv
+  # actionview
+  - CVE-2026-33168
+  - GHSA-2p2f-4rq4-gjwc
+  - GHSA-68p9-83h6-5wpj
+  - GHSA-rq8q-p985-fjq7
+  - GHSA-v6rj-xm57-3p59
+  # activerecord
+  - CVE-2025-55193
+  # activestorage
+  - CVE-2025-24293
+  - CVE-2026-33173
+  - CVE-2026-33174
+  - CVE-2026-33195
+  - CVE-2026-33202
+  - CVE-2026-33658
+  - CVE-2026-66066
+  - GHSA-3f4q-8x5m-76v8
+  - GHSA-3w93-6hmw-whh4
+  - GHSA-f3w6-w445-fwh9
+  - GHSA-hfr4-8rjc-97m2
+  - GHSA-p2pm-g2h6-7j5j
+  - GHSA-v924-7rp8-4mxh
+  # activesupport
+  - CVE-2026-33169
+  - CVE-2026-33170
+  - CVE-2026-33176
+  - GHSA-8474-xrp6-wh69
+
+  # psych is pinned to 3.x until Rails 7.1 (step 4)
+  - GHSA-cc8r-2g8f-7gh9
+  - GHSA-g66p-mmhj-j648
+  - GHSA-jq8v-72r3-49jr
+
+  # simplecov 1.x is a major update of a test-only gem (step 10)
+  - GHSA-v34c-wjr3-v6v9

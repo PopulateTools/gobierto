@@ -1,4 +1,5 @@
 import * as d3 from 'd3';
+import 'd3-transition';
 import { accounting } from '../../../lib/shared';
 
 Array.prototype.unique = function() {

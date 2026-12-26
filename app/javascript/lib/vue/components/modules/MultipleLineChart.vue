@@ -10,6 +10,7 @@
 </template>
 <script>
 import * as d3 from 'd3';
+import 'd3-transition';
 import { d3locale } from '../../../../lib/shared';
 
 export default {
@@ -92,9 +93,6 @@ export default {
         .attr('class', 'axis axis-y')
     },
     buildMultipleLine(data) {
-      //Check if showLabels is true, if it's false reduce the size of the margin right
-      this.marginRight = !this.showRightLabels ? 30 : this.marginRight
-
       data.sort(function(a,b){
         return new Date(b.year) - new Date(a.year);
       });

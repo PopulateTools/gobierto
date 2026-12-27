@@ -1,4 +1,5 @@
 import * as d3 from 'd3'
+import 'd3-transition'
 import { flatten } from 'lodash';
 import { GOBIERTO_BUDGETS } from '../../../lib/events';
 import { accounting, d3locale } from '../../../lib/shared';

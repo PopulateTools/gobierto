@@ -53,7 +53,10 @@ fs.readdir(pathEntryPoints, async (_, files) => {
       }),
       sassPlugin({
         loadPaths: [path.resolve(process.cwd(), "node_modules")],
-        quietDeps: true
+        quietDeps: true,
+        // Our stylesheets still use @import, global functions and if(), which
+        // Dart Sass 3 removes. They are hundreds of warnings in every build.
+        silenceDeprecations: ["import", "global-builtin", "color-functions", "if-function"]
       }),
     ]
   }

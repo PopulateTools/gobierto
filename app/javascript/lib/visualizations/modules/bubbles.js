@@ -1,4 +1,5 @@
 import * as d3 from 'd3'
+import 'd3-transition'
 import { accounting, d3locale, wordwrap, tspans } from '../../../lib/shared';
 
 d3.selection.prototype.tspans = tspans;

@@ -319,10 +319,8 @@ jobs:
           path: test/timings.json
           key: test-timings-${{ github.sha }}
 
-  # Runs only on manual dispatch; not part of the automatic pipeline.
   test_javascript:
     name: javascript
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

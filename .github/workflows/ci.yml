@@ -16,7 +16,7 @@ concurrency:
 env:
   RAILS_ENV: test
   NODE_ENV: test
-  NODE_OPTIONS: --max-old-space-size=6144 --openssl-legacy-provider
+  NODE_OPTIONS: --max-old-space-size=6144
   RUBY_YJIT_ENABLE: 1
   # Disable spring so bin/rails works. See: https://github.com/rails/spring/pull/546
   DISABLE_SPRING: true
@@ -319,18 +319,15 @@ jobs:
           path: test/timings.json
           key: test-timings-${{ github.sha }}
 
-  # Runs only on manual dispatch; not part of the automatic pipeline.
   test_javascript:
     name: javascript
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
-      # .nvmrc pins Node 18, but devbridge-autocomplete@2 requires Node >= 20.
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: yarn
 
       - run: yarn install --frozen-lockfile

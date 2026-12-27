@@ -133,7 +133,7 @@ class User::ConfirmationForm < BaseForm
       end
 
       unless @census_verification.will_verify?
-        errors[:base] << "#{I18n.t("activemodel.models.user/census_verification_form")} #{I18n.t("errors.messages.invalid")}"
+        errors.add(:base, "#{I18n.t("activemodel.models.user/census_verification_form")} #{I18n.t("errors.messages.invalid")}")
         return false
       end
 

@@ -35,6 +35,22 @@ env:
   PG_PASSWORD: gobierto
 
 jobs:
+  audit:
+    name: bundle audit
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+
+      # Accepted advisories are listed in .bundler-audit.yml
+      - name: Check gems for known vulnerabilities
+        run: |
+          gem install bundler-audit --no-document
+          bundle-audit check --update
+
   build:
     name: build
     runs-on: ubuntu-24.04

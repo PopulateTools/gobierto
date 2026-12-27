@@ -1,10 +1,14 @@
 module.exports = {
   moduleFileExtensions: [
-    "js"
+    "js",
+    "mjs",
+    "json"
   ],
   transform: {
-    "^.+\\.js$": "babel-jest"
+    "\\.m?js$": "<rootDir>/test/javascript/esbuild_transform.js"
   },
+  // Packages such as d3 and axios ship ES modules, which Jest can't load as they are
+  transformIgnorePatterns: [],
   testMatch: [
     '<rootDir>/test/**/*.test.js'
   ],

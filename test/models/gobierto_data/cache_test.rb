@@ -35,5 +35,19 @@ module GobiertoData
 
       refute_equal old_key, new_key
     end
+
+    def test_dataset_cache_returns_a_file_when_it_writes_it_and_when_it_reads_it
+      GobiertoData::Cache.expire_dataset_cache(dataset)
+
+      written = GobiertoData::Cache.dataset_cache(dataset, format: "csv") { "id,name" }
+      read = GobiertoData::Cache.dataset_cache(dataset, format: "csv") { flunk "The file should be in the cache" }
+
+      [written, read].each do |file|
+        assert_kind_of File, file
+        assert_equal "id,name", file.read
+      end
+    ensure
+      GobiertoData::Cache.expire_dataset_cache(dataset)
+    end
   end
 end

@@ -111,6 +111,9 @@ module Gobierto
     end
 
     # Psych safe loading
-    config.active_record.yaml_column_permitted_classes = [ActiveSupport::HashWithIndifferentAccess, Date, Matrix, OpenStruct, Symbol, GlobalID, URI::GID]
+    config.active_record.yaml_column_permitted_classes = [
+      ActiveSupport::HashWithIndifferentAccess, ActiveSupport::TimeWithZone, ActiveSupport::TimeZone,
+      BigDecimal, Date, GlobalID, Matrix, OpenStruct, Symbol, Time, URI::GID
+    ]
   end
 end

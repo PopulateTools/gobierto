@@ -57,8 +57,6 @@ module GobiertoData
         end
 
         dataset.update_column(:size, size_attribute)
-
-        return result
       end
 
       File.open(filename, "rb")

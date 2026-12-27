@@ -99,6 +99,7 @@ class RackAttackRulesTest < ActiveSupport::TestCase
     assert_equal({ limit: 1000, period: 3600 }, RackAttackRules::DEFAULTS["REQ_SUSTAINED"])
     assert_equal({ limit: 10, period: 10 }, RackAttackRules::DEFAULTS["AGENDAS"])
     assert_equal({ limit: 10, period: 10 }, RackAttackRules::DEFAULTS["BUDGETS_EXECUTION"])
+    assert_equal({ limit: 100, period: 10 }, RackAttackRules::DEFAULTS["DATA_API"])
   end
 
   def test_ai_crawler_names_the_crawler_from_its_user_agent

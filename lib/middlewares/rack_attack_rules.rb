@@ -42,7 +42,8 @@ module RackAttackRules
     def install!
       install_safelists
       install_blocklists
-      install_throttles
+      install_path_throttles
+      install_address_throttles
     end
 
     def enabled?
@@ -169,7 +170,7 @@ module RackAttackRules
       end
     end
 
-    def install_throttles
+    def install_path_throttles
       # Configuration#throttled? stops at the first rule whose limit is
       # exceeded, so registering the path rules first means the log names the
       # most specific rule. A rule that returns no discriminator never touches
@@ -191,7 +192,9 @@ module RackAttackRules
       end
 
       throttle("data api reads by ip", "DATA_API") { |request| client_ip(request) if data_api_read?(request) }
+    end
 
+    def install_address_throttles
       throttle("requests by ip burst", "REQ_BURST") { |request| client_ip(request) unless data_api_read?(request) }
       throttle("requests by ip sustained", "REQ_SUSTAINED") { |request| client_ip(request) }
     end

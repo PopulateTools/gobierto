@@ -26,10 +26,9 @@ runs:
         ruby-version: .ruby-version
         bundler-cache: true
 
-    # .nvmrc pins Node 18, but devbridge-autocomplete@2 requires Node >= 20.
     - uses: actions/setup-node@v4
       with:
-        node-version: 20
+        node-version-file: .nvmrc
         cache: yarn
 
     - name: Install JavaScript dependencies

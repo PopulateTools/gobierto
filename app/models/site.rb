@@ -249,7 +249,7 @@ class Site < ApplicationRecord
   def organization_required
     if (self.configuration.modules & %W{ GobiertoBudgets GobiertoObservatory }).any?
       if organization_id.blank?
-        errors[:base] << I18n.t('errors.messages.blank_for_modules')
+        errors.add(:base, I18n.t("errors.messages.blank_for_modules"))
       end
     end
   end

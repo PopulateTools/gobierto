@@ -134,7 +134,7 @@ module GobiertoAdmin
       def confirm_presence_of_homepage
         if site.try(:configuration)
           if page == GlobalID::Locator.locate(site.configuration.try(:home_page_item_id)) && visibility_level == "draft"
-            errors[:base] << I18n.t("errors.messages.page_as_homepage")
+            errors.add(:base, I18n.t("errors.messages.page_as_homepage"))
           end
         end
       end

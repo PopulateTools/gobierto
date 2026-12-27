@@ -32,7 +32,7 @@ module GobiertoCommon
       return if custom_records.empty?
       custom_records.each do |custom_record|
         if custom_record.custom_user_field.mandatory? && custom_record.value.blank?
-          errors[:base] << "#{custom_record.custom_user_field.localized_title} #{I18n.t('errors.messages.blank')}"
+          errors.add(:base, "#{custom_record.custom_user_field.localized_title} #{I18n.t("errors.messages.blank")}")
         end
       end
     end

@@ -90,7 +90,7 @@ module GobiertoPlans
               @resource = @form.plan
               %w(categories statuses).each do |key|
                 create_or_update_vocabulary_and_terms(@resource, key) do |vocabulary|
-                  return unless vocabulary
+                  raise ActiveRecord::Rollback unless vocabulary
 
                   @resource.update_attribute(GobiertoPlans::Plan.reflect_on_association("#{key}_vocabulary").foreign_key, vocabulary.id)
                 end
@@ -106,7 +106,7 @@ module GobiertoPlans
                   exclude_links: false,
                   exclude_relationships: false,
                   vocabularies_adapter: :json_api
-                ) and return
+                )
               end
             else
               api_errors_render(@form, adapter: :json_api)

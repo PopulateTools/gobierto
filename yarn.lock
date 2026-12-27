@@ -686,7 +686,16 @@
   resolved "https://registry.yarnpkg.com/@eslint/object-schema/-/object-schema-2.1.4.tgz#9e69f8bb4031e11df79e03db09f9dbbae1740843"
   integrity sha512-BsWiH1yFGjXXS2yvrf5LyuoSIIbPrGUWob917o+BTKuZ7qJdxX8aJLRxs1fS9n6r7vESrq1OUqb68dANcFXuQQ==
 
-"@finos/perspective-viewer@0.6.2":
+"@finos/perspective-viewer-datagrid@0.6.2":
+  version "0.6.2"
+  resolved "https://registry.yarnpkg.com/@finos/perspective-viewer-datagrid/-/perspective-viewer-datagrid-0.6.2.tgz#2bd89b5d8d0aa5455ffd23174f0b1aeed4abb8cb"
+  integrity sha512-41jprfPyxC1CUpVosFBISgiJqR3gxhaHfQECMxk53RXJrLxg6w8Y+JacmAVn9yQXXNarMIqp6ZgGT7b+tGtonw==
+  dependencies:
+    "@finos/perspective" "^0.6.2"
+    "@finos/perspective-viewer" "^0.6.2"
+    regular-table "=0.2.1"
+
+"@finos/perspective-viewer@0.6.2", "@finos/perspective-viewer@^0.6.2":
   version "0.6.2"
   resolved "https://registry.npmjs.org/@finos/perspective-viewer/-/perspective-viewer-0.6.2.tgz"
   integrity sha512-05CAFCRnuPIz8B/DQIYx+71lNujZsSK+hHFkEswGe1Vubg0Q/V0ofWCosO36Vz9QKEkLeKUSu5qorB11RYaw8A==
@@ -705,7 +714,7 @@
     lodash "^4.17.4"
     mobile-drag-drop "^2.3.0-rc.2"
 
-"@finos/perspective@^0.6.2":
+"@finos/perspective@0.6.2", "@finos/perspective@^0.6.2":
   version "0.6.2"
   resolved "https://registry.npmjs.org/@finos/perspective/-/perspective-0.6.2.tgz"
   integrity sha512-Sm/+1+mBx18eIhhm4HrG/fa3Rx76L3ljjsMocFQKZ2rlBlIaQjDWloxWW3jVRFj9z0/XLy4gqiqXdnH6CDO5JA==
@@ -5445,6 +5454,11 @@ regexp-to-ast@0.4.0:
   version "0.4.0"
   resolved "https://registry.npmjs.org/regexp-to-ast/-/regexp-to-ast-0.4.0.tgz"
   integrity sha512-4qf/7IsIKfSNHQXSwial1IFmfM1Cc/whNBQqRwe0V2stPe7KmN1U0tWQiIx6JiirgSrisjE0eECdNf7Tav1Ntw==
+
+regular-table@=0.2.1:
+  version "0.2.1"
+  resolved "https://registry.yarnpkg.com/regular-table/-/regular-table-0.2.1.tgz#af3d1efeeebe7d8071eda4e0dda689b4683ae156"
+  integrity sha512-24cKRtO/Gkj1p16mvqvkqWCTJSngAtFhYea7bax9XzNjTOy2DAF/507bQE+5zjq/qydfFXOUpTjnAjyIC1E5ug==
 
 require-directory@^2.1.1:
   version "2.1.1"

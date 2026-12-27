@@ -29,6 +29,31 @@ class RackAttackTest < ActionDispatch::IntegrationTest
     end
   end
 
+  def test_data_api_reads_have_their_own_limit
+    with_current_site(site) do
+      with_rack_attack("RACK_ATTACK_REQ_BURST_LIMIT" => "1", "RACK_ATTACK_DATA_API_LIMIT" => "3") do
+        3.times { get "/api/v1/data/datasets.json", headers: public_client_headers }
+        assert_response :success
+
+        get "/api/v1/data/datasets.json", headers: public_client_headers
+        assert_response :too_many_requests
+
+        get "/api/v1/search", params: { query: "pre" }, headers: public_client_headers
+        assert_not_equal 429, response.status
+      end
+    end
+  end
+
+  def test_data_api_writes_count_for_the_burst_limit
+    with_current_site(site) do
+      with_rack_attack("RACK_ATTACK_REQ_BURST_LIMIT" => "1") do
+        2.times { post "/api/v1/data/datasets.json", headers: public_client_headers }
+
+        assert_response :too_many_requests
+      end
+    end
+  end
+
   def test_calendar_navigation_within_the_agendas_limit_is_not_throttled
     with_current_site(site) do
       with_rack_attack do

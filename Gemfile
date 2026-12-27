@@ -46,10 +46,10 @@ gem "aws-sdk-s3", "~> 1"
 gem "aws-ses", git: "https://github.com/zebitex/aws-ses.git", ref: "78-sigv4-problem"
 
 # Calendar view component
-gem "simple_calendar", "~> 2.2"
+gem "simple_calendar", "~> 3.1"
 
 # Search client
-gem "pg_search", "2.3.5"
+gem "pg_search"
 
 # Search client indexing sanitizer
 gem "rails-html-sanitizer"

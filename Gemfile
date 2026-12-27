@@ -79,7 +79,7 @@ gem "google-api-client"
 gem "exchanger"
 
 # Web Services: Alcobendas, Valencia
-gem "savon", "~> 2.17.2"
+gem "savon", "~> 2.18.1"
 
 # Gobierto budgets data
 gem "gobierto_budgets_data", git: "https://github.com/PopulateTools/gobierto_budgets_data.git"

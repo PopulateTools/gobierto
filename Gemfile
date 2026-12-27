@@ -11,7 +11,7 @@ gem "cookies_eu"
 gem "dalli"
 gem "hashie"
 gem "ine-places"
-gem "jbuilder", "~> 2.5"
+gem "jbuilder", "~> 2.13"
 gem "mechanize"
 gem "meta-tags"
 gem "paper_trail"
@@ -26,7 +26,7 @@ gem "bootsnap"
 gem "truncate_html"
 gem "rake", "~> 13.0"
 # https://stackoverflow.com/questions/79360526/uninitialized-constant-activesupportloggerthreadsafelevellogger-nameerror
-gem 'concurrent-ruby', '1.3.7'
+gem 'concurrent-ruby', '1.3.8'
 
 # Frontend
 gem "i18n-js", ">= 3.0.0.rc11" # required to i18n-tasks
@@ -46,10 +46,10 @@ gem "aws-sdk-s3", "~> 1"
 gem "aws-ses", git: "https://github.com/zebitex/aws-ses.git", ref: "78-sigv4-problem"
 
 # Calendar view component
-gem "simple_calendar", "~> 2.2"
+gem "simple_calendar", "~> 2.4"
 
 # Search client
-gem "pg_search", "2.3.5"
+gem "pg_search", "2.3.7"
 
 # Search client indexing sanitizer
 gem "rails-html-sanitizer"
@@ -116,10 +116,10 @@ gem 'net-smtp', require: false
 gem 'net-pop', require: false
 gem 'psych', '~> 3.3', '>= 3.3.0'
 gem 'matrix'
-gem "webrick", "~> 1.8"
+gem "webrick", "~> 1.9"
 gem 'prime'
 gem 'net-imap'
-gem 'base64', '~> 0.2.0'
+gem 'base64', '~> 0.3.0'
 
 # Debugging
 gem "pry"

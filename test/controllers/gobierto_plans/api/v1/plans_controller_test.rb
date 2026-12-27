@@ -867,6 +867,23 @@ module GobiertoPlans
 
         # POST /api/v1/plans/plan-type-slug
         # POST /api/v1/plans/plan-type-slug.json
+        def test_create_with_invalid_vocabulary_terms_creates_nothing
+          params = valid_params
+          params[:data][:attributes][:statuses_vocabulary_terms].first[:name_translations] = nil
+
+          with(site:) do
+            assert_no_difference(
+              ["GobiertoPlans::Plan.count", "GobiertoPlans::Node.count", "GobiertoCommon::Vocabulary.count", "GobiertoCommon::Term.count"]
+            ) do
+              post gobierto_plans_api_v1_plan_type_plans_path(plan_type.slug), headers: { Authorization: admin_token }, as: :json, params: params
+            end
+
+            assert_response :unprocessable_entity
+          end
+        end
+
+        # POST /api/v1/plans/plan-type-slug
+        # POST /api/v1/plans/plan-type-slug.json
         def test_create_with_admin_token_without_vocabularies_and_projects
           with(site:) do
             assert_difference(

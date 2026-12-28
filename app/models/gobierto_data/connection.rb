@@ -155,8 +155,9 @@ module GobiertoData
       end
 
       def connected_with?(db_conf)
-        connection_specification_name == name &&
-          connection_pool.db_config.configuration_hash == db_conf.symbolize_keys
+        # There is no pool when the only configuration established was invalid
+        pool = connection_handler.retrieve_connection_pool(name)
+        pool.present? && pool.db_config.configuration_hash == db_conf.symbolize_keys
       end
 
       def connection_key_from_options(write, include_draft)

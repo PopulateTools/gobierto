@@ -18,6 +18,10 @@ module RackAttackRules
   BUDGETS_EXECUTION_PATH = %r{\A/presupuestos/ejecucion(?:[/.]|\z)}
   NEGATIVE_YEAR_PATH = %r{\A/presupuestos/ejecucion/-\d+\z}
 
+  # A page of the observatory reads its charts from this API with about 50
+  # requests at once, more than the burst limit allows.
+  DATA_API_PATH = %r{\A/api/v1/data/}
+
   STATIC_PATH = %r{\A/(?:assets|packs|fonts|images|javascripts|stylesheets)/|\A/(?:favicon\.ico|robots\.txt)\z}
 
   # Crawlers that collect training data for language models. Each one crawls
@@ -30,6 +34,7 @@ module RackAttackRules
     "AGENDAS" => { limit: 10, period: 10 },
     "AGENDAS_BOGUS_DATE" => { limit: 10, period: 3600 },
     "BUDGETS_EXECUTION" => { limit: 10, period: 10 },
+    "DATA_API" => { limit: 100, period: 10 },
     "AI_CRAWLERS" => { limit: 30, period: 60 }
   }.freeze
 
@@ -37,7 +42,8 @@ module RackAttackRules
     def install!
       install_safelists
       install_blocklists
-      install_throttles
+      install_path_throttles
+      install_address_throttles
     end
 
     def enabled?
@@ -105,6 +111,10 @@ module RackAttackRules
       request.get? || request.head?
     end
 
+    def data_api_read?(request)
+      read_request?(request) && DATA_API_PATH.match?(request.path)
+    end
+
     # Same window and same parser as
     # GobiertoPeople::DatesRangeHelper#calendar_date_params_within_window?, so
     # the middleware and the controller cannot disagree about what is out of
@@ -160,7 +170,7 @@ module RackAttackRules
       end
     end
 
-    def install_throttles
+    def install_path_throttles
       # Configuration#throttled? stops at the first rule whose limit is
       # exceeded, so registering the path rules first means the log names the
       # most specific rule. A rule that returns no discriminator never touches
@@ -181,7 +191,11 @@ module RackAttackRules
         client_ip(request) if read_request?(request) && BUDGETS_EXECUTION_PATH.match?(request.path)
       end
 
-      throttle("requests by ip burst", "REQ_BURST") { |request| client_ip(request) }
+      throttle("data api reads by ip", "DATA_API") { |request| client_ip(request) if data_api_read?(request) }
+    end
+
+    def install_address_throttles
+      throttle("requests by ip burst", "REQ_BURST") { |request| client_ip(request) unless data_api_read?(request) }
       throttle("requests by ip sustained", "REQ_SUSTAINED") { |request| client_ip(request) }
     end
 

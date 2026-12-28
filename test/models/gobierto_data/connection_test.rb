@@ -118,6 +118,13 @@ module GobiertoData
       assert_raises(Exception) { Connection.test_connection_config(invalid_connection_config) }
     end
 
+    def test_queries_succeed_when_the_first_config_of_the_process_is_invalid
+      Connection.remove_connection
+      assert_raises(ActiveRecord::AdapterNotSpecified) { Connection.test_connection_config(invalid_connection_config) }
+
+      assert Connection.test_connection_config(valid_connection_config)
+    end
+
     def test_queries_with_the_same_config_reuse_the_connection_pool
       Connection.execute_query(site, "SELECT COUNT(*) FROM users")
       pool = Connection.connection_pool

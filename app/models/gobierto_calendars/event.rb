@@ -99,7 +99,7 @@ module GobiertoCalendars
           collection_items.item_id = #{table_name}.id")
     end
 
-    enum state: { pending: 0, published: 1 }
+    enum :state, { pending: 0, published: 1 }
 
     def parameterize
       { container_slug: container.slug, slug: slug }

@@ -9,7 +9,7 @@ module GobiertoData
     belongs_to :dataset
     belongs_to :query, optional: true
     belongs_to :user
-    enum privacy_status: { open: 0, closed: 1 }
+    enum :privacy_status, { open: 0, closed: 1 }
 
     translates :name
 

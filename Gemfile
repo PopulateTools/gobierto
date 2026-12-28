@@ -17,7 +17,7 @@ gem "meta-tags"
 gem "paper_trail"
 gem "paranoia"
 gem "pg", "~> 1.1"
-gem "rails", "~> 6.1.7.7"
+gem "rails", "~> 6.1.7.10"
 gem "redcarpet", require: true
 gem "responders"
 gem "ruby_px"

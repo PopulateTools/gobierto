@@ -30,11 +30,11 @@ module GobiertoPeople
         time_conditions = []
 
         if start_date.present?
-          time_conditions.push("#{table_name}.#{association_attrs[:start_attribute]} >= '#{start_date.to_s(:db)}'")
+          time_conditions.push("#{table_name}.#{association_attrs[:start_attribute]} >= '#{start_date.to_fs(:db)}'")
         end
 
         if end_date.present?
-          time_conditions.push("#{table_name}.#{association_attrs[:end_attribute]} <= '#{end_date.to_s(:db)}'")
+          time_conditions.push("#{table_name}.#{association_attrs[:end_attribute]} <= '#{end_date.to_fs(:db)}'")
         end
 
         association = association_attrs[:model].where(person_fk => @relation.select("id"))

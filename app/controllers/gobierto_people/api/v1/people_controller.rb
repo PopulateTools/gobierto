@@ -111,8 +111,8 @@ module GobiertoPeople
               url: gobierto_people_person_past_events_url(
                 record.slug,
                 page: false,
-                start_date: year_month.to_date.to_s(:db),
-                end_date: (year_month.to_date + 1.month).to_s(:db)
+                start_date: year_month.to_date.to_fs(:db),
+                end_date: (year_month.to_date + 1.month).to_fs(:db)
               )
             }
           }

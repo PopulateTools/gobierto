@@ -38,7 +38,7 @@ rescue ActiveRecord::NoDatabaseError
   puts $!
 end
 
-I18n.fallbacks.map(ca: :es)
-I18n.fallbacks.map(es: :ca)
-I18n.fallbacks.map(en: :es)
+# I18n stores the fallbacks of a locale the first time they are read, and Active Support
+# reads those of :en during the boot: mappings added to I18n.fallbacks would be ignored.
+I18n.fallbacks = I18n::Locale::Fallbacks.new(ca: :es, es: :ca, en: :es)
 

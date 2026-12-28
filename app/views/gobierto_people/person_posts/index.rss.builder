@@ -10,7 +10,7 @@ xml.rss :version => "2.0", "xmlns:atom" => "http://www.w3.org/2005/Atom" do
       xml.item do
         xml.title post.title
         xml.description post.body.html_safe
-        xml.pubDate post.created_at.to_s(:rfc822)
+        xml.pubDate post.created_at.to_fs(:rfc822)
         xml.link gobierto_people_person_post_url(post.person, post)
         xml.guid gobierto_people_person_post_url(post.person, post)
       end

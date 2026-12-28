@@ -44,7 +44,7 @@ module GobiertoPeople
     end
 
     def db_date(date)
-      "'#{Trip.sanitize_sql date.to_s(:db)}'"
+      "'#{Trip.sanitize_sql date.to_fs(:db)}'"
     end
 
     def base_trips

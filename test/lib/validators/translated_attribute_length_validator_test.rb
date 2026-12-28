@@ -31,8 +31,8 @@ class TranslatedAttributePresenceValidatorTest < ActiveSupport::TestCase
       end.attributes.delete(:title_translations)
 
       _validate_callbacks.each do |callback|
-        if callback.raw_filter.respond_to? :attributes
-          callback.raw_filter.attributes.delete :title_translations
+        if callback.filter.respond_to? :attributes
+          callback.filter.attributes.delete :title_translations
         end
       end
     end

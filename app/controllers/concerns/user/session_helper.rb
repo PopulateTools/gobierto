@@ -44,7 +44,8 @@ module User::SessionHelper
   end
 
   def after_sign_in_path(referrer_url = nil)
-    referrer_url.presence || root_path
+    # The referrer can be a page outside the site: ignore it
+    url_from(referrer_url) || root_path
   end
 
   def after_sign_out_path

@@ -25,7 +25,10 @@ Bundler.require(*Rails.groups)
 module Gobierto
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults "6.1"
+    config.load_defaults "7.0"
+
+    # SHA256 would sign out every user and break the signed ids already sent.
+    config.active_support.key_generator_hash_digest_class = OpenSSL::Digest::SHA1
 
     config.active_record.schema_format = :sql
 

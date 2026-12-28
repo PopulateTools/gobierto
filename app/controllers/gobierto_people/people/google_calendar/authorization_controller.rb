@@ -15,7 +15,7 @@ module GobiertoPeople
             token_store = Google::Auth::Stores::FileTokenStore.new(file: Tempfile.new.path)
             authorizer = Google::Auth::WebUserAuthorizer.new(client_id, scope, token_store, new_gobierto_people_google_calendar_authorization_path)
 
-            redirect_to authorizer.get_authorization_url(login_hint: @person.id, request: request)
+            redirect_to authorizer.get_authorization_url(login_hint: @person.id, request: request), allow_other_host: true
           else
             client_secrets = Google::APIClient::ClientSecrets.load(client_secret_path)
 
@@ -26,7 +26,7 @@ module GobiertoPeople
             @configuration.google_calendar_credentials = { GobiertoPeople::GoogleCalendar::CalendarIntegration::USERNAME => auth_client.to_json }.to_yaml
             @configuration.save!
 
-            redirect_to edit_gobierto_people_person_google_calendar_calendars_url(@person.slug, host: @person.site.domain), notice: t('.success')
+            redirect_to edit_gobierto_people_person_google_calendar_calendars_url(@person.slug, host: @person.site.domain), notice: t('.success'), allow_other_host: true
           end
         end
 

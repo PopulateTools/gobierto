@@ -5,7 +5,7 @@ module GobiertoPeople
     before_action :check_active_submodules
 
     def index
-      redirect_to gifts_service_url and return if gifts_service_url.present?
+      redirect_to(gifts_service_url, allow_other_host: true) and return if gifts_service_url.present?
 
       redirect_back(fallback_location: root_path, notice: t(".error")) unless engine_overrides?
 

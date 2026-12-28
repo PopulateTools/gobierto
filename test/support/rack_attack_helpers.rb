@@ -4,7 +4,7 @@ module RackAttackHelpers
   # Rack::Attack is disabled in the test environment. This enables it for the
   # duration of the block with its own cache and its own limits, and restores
   # the configuration afterwards.
-  def with_rack_attack(environment = {})
+  def with_rack_attack(environment = {}, &block)
     previous_enabled = Rack::Attack.enabled
     previous_store = Rack::Attack.cache.store
 
@@ -13,7 +13,8 @@ module RackAttackHelpers
 
     with_environment(environment) do
       install_rack_attack_rules
-      yield
+      # The count starts again when the period of a limit ends
+      Timecop.freeze(&block)
     end
   ensure
     Rack::Attack.enabled = previous_enabled

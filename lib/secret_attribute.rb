@@ -13,17 +13,17 @@ class SecretAttribute
   end
 
   def self.salt
-    Rails.application.secrets.secret_key_base
+    Rails.application.secret_key_base
   end
   private_class_method :salt
 
   def self.encrypt(plain_text)
-    crypt = ActiveSupport::MessageEncryptor.new(Rails.application.secrets.secret_key_base[0..31])
+    crypt = ActiveSupport::MessageEncryptor.new(Rails.application.secret_key_base[0..31])
     crypt.encrypt_and_sign(plain_text)
   end
 
   def self.decrypt(encrypted_text)
-    crypt = ActiveSupport::MessageEncryptor.new(Rails.application.secrets.secret_key_base[0..31])
+    crypt = ActiveSupport::MessageEncryptor.new(Rails.application.secret_key_base[0..31])
     crypt.decrypt_and_verify(encrypted_text)
   end
 

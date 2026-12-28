@@ -6,11 +6,11 @@ class AsymmetricEncryptorTest < Minitest::Test
   include AsymmetricEncryptorHelpers
 
   def testing_encryptor
-    stub_application_secrets_with_test_certificate
+    set_test_certificate
     AsymmetricEncryptor.new('test_certificate')
   end
 
-  def test_invalid_with_key_not_defined_in_secrets
+  def test_invalid_with_undefined_key
     assert_raises(ArgumentError) do
       AsymmetricEncryptor.new('invalid_name')
     end

@@ -13,9 +13,10 @@ Sidekiq.configure_client do |config|
   config.redis = redis_sidekiq_params
 end
 
+# Without credentials configured nobody gets in: a blank user is not nil
 Sidekiq::Web.use(Rack::Auth::Basic) do |user, password|
   [user, password] == [
-    Rails.application.secrets.sidekiq_web_usr,
-    Rails.application.secrets.sidekiq_web_pwd
+    ENV["SIDEKIQ_WEB_USR"].presence,
+    ENV["SIDEKIQ_WEB_PWD"].presence
   ]
 end

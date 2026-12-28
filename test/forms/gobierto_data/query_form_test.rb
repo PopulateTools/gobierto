@@ -36,6 +36,12 @@ module GobiertoData
       }
     end
 
+    def test_name_replaces_the_translation_of_the_current_locale
+      form = subject.new(id: query.id, site_id: site.id, name: "Citizens")
+
+      assert_equal query.name_translations.merge("en" => "Citizens"), form.name_translations
+    end
+
     def test_create_new_with_valid_attributes
       form = subject.new(valid_attributes)
 

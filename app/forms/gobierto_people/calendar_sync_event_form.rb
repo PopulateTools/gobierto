@@ -86,16 +86,16 @@ module GobiertoPeople
 
     def title_translations
       h = available_locales_to_hash
-      h.merge(site.configuration.default_locale => title)
+      h.merge(site.configuration.default_locale.to_s => title)
     end
 
     def description_translations
       h = available_locales_to_hash
-      h.merge(site.configuration.default_locale => description)
+      h.merge(site.configuration.default_locale.to_s => description)
     end
 
     def available_locales_to_hash
-      Hash[I18n.available_locales.map { |x| [x, nil] }]
+      I18n.available_locales.to_h { |locale| [locale.to_s, nil] }
     end
 
     def save_event

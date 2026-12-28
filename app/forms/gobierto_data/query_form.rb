@@ -42,7 +42,7 @@ module GobiertoData
     def name_translations
       @name_translations ||= begin
                                (query.name_translations || available_locales_blank_translations).tap do |translations|
-                                 translations[I18n.locale] = name if name.present?
+                                 translations[I18n.locale.to_s] = name if name.present?
                                end
                              end
     end

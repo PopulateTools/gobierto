@@ -42,7 +42,7 @@ module GobiertoDashboards
 
     def title_translations
       @title_translations ||= (resource.title_translations || available_locales_blank_translations).tap do |translations|
-        translations[I18n.locale] = @title if @title.present?
+        translations[I18n.locale.to_s] = @title if @title.present?
       end
     end
 

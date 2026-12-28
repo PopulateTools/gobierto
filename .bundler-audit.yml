@@ -2,7 +2,7 @@
 # Advisories without a fix in the versions we can install today. Each block says
 # which step of https://github.com/PopulateTools/issues/issues/2178 removes it.
 ignore:
-  # Rails 7.0 gets no security releases: fixed from Rails 7.1 to 8.1 (step 4).
+  # Rails 7.1 gets no security releases: fixed from Rails 7.2 to 8.1 (step 4).
   # Action Mailbox and Active Storage are not loaded, see config/application.rb.
   # actionmailbox
   - GHSA-5957-c7qm-m469
@@ -19,10 +19,7 @@ ignore:
   - GHSA-68p9-83h6-5wpj
   - GHSA-rq8q-p985-fjq7
   - GHSA-v6rj-xm57-3p59
-  # activerecord
-  - CVE-2025-55193
   # activestorage
-  - CVE-2025-24293
   - CVE-2026-33173
   - CVE-2026-33174
   - CVE-2026-33195
@@ -40,11 +37,6 @@ ignore:
   - CVE-2026-33170
   - CVE-2026-33176
   - GHSA-8474-xrp6-wh69
-
-  # psych is pinned to 3.x until Rails 7.1 (step 4)
-  - GHSA-cc8r-2g8f-7gh9
-  - GHSA-g66p-mmhj-j648
-  - GHSA-jq8v-72r3-49jr
 
   # simplecov 1.x is a major update of a test-only gem (step 10)
   - GHSA-v34c-wjr3-v6v9

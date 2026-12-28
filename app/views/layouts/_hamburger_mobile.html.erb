@@ -15,7 +15,7 @@
           <% if section_item.item_type == "GobiertoCms::Section" %>
             <%= render partial: "gobierto_cms/layouts/navigation", locals: { section: section_item.item } %>
           <% elsif section_item.item_type == "GobiertoModule" %>
-            <%= render_if_exists "#{section_item.item_id.underscore}/layouts/navigation.main", { show_active: false } %>
+            <%= render_if_exists "#{section_item.item_id.underscore}/layouts/navigation_main", { show_active: false } %>
           <% end %>
           <div class="dropdown-button js-item-toggle">
             <div class="button-container">
@@ -27,7 +27,7 @@
           <div class="navigation-subitem js-slider">
             <div class="subitem-container">
               <% if section_item.item_type == "GobiertoModule" %>
-                <%= render_if_exists "#{section_item.item_id.underscore}/layouts/navigation.sub" %>
+                <%= render_if_exists "#{section_item.item_id.underscore}/layouts/navigation_sub" %>
               <% end %>
             </div>
           </div>
@@ -39,7 +39,7 @@
     <% current_site.configuration.modules_with_frontend_enabled.each do |site_module| %>
       <div class="navigation-wrap">
         <div class="navigation-item column">
-          <%= render_if_exists "#{site_module.underscore}/layouts/navigation.main", { show_active: false } %>
+          <%= render_if_exists "#{site_module.underscore}/layouts/navigation_main", { show_active: false } %>
           <div class="dropdown-button js-item-toggle">
             <div class="button-container">
               <i class="fas fa-caret-down"></i>
@@ -49,7 +49,7 @@
         <div class="navigation-subitem-container">
           <div class="navigation-subitem js-slider <%= class_if("is-open", site_module.underscore == current_module) %>">
             <div class="subitem-container">
-              <%= render_if_exists "#{site_module.underscore}/layouts/navigation.sub", { show_main: true } %>
+              <%= render_if_exists "#{site_module.underscore}/layouts/navigation_sub", { show_main: true } %>
             </div>
           </div>
         </div>

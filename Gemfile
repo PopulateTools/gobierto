@@ -17,7 +17,7 @@ gem "meta-tags"
 gem "paper_trail"
 gem "paranoia"
 gem "pg", "~> 1.1"
-gem "rails", "~> 6.1.7.7"
+gem "rails", "~> 7.0.10"
 gem "redcarpet", require: true
 gem "responders"
 gem "ruby_px"
@@ -25,8 +25,6 @@ gem "before_renders"
 gem "bootsnap"
 gem "truncate_html"
 gem "rake", "~> 13.0"
-# https://stackoverflow.com/questions/79360526/uninitialized-constant-activesupportloggerthreadsafelevellogger-nameerror
-gem 'concurrent-ruby', '1.3.7'
 
 # Frontend
 gem "i18n-js", ">= 3.0.0.rc11" # required to i18n-tasks

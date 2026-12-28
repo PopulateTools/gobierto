@@ -30,6 +30,8 @@ module Gobierto
     # SHA256 would sign out every user and break the signed ids already sent.
     config.active_support.key_generator_hash_digest_class = OpenSSL::Digest::SHA1
 
+    config.active_support.to_time_preserves_timezone = :zone
+
     config.active_record.schema_format = :sql
 
     # GobiertoData::Cache names its folders after the cache_key of the datasets

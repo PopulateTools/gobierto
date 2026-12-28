@@ -33,6 +33,9 @@ require "selenium/webdriver"
 require "simplecov"
 require "simplecov-cobertura"
 
+# The paths of the default locale have no prefix, so the routes have to load with
+# the default locale of the application.
+Rails.application.reload_routes_unless_loaded
 I18n.default_locale = :en
 Time.zone = "Madrid"
 

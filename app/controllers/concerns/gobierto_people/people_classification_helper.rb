@@ -48,7 +48,7 @@ module GobiertoPeople
       last_event_update = GobiertoCalendars::Event.with_deleted.by_site(current_site).maximum(:updated_at)
       last_person_update = current_site.people.maximum(:updated_at)
 
-      [last_event_update, last_person_update].map { |time| time&.utc&.to_s(:usec) }.join("-")
+      [last_event_update, last_person_update].map { |time| time&.utc&.to_fs(:usec) }.join("-")
     end
   end
 end

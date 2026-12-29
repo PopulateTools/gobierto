@@ -2,12 +2,11 @@
 # Advisories without a fix in the versions we can install today. Each block says
 # which step of https://github.com/PopulateTools/issues/issues/2178 removes it.
 ignore:
-  # Rails 6.1 gets no security releases: fixed from Rails 7.0 to 8.1 (step 4).
+  # Rails 7.0 gets no security releases: fixed from Rails 7.1 to 8.1 (step 4).
   # Action Mailbox and Active Storage are not loaded, see config/application.rb.
   # actionmailbox
   - GHSA-5957-c7qm-m469
   # actionpack
-  - CVE-2024-54133
   - GHSA-2586-8ghr-69fj
   - GHSA-gmj8-hvj3-49mw
   - GHSA-r9jg-fmfx-2gv6

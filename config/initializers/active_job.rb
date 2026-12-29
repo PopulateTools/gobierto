@@ -7,5 +7,5 @@ end
 # A mail queued inside a transaction would look for records that the transaction
 # has not committed yet, and fail until the retry that comes after the commit
 ActiveSupport.on_load(:action_mailer) do
-  ActionMailer::MailDeliveryJob.enqueue_after_transaction_commit = :always
+  ActionMailer::MailDeliveryJob.enqueue_after_transaction_commit = true
 end

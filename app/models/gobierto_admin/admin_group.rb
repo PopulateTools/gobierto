@@ -14,6 +14,6 @@ module GobiertoAdmin
 
     validates :name, presence: true, uniqueness: { scope: [:site_id, :group_type] }
 
-    enum group_type: { normal: 0, system: 1 }
+    enum :group_type, { normal: 0, system: 1 }
   end
 end

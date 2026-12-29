@@ -33,7 +33,7 @@ module GobiertoCommon
     # These methods are very inefficient
     def keys
       @keys ||= if redis_cache?
-                  Rails.cache.redis.keys(clear_match_prefix) + Rails.cache.redis.keys(clear_match_middle)
+                  Rails.cache.redis.with { |redis| redis.keys(clear_match_prefix) + redis.keys(clear_match_middle) }
                 else
                   Rails.cache.instance_variable_get(:@data).keys.select do |key|
                     [clear_match_prefix, clear_match_middle].any? { |expression| expression.match?(key) }

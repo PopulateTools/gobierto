@@ -92,7 +92,7 @@ class Site < ApplicationRecord
 
   scope :sorted, -> { order(created_at: :desc) }
 
-  enum visibility_level: { draft: 0, active: 1 }
+  enum :visibility_level, { draft: 0, active: 1 }
 
   translates :name, :title
 

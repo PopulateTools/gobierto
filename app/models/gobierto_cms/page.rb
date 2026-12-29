@@ -45,7 +45,7 @@ module GobiertoCms
     after_create :add_item_to_collection
     after_restore :set_slug
 
-    enum visibility_level: { draft: 0, active: 1 }
+    enum :visibility_level, { draft: 0, active: 1 }
 
     validates :site, :title, :body, :published_on, presence: true
     validates :slug, uniqueness: { scope: :site_id }

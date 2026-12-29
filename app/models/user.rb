@@ -33,10 +33,10 @@ class User < ApplicationRecord
   scope :sorted, -> { order(created_at: :desc) }
   scope :by_site, ->(site) { where(site: site) }
 
-  enum gender: { male: 0, female: 1 }
-  enum notification_frequency: {
+  enum :gender, { male: 0, female: 1 }
+  enum :notification_frequency, {
     disabled: 0, immediate: 1, hourly: 2, daily: 3, weekly: 4
-  }, _suffix: :notifications
+  }, suffix: :notifications
 
   def verified_in_site?(site)
     site_verification(site).present?

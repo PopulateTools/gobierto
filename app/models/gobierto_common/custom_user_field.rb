@@ -3,7 +3,7 @@ module GobiertoCommon
     belongs_to :site
     has_many :records, dependent: :destroy, class_name: "CustomUserFieldRecord"
 
-    enum field_type: { string: 0, paragraph: 1, single_option: 2, multiple_options: 3 }
+    enum :field_type, { string: 0, paragraph: 1, single_option: 2, multiple_options: 3 }
 
     scope :sorted, -> { order(position: :asc) }
 

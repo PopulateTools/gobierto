@@ -5,7 +5,7 @@ class GobiertoAdmin::Moderation < ApplicationRecord
   belongs_to :admin, optional: true
   belongs_to :moderable, polymorphic: true
 
-  enum stage: { unsent: 0,
+  enum :stage, { unsent: 0,
                 sent: 1,
                 in_review: 2,
                 approved: 3,

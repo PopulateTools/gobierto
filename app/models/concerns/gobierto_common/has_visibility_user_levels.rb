@@ -3,7 +3,7 @@ module GobiertoCommon
     extend ActiveSupport::Concern
 
     included do
-      enum visibility_user_level: { registered: 0, verified: 1 }
+      enum :visibility_user_level, { registered: 0, verified: 1 }
       validates :visibility_user_level, presence: true
     end
 

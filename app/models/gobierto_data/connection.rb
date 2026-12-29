@@ -27,7 +27,7 @@ module GobiertoData
           raise ActiveRecord::StatementInvalid.new("Query not allowed")
         end
 
-        with_connection(db_config(site), fallback: null_query, connection_key: connection_key_from_options(write, include_draft), draft: write || include_draft) do
+        with_site_database(db_config(site), fallback: null_query, connection_key: connection_key_from_options(write, include_draft), draft: write || include_draft) do
           event = nil
           if include_stats
             ActiveSupport::Notifications.subscribe("sql.active_record") do |name, start, finish, id, payload|
@@ -37,7 +37,7 @@ module GobiertoData
             end
           end
 
-          execution = connection_pool.connection.execute(query) || null_query
+          execution = connection_pool.lease_connection.execute(query) || null_query
 
           if include_stats
             {
@@ -59,10 +59,10 @@ module GobiertoData
           raise ActiveRecord::StatementInvalid.new("Query not allowed")
         end
 
-        with_connection(db_config(site), fallback: null_query, connection_key: connection_key_from_options(false, include_draft), draft: include_draft) do
+        with_site_database(db_config(site), fallback: null_query, connection_key: connection_key_from_options(false, include_draft), draft: include_draft) do
           csv  = []
           # Get the raw connection (in our case the pg connection object)
-          pg_connection = connection_pool.connection.raw_connection
+          pg_connection = connection_pool.lease_connection.raw_connection
           pg_connection.copy_data("COPY (#{query}) TO STDOUT WITH (FORMAT CSV, HEADER TRUE, DELIMITER '#{csv_options_params[:col_sep]}', FORCE_QUOTE *);") do
             while row = pg_connection.get_copy_data
               csv.push(row)
@@ -102,10 +102,10 @@ module GobiertoData
       def execute_write_query_from_file_using_stdin(site, query, file_path: nil, include_draft: false)
         return unless file_path.present?
 
-        with_connection(db_config(site), fallback: configuration_missing_error, connection_key: :write_db_config) do
-          connection_pool.connection.execute("CREATE SCHEMA IF NOT EXISTS draft") if include_draft
+        with_site_database(db_config(site), fallback: configuration_missing_error, connection_key: :write_db_config) do
+          connection_pool.lease_connection.execute("CREATE SCHEMA IF NOT EXISTS draft") if include_draft
 
-          raw_connection = connection_pool.connection.raw_connection
+          raw_connection = connection_pool.lease_connection.raw_connection
 
           execution = raw_connection.copy_data(query) do
             File.open(file_path, "r").each do |line|
@@ -121,8 +121,8 @@ module GobiertoData
       end
 
       def tables(site, include_draft: false)
-        with_connection(db_config(site), connection_key: connection_key_from_options(false, include_draft), draft: include_draft) do
-          connection_pool.connection.tables
+        with_site_database(db_config(site), connection_key: connection_key_from_options(false, include_draft), draft: include_draft) do
+          connection_pool.lease_connection.tables
         end
       end
 
@@ -131,14 +131,14 @@ module GobiertoData
       end
 
       def test_connection_config(config, connection_key = :read_db_config)
-        with_connection(config&.with_indifferent_access, connection_key: connection_key) do
-          connection_pool.connection.present?
+        with_site_database(config&.with_indifferent_access, connection_key: connection_key) do
+          connection_pool.lease_connection.present?
         end
       end
 
       private
 
-      def with_connection(db_conf, fallback: nil, connection_key: :read_db_config, draft: false)
+      def with_site_database(db_conf, fallback: nil, connection_key: :read_db_config, draft: false)
         return fallback if db_conf.nil?
 
         db_conf = db_conf[connection_key] if db_conf.has_key?(connection_key)
@@ -147,9 +147,9 @@ module GobiertoData
         establish_connection(db_conf) unless connected_with?(db_conf)
         # A savepoint inside an open transaction, so a failed query leaves the
         # connection usable for the next call
-        connection_pool.connection.transaction(requires_new: true) do
+        connection_pool.lease_connection.transaction(requires_new: true) do
           # The pool outlives each call, so every call sets its own search path
-          connection_pool.connection.execute(draft ? "SET search_path TO draft, public" : "RESET search_path")
+          connection_pool.lease_connection.execute(draft ? "SET search_path TO draft, public" : "RESET search_path")
           yield
         end
       end

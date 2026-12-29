@@ -15,7 +15,7 @@ module GobiertoPlans
 
     translates :title, :introduction, :footer
 
-    enum visibility_level: { draft: 0, published: 1 }
+    enum :visibility_level, { draft: 0, published: 1 }
 
     after_restore :set_slug
 

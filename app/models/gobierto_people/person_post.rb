@@ -34,7 +34,7 @@ module GobiertoPeople
     delegate :site_id, to: :person
     delegate :admin_id, to: :person
 
-    enum visibility_level: { draft: 0, active: 1 }
+    enum :visibility_level, { draft: 0, active: 1 }
 
     def parameterize
       { person_slug: person.slug, slug: slug }

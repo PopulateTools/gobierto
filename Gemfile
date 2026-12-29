@@ -11,7 +11,7 @@ gem "cookies_eu"
 gem "dalli"
 gem "hashie"
 gem "ine-places"
-gem "jbuilder", "~> 2.5"
+gem "jbuilder", "~> 2.15"
 gem "mechanize"
 gem "meta-tags"
 gem "paper_trail"
@@ -36,7 +36,7 @@ gem 'sprockets-rails', :require => 'sprockets/railtie'
 # Background processing
 gem "sidekiq", "~> 7.3"
 # AppSignal 3 breaks every Redis command of Sidekiq with 0.32; fixed in AppSignal 5.0.8
-gem "redis-client", "< 0.32"
+gem "redis-client", "< 0.33"
 gem "sidekiq-monitor-stats"
 
 # AWS SDK client
@@ -115,10 +115,10 @@ gem 'rexml'
 gem 'net-smtp', require: false
 gem 'net-pop', require: false
 gem 'matrix'
-gem "webrick", "~> 1.8"
+gem "webrick", "~> 1.9"
 gem 'prime'
 gem 'net-imap'
-gem 'base64', '~> 0.2.0'
+gem 'base64', '~> 0.3.0'
 
 # Debugging
 gem "pry"

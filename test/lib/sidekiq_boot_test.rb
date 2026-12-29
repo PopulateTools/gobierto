@@ -13,4 +13,18 @@ class SidekiqBootTest < ActiveSupport::TestCase
     assert status.success?, output
     assert_includes output, "loaded"
   end
+
+  # AppSignal is off in tests, and in the servers it wraps every command that
+  # Sidekiq sends to Redis.
+  def test_sidekiq_reads_redis_through_the_appsignal_integration
+    read = <<~'RUBY'
+      require "appsignal/integrations/redis_client"
+      RedisClient::RubyConnection.prepend(Appsignal::Integrations::RedisClientIntegration)
+      puts "redis #{Sidekiq.default_configuration.redis_info["redis_version"]}"
+    RUBY
+    output, status = Open3.capture2e("bundle", "exec", "rails", "runner", "-e", "test", read, chdir: Rails.root.to_s)
+
+    assert status.success?, output
+    assert_match(/^redis \d/, output)
+  end
 end

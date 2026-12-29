@@ -521,6 +521,8 @@ GEM
       tsort
     redcarpet (3.6.1)
     redis (4.5.1)
+    redis-client (0.31.0)
+      connection_pool
     regexp_parser (2.9.2)
     reline (0.8.0)
       io-console (~> 0.9)
@@ -574,10 +576,12 @@ GEM
       logger (~> 1.4)
       rubyzip (>= 1.2.2, < 4.0)
       websocket (~> 1.0)
-    sidekiq (6.5.12)
-      connection_pool (>= 2.2.5, < 3)
-      rack (~> 2.0)
-      redis (>= 4.5.0, < 5)
+    sidekiq (7.3.10)
+      base64
+      connection_pool (>= 2.3.0, < 3)
+      logger
+      rack (>= 2.2.4, < 3.3)
+      redis-client (>= 0.23.0, < 1)
     sidekiq-monitor-stats (0.0.4)
       sidekiq
     signet (0.21.0)
@@ -711,6 +715,7 @@ DEPENDENCIES
   rb-readline
   redcarpet
   redis
+  redis-client (< 0.32)
   responders
   rexml
   route_translator
@@ -719,7 +724,7 @@ DEPENDENCIES
   ruby_px
   savon (~> 2.18.1)
   selenium-webdriver
-  sidekiq (~> 6.5.12)
+  sidekiq (~> 7.3)
   sidekiq-monitor-stats
   simple_calendar (~> 3.1)
   simplecov

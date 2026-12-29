@@ -575,7 +575,7 @@ GEM
       logger (~> 1.4)
       rubyzip (>= 1.2.2, < 4.0)
       websocket (~> 1.0)
-    sidekiq (6.5.10)
+    sidekiq (6.5.12)
       connection_pool (>= 2.2.5, < 3)
       rack (~> 2.0)
       redis (>= 4.5.0, < 5)
@@ -718,7 +718,7 @@ DEPENDENCIES
   ruby_px
   savon (~> 2.18.1)
   selenium-webdriver
-  sidekiq
+  sidekiq (~> 6.5.12)
   sidekiq-monitor-stats
   simple_calendar (~> 3.1)
   simplecov

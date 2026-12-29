@@ -12,7 +12,7 @@ class User::SessionsControllerTest < GobiertoControllerTest
   end
 
   def referrer_url
-    "http://example.com/home"
+    "http://www.example.com/home"
   end
 
   def valid_session_params
@@ -55,6 +55,19 @@ class User::SessionsControllerTest < GobiertoControllerTest
       get(user_settings_url)
       assert_equal "Register or sign in if you have an account to continue.",
         flash[:alert]
+    end
+  end
+
+  def test_create_with_a_referrer_outside_the_site
+    with_current_site(confirmed_user.site) do
+      post(
+        user_sessions_url,
+        params: {
+          user_session: valid_session_params.merge(referrer_url: "https://www.example.org/search")
+        }
+      )
+
+      assert_redirected_to root_path
     end
   end
 

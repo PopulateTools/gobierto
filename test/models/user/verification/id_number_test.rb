@@ -22,7 +22,7 @@ class User::Verification::IdNumberTest < ActiveSupport::TestCase
   end
 
   def blank_verification_with_encryption_key
-    with_stubbed_application_secrets do
+    with_test_certificate do
       @blank_verification_with_encryption_key ||= User::Verification::IdNumber.new(site: site, user: user, encryption_key: "test_certificate")
     end
   end

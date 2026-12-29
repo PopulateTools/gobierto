@@ -128,7 +128,7 @@ class SiteConfiguration
     if raw_configuration_variables.blank?
       {}
     else
-      YAML.load(raw_configuration_variables)
+      YAML.safe_load(raw_configuration_variables, permitted_classes: [Date, Symbol, Time], aliases: true)
     end
   rescue Psych::SyntaxError
     {}

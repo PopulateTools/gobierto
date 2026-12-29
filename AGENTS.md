@@ -14,7 +14,7 @@ The main branch is `master`. The repository lives at `PopulateTools/gobierto` on
 
 ### Key Technologies
 
-- **Backend**: Ruby on Rails 7.0, Ruby 3.3.4, PostgreSQL, Redis, Sidekiq.
+- **Backend**: Ruby on Rails 7.1, Ruby 3.3.4, PostgreSQL, Redis, Sidekiq.
 - **Frontend**: Vue 2.5, esbuild (`jsbundling-rails`), SASS, PureCSS, Turbolinks 5, jQuery, FullCalendar, Leaflet, Mapbox-GL, D3.
 - **Multi-tenancy**: every site is a `Site` record; everything is scoped through `current_site`. There is no global "organization" concept.
 - **Authentication**: custom, based on `bcrypt` and `Authentication::Authenticable`. The application controller applies `authenticate_user_in_site` before_action globally.
@@ -115,7 +115,7 @@ For detailed coding standards and best practices, consult the rules in `.agents/
 ### When Adding Environment Variables
 
 - Document the variable in `.env.example` with a brief comment.
-- If the variable is read in `config/application.yml` or `config/secrets.yml`, mention it in the PR description (the PR template asks about this).
+- If the variable is read in `config/application.yml`, mention it in the PR description (the PR template asks about this).
 - Ansible roles may need updates for production. Flag this in the PR.
 
 ### When Creating Pull Requests

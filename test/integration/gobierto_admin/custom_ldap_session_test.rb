@@ -68,10 +68,6 @@ module GobiertoAdmin
       @admin ||= gobierto_admin_admins("nick")
     end
 
-    def secrets
-      Rails.application.secrets
-    end
-
     def test_valid_ldap_not_existing_admin
       with_current_site(site, include_host: true) do
         visit @sign_in_path

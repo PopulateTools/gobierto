@@ -97,6 +97,17 @@ class SiteConfigurationTest < ActiveSupport::TestCase
     assert_equal "bar", site_configuration.configuration_variables["foo"]
   end
 
+  def test_configuration_variables_with_dates_and_aliases
+    site_configuration.raw_configuration_variables = <<~YAML
+      defaults: &defaults
+        since: 2026-01-31
+      budgets:
+        <<: *defaults
+    YAML
+
+    assert_equal Date.new(2026, 1, 31), site_configuration.configuration_variables.dig("budgets", "since")
+  end
+
   private
 
   def site_configuration_params

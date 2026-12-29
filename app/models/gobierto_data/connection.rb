@@ -157,7 +157,8 @@ module GobiertoData
       def connected_with?(db_conf)
         # There is no pool when the only configuration established was invalid
         pool = connection_handler.retrieve_connection_pool(name)
-        pool.present? && pool.db_config.configuration_hash == db_conf.symbolize_keys
+        # Active Record drops the url from the configuration when it is nil
+        pool.present? && pool.db_config.configuration_hash.compact == db_conf.symbolize_keys.compact
       end
 
       def connection_key_from_options(write, include_draft)

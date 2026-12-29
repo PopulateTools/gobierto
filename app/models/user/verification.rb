@@ -2,7 +2,7 @@ class User::Verification < ApplicationRecord
   belongs_to :user
   belongs_to :site
 
-  serialize :verification_data, Hash
+  serialize :verification_data, type: Hash
 
   scope :sorted, -> { order(created_at: :desc) }
   scope :by_site, ->(site) { where(site: site) }

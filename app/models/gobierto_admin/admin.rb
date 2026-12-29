@@ -53,7 +53,7 @@ module GobiertoAdmin
       god.first || god.new(
         email: APP_CONFIG[:admins][:preset_admin_email],
         name: APP_CONFIG[:admins][:preset_admin_name],
-        password: Rails.application.secrets.preset_admin_password
+        password: ENV["PRESET_ADMIN_PASSWORD"]
       )
     end
 

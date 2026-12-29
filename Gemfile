@@ -37,7 +37,7 @@ gem "jsbundling-rails"
 gem 'sprockets-rails', :require => 'sprockets/railtie'
 
 # Background processing
-gem "sidekiq"
+gem "sidekiq", "~> 6.5.12"
 gem "sidekiq-monitor-stats"
 
 # AWS SDK client

@@ -308,8 +308,10 @@ module GobiertoAdmin
       sign_out_admin
       sign_in_admin(tony)
 
-      get new_admin_admin_url
-      assert_response :success
+      with_current_site(site) do
+        get new_admin_admin_url
+        assert_response :success
+      end
 
       refute_includes response.body, 'id="sites_permissions"'
       assert_match %r{<input[^>]*type="hidden"[^>]*name="admin\[permitted_sites\]\[\]"[^>]*value="#{site.id}"}, response.body

@@ -50,7 +50,7 @@
                   <div class="option_suboptions" id="<%= "modules_actions_#{module_b.value}" %>" style="<%= module_active ? '' : 'display: none;' %>">
                     <h3><%= t(".actions") %></h3>
 
-                    <%= f.collection_check_boxes("modules_actions[#{module_b.value.underscore}]", available_actions.map { |action| [action, t(".action_names.#{action}")] }, :first, :last) do |action_b| %>
+                    <%= f.collection_check_boxes("modules_actions[#{module_b.value.underscore}]", available_actions.map { |action| [action, t(".action_names.#{action}")] }, :first, :last, {}, name: "admin_group[modules_actions][#{module_b.value.underscore}][]") do |action_b| %>
                       <div class="option" data-class="<%= "modules_action" %>" data-module="<%= module_b.value %>">
                         <%= action_b.check_box(data: { behavior: "toggle-action" },
                                                id: "modules_action_#{module_b.value.underscore}_#{action_b.value}",
@@ -63,7 +63,7 @@
                     <% end %>
                   </div>
                 <% else %>
-                  <%= hidden_field_tag "admin_group[modules_actions[#{module_b.object.namespace.underscore}]][]", available_actions, id: "modules_actions_#{module_b.value}", disabled: !module_active %>
+                  <%= hidden_field_tag "admin_group[modules_actions][#{module_b.object.namespace.underscore}][]", available_actions, id: "modules_actions_#{module_b.value}", disabled: !module_active %>
                 <% end %>
 
                 <% if module_b.text == 'Gobierto People' %>

@@ -10,7 +10,7 @@ module GobiertoAttachments
       if direct_visit?
         render 'show'
       else
-        redirect_to @attachment.url
+        redirect_to @attachment.url, allow_other_host: true
       end
     end
 

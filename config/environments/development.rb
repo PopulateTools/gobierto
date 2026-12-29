@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 Rails.application.configure do
+  config.secret_key_base = "df4941e22796fac2458f93729b3f95680aecc74e6a6fcc5ba0b3714ebbeb2a7099acb714a33b7de87bcd8e2b75ad04c624856a496649c42b33e336071a5f6aa3"
+
   # Settings specified here will take precedence over those in config/application.rb.
 
   # In the development environment your application's code is reloaded on

@@ -17,7 +17,7 @@ gem "meta-tags"
 gem "paper_trail"
 gem "paranoia"
 gem "pg", "~> 1.1"
-gem "rails", "~> 7.0.10"
+gem "rails", "~> 7.1.6"
 gem "redcarpet", require: true
 gem "responders"
 gem "ruby_px"
@@ -112,7 +112,6 @@ gem "pg_query"
 gem 'rexml'
 gem 'net-smtp', require: false
 gem 'net-pop', require: false
-gem 'psych', '~> 3.3', '>= 3.3.0'
 gem 'matrix'
 gem "webrick", "~> 1.8"
 gem 'prime'

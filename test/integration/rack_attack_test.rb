@@ -11,7 +11,7 @@ class RackAttackTest < ActionDispatch::IntegrationTest
   # hides the status code a client would actually receive.
   def with_rescued_exceptions
     original = Rails.application.env_config["action_dispatch.show_exceptions"]
-    Rails.application.env_config["action_dispatch.show_exceptions"] = true
+    Rails.application.env_config["action_dispatch.show_exceptions"] = :all
     yield
   ensure
     Rails.application.env_config["action_dispatch.show_exceptions"] = original

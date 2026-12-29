@@ -45,10 +45,11 @@ class RedisConfigurationTest < ActiveSupport::TestCase
       'REDIS_CACHE_PASSWORD' => ENV['REDIS_CACHE_PASSWORD']
     }) do
       configuration = RedisConfiguration.new(:cache).dump
-      cache = ActiveSupport::Cache::RedisCacheStore.new(namespace: 'redis_configuration_test', **configuration)
+      # The cache keeps the 6.1 format until the defaults of Rails 7.0 are loaded
+      cache = ActiveSupport.deprecator.silence { ActiveSupport::Cache::RedisCacheStore.new(namespace: 'redis_configuration_test', **configuration) }
       cache.write('key', 'value')
 
-      connection_id = cache.redis.call([:client, :id])
+      connection_id = cache.redis.with { |redis| redis.call([:client, :id]) }
       Redis.new(url: configuration[:url], password: configuration[:password]).call([:client, :kill, :id, connection_id])
 
       assert_equal 'value', cache.read('key')

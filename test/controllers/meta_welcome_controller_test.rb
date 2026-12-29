@@ -70,6 +70,15 @@ class MetaWelcomeControllerTest < GobiertoControllerTest
     assert_includes get_home(:en), "These are the privacy terms"
   end
 
+  def test_cached_home_page_keeps_its_title_and_description
+    2.times do
+      html = Nokogiri::HTML(get_home(:en))
+
+      assert_includes html.at_css("title").text, welcome_page.title_translations["en"]
+      assert_predicate html.at_css("meta[name=description]"), :present?
+    end
+  end
+
   private
 
   def get_home(locale)

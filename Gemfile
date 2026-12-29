@@ -35,6 +35,8 @@ gem 'sprockets-rails', :require => 'sprockets/railtie'
 
 # Background processing
 gem "sidekiq", "~> 7.3"
+# AppSignal 3 breaks every Redis command of Sidekiq with 0.32; fixed in AppSignal 5.0.8
+gem "redis-client", "< 0.32"
 gem "sidekiq-monitor-stats"
 
 # AWS SDK client

@@ -12,6 +12,10 @@ module GobiertoAdmin
       @user ||= users(:dennis)
     end
 
+    def site
+      @site ||= sites(:madrid)
+    end
+
     def setup
       super
       @notification_service_spy = Spy.on(Publishers::UserActivity, :broadcast_event)
@@ -39,18 +43,24 @@ module GobiertoAdmin
     end
 
     def test_edit
-      get edit_admin_user_url(user)
-      assert_response :success
+      with_current_site(site) do
+        get edit_admin_user_url(user)
+        assert_response :success
+      end
     end
 
     def test_update
-      patch admin_user_url(user), params: valid_user_params
-      assert_redirected_to edit_admin_user_path(user)
+      with_current_site(site) do
+        patch admin_user_url(user), params: valid_user_params
+        assert_redirected_to edit_admin_user_path(user)
+      end
     end
 
     def test_update_broadcasts_event
-      patch admin_user_url(user), params: valid_user_params
-      assert_redirected_to edit_admin_user_path(user)
+      with_current_site(site) do
+        patch admin_user_url(user), params: valid_user_params
+        assert_redirected_to edit_admin_user_path(user)
+      end
 
       assert notification_service_spy.has_been_called?
       event_name, event_payload = first_call_arguments

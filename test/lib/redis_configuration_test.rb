@@ -39,6 +39,23 @@ class RedisConfigurationTest < ActiveSupport::TestCase
     end
   end
 
+  def test_cache_survives_a_connection_closed_by_the_server
+    with_environment({
+      'REDIS_CACHE_URL' => ENV.fetch('REDIS_CACHE_URL', 'redis://localhost:6379/1'),
+      'REDIS_CACHE_PASSWORD' => ENV['REDIS_CACHE_PASSWORD']
+    }) do
+      configuration = RedisConfiguration.new(:cache).dump
+      cache = ActiveSupport::Cache::RedisCacheStore.new(namespace: 'redis_configuration_test', **configuration)
+      cache.write('key', 'value')
+
+      connection_id = cache.redis.with { |redis| redis.call([:client, :id]) }
+      Redis.new(url: configuration[:url], password: configuration[:password]).call([:client, :kill, :id, connection_id])
+
+      assert_equal 'value', cache.read('key')
+    ensure
+      cache&.delete('key')
+    end
+  end
 
   def test_invalid_scope
     assert_raises(ArgumentError) do

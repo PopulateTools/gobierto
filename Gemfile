@@ -11,13 +11,13 @@ gem "cookies_eu"
 gem "dalli"
 gem "hashie"
 gem "ine-places"
-gem "jbuilder", "~> 2.5"
+gem "jbuilder", "~> 2.15"
 gem "mechanize"
 gem "meta-tags"
 gem "paper_trail"
 gem "paranoia"
 gem "pg", "~> 1.1"
-gem "rails", "~> 7.0.10"
+gem "rails", "~> 7.2.3"
 gem "redcarpet", require: true
 gem "responders"
 gem "ruby_px"
@@ -114,10 +114,10 @@ gem 'net-smtp', require: false
 gem 'net-pop', require: false
 gem 'psych', '~> 3.3', '>= 3.3.0'
 gem 'matrix'
-gem "webrick", "~> 1.8"
+gem "webrick", "~> 1.9"
 gem 'prime'
 gem 'net-imap'
-gem 'base64', '~> 0.2.0'
+gem 'base64', '~> 0.3.0'
 
 # Debugging
 gem "pry"

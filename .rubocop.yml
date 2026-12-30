@@ -1,6 +1,7 @@
 # Common configuration.
 AllCops:
   NewCops: disable
+  SuggestExtensions: false
   Exclude:
     - '**/vendor/**/*'
     - db/schema.rb
@@ -205,7 +206,7 @@ Style/BlockDelimiters:
     # This looks at the usage of a block's method to determine its type (e.g. is
     # the result of a `map` assigned to a variable or passed to another
     # method) but exceptions are permitted in the `ProceduralMethods`,
-    # `FunctionalMethods` and `IgnoredMethods` sections below.
+    # `FunctionalMethods` and `AllowedMethods` sections below.
     - semantic
     # The `braces_for_chaining` style enforces braces around single line blocks
     # and do..end around multi-line blocks, except for multi-line blocks whose
@@ -750,6 +751,10 @@ Style/PercentQLiterals:
 Naming/PredicatePrefix:
   # Predicate name prefixes.
   NamePrefix:
+    - is_
+    - has_
+    - have_
+  ForbiddenPrefixes:
     - is_
     - has_
     - have_

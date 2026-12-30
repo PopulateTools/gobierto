@@ -8,8 +8,6 @@ default: &defaults
     - ActionController::InvalidCrossOriginRequest
     - ActionController::RoutingError
     - ActionController::UnknownFormat
-  enable_frontend_error_catching: true
-  enable_gc_instrumentation: true
   ignore_actions:
     - "GobiertoPeople::People::PersonEventsController#index"
     - "GobiertoPeople::PersonEventsController#index"
@@ -33,6 +31,8 @@ staging:
   ignore_namespaces:
     - background_job
     - background
+    - rake
+    - runner
     - ignore_on_appsignal
 
 production:
@@ -42,4 +42,6 @@ production:
   ignore_namespaces:
     - background_job
     - background
+    - rake
+    - runner
     - ignore_on_appsignal

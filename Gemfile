@@ -14,10 +14,13 @@ gem "ine-places"
 gem "jbuilder", "~> 2.5"
 gem "mechanize"
 gem "meta-tags"
-gem "paper_trail"
+gem "paper_trail", "~> 17.0.1"
 gem "paranoia"
 gem "pg", "~> 1.1"
-gem "rails", "~> 8.0.5"
+gem "rails", "~> 8.1.4"
+
+# json 3 raises an error when a hash has the same key as a string and as a symbol
+gem "json", "~> 2.21"
 gem "redcarpet", require: true
 gem "responders"
 gem "ruby_px"

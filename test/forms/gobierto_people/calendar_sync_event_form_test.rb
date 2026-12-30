@@ -69,6 +69,23 @@ module GobiertoPeople
       assert valid_event_form.save
     end
 
+    def test_save_twice_with_the_same_attributes_does_not_update_the_event
+      valid_event_form.save
+      synchronized_event = valid_event_form.event
+
+      assert_no_changes -> { synchronized_event.reload.updated_at } do
+        assert CalendarSyncEventForm.new(event_attributes).save
+      end
+    end
+
+    def test_save_updates_the_title_of_an_existing_event
+      valid_event_form.save
+
+      CalendarSyncEventForm.new(event_attributes(title: "Another title")).save
+
+      assert_equal "Another title", valid_event_form.event.reload.title
+    end
+
     def test_error_messages_with_invalid_attributes
       invalid_event_form.save
 

@@ -11,13 +11,31 @@ module GobiertoData
       information_schema.schemata
       pg_stat_activity
       pg_roles
-    )
+    ).freeze
+
+    BLACKLISTED_TABLE_PREFIXES = %w(pg_ information_schema scalegrid).freeze
 
     BLACKLISTED_FUNCTIONS = %w(
       version
       current_database
-    )
+      set_config
+    ).freeze
 
+    # The functions that end in "_to_" run the query or read the table they
+    # receive as text
+    BLACKLISTED_FUNCTION_PREFIXES = %w(
+      pg_
+      current_
+      inet_
+      get
+      query_to_
+      table_to_
+      cursor_to_
+      schema_to_
+      database_to_
+      dblink
+      lo_
+    ).freeze
 
     class << self
 
@@ -181,30 +199,41 @@ module GobiertoData
 
       def secure_query?(query)
         parsed_query = PgQuery.parse(query)
+        return false if parsed_query.tables.empty?
 
-        secure_tables_called?(parsed_query) &&
-          secure_functions_called?(parsed_query)
+        nodes = query_nodes(parsed_query.tree.to_h)
+
+        secure_tables_called?(nodes) && secure_functions_called?(nodes)
       rescue PgQuery::ParseError
         # Invalid queries are considered insecure
         false
       end
 
-      def secure_tables_called?(parsed_query)
-        return false if parsed_query.tables.empty?
-        return false if parsed_query.tables.any? { |t| BLACKLISTED_TABLES.include?(t) }
-        return false if parsed_query.tables.any? { |t| t.starts_with?("pg_") || t.starts_with?("information_schema") || t.starts_with?("scalegrid") }
-
-        true
+      # PgQuery#tables and PgQuery#functions skip some subqueries, such as those
+      # inside ROW(), so the whole tree of the query is checked
+      def query_nodes(tree)
+        case tree
+        when Hash then [tree] + tree.values.flat_map { |value| query_nodes(value) }
+        when Array then tree.flat_map { |value| query_nodes(value) }
+        else []
+        end
       end
 
-      def secure_functions_called?(parsed_query)
-        parsed_query.functions.none? do |f|
-          BLACKLISTED_FUNCTIONS.include?(f) ||
-            f.starts_with?("pg_") ||
-            f.starts_with?("current_") ||
-            f.starts_with?("inet_") ||
-            f.starts_with?("get")
+      def secure_tables_called?(nodes)
+        tables = nodes.select { |node| node.has_key?(:relname) }.map do |node|
+          [node[:schemaname], node[:relname]].compact_blank.join(".")
         end
+
+        tables.none? { |table| BLACKLISTED_TABLES.include?(table) || table.start_with?(*BLACKLISTED_TABLE_PREFIXES) }
+      end
+
+      def secure_functions_called?(nodes)
+        functions = nodes.select { |node| node.has_key?(:funcname) }.map do |node|
+          # The parser adds pg_catalog to EXTRACT, TRIM and other functions with their own syntax
+          node[:funcname].map { |name| name.dig(:string, :sval) }.join(".").delete_prefix("pg_catalog.")
+        end
+
+        functions.none? { |function| BLACKLISTED_FUNCTIONS.include?(function) || function.start_with?(*BLACKLISTED_FUNCTION_PREFIXES) }
       end
     end
   end

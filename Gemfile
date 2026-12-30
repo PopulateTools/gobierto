@@ -108,7 +108,7 @@ gem 'rack-rewrite'
 gem "lograge"
 
 # Gobierto Data query analyzer
-gem "pg_query"
+gem "pg_query", "~> 6.2"
 
 # Gems required by Ruby 3
 gem 'rexml'
@@ -119,6 +119,13 @@ gem "webrick", "~> 1.8"
 gem 'prime'
 gem 'net-imap'
 gem 'base64', '~> 0.2.0'
+
+# Gems that Ruby 4.0 does not include
+gem "bigdecimal"
+gem "csv"
+gem "logger"
+gem "ostruct"
+gem "pstore" # googleauth needs it to store the tokens of Google Calendar
 
 # Debugging
 gem "pry"
@@ -132,7 +139,7 @@ gem "puma"
 gem 'rack-attack'
 
 group :development, :test do
-  gem "i18n-tasks"
+  gem "i18n-tasks", "~> 1.1"
   # https://world.hey.com/lewis/run-multiple-rails-apps-with-puma-dev-67b1c10f
 end
 
@@ -142,7 +149,7 @@ group :test do
   gem "simplecov"
   gem "simplecov-cobertura", "~> 3.2"
   gem "launchy"
-  gem "minitest"
+  gem "minitest", "~> 5.27"
   gem "minitest-reporters"
   gem "minitest-retry"
   gem "minitest-stub_any_instance"
@@ -160,5 +167,4 @@ group :development do
   gem "rubocop"
   gem "listen"
   gem "foreman"
-  gem "rb-readline"
 end

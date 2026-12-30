@@ -8,6 +8,8 @@ data:
     - vendor/auth_strategies/**/config/locales/**/*/%{locale}.yml
     - vendor/gobierto_engines/custom-fields-data-grid-plugin/config/locales/**/*/%{locale}.yml
 search:
+  # Infer the keys with interpolation: t(".status.#{status}")
+  strict: false
   paths:
     - app/
     - vendor/auth_strategies/
@@ -100,6 +102,8 @@ ignore_unused:
   - 'gobierto_visualizations.visualizations.contract_statuses.*'
   - 'gobierto_visualizations.visualizations.contracting_systems.*'
   - 'gobierto_visualizations.visualizations.process_types.*'
+  # Its button is commented out in the view
+  - 'gobierto_admin.gobierto_core.templates.edit.preview'
   - 'routes.*'
 
 translation:

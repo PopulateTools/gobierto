@@ -164,13 +164,18 @@ module GobiertoData
         private
 
         def cached_item_csv
-          cache_service.fetch("#{@item.cache_key_with_version}/show.csv?#{csv_options_params.to_json}") do
+          key = item_cache_key("show.csv?#{csv_options_params.to_json}")
+          result = cache_service.fetch(key) do
             @item.csv_result(csv_options_params, include_draft: valid_preview_token?)
           end
+          cache_service.delete(key) if query_errors?(result)
+
+          result
         end
 
         def cached_item_json
-          cache_service.fetch("#{@item.cache_key_with_version}/show.json") do
+          key = item_cache_key("show.json")
+          result = cache_service.fetch(key) do
             query_result = @item.result(include_draft: valid_preview_token?, include_stats: true)
             {
               data: query_result.delete(:result).to_a,
@@ -178,6 +183,23 @@ module GobiertoData
               links: links(:data)
             }
           end
+          cache_service.delete(key) if query_errors?(result[:meta])
+
+          result
+        end
+
+        # The dataset is part of the key because its data changes the results
+        def item_cache_key(name)
+          [
+            @item.cache_key_with_version,
+            @item.dataset.cache_key_with_version,
+            valid_preview_token? ? "all" : "active",
+            name
+          ]
+        end
+
+        def query_errors?(result)
+          result.is_a?(Hash) && result.has_key?(:errors)
         end
 
         def base_relation

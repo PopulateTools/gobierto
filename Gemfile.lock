@@ -456,9 +456,10 @@ GEM
       forwardable
       singleton
     prism (2.3.0)
-    pry (0.14.2)
+    pry (0.16.1)
       coderay (~> 1.1)
       method_source (~> 1.0)
+      reline (>= 0.6.0)
     pry-rails (0.3.11)
       pry (>= 0.13.0)
     pstore (0.3.0)
@@ -517,7 +518,6 @@ GEM
     rb-fsevent (0.10.4)
     rb-inotify (0.10.1)
       ffi (~> 1.0)
-    rb-readline (0.5.5)
     rbs (4.4.1)
       logger
       prism (>= 1.6.0)
@@ -730,7 +730,6 @@ DEPENDENCIES
   rails (~> 8.1.4)
   rails-html-sanitizer
   rake (~> 13.0)
-  rb-readline
   redcarpet
   redis
   responders

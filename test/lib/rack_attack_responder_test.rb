@@ -63,10 +63,10 @@ class RackAttackResponderTest < ActiveSupport::TestCase
     status, headers, body = RackAttackResponder.throttled(throttled_request("/agendas"))
 
     assert_equal 429, status
-    assert_equal "text/html; charset=utf-8", headers["Content-Type"]
-    assert_equal "no-store", headers["Cache-Control"]
-    assert_equal "es", headers["Content-Language"]
-    assert_equal "60", headers["Retry-After"]
+    assert_equal "text/html; charset=utf-8", headers["content-type"]
+    assert_equal "no-store", headers["cache-control"]
+    assert_equal "es", headers["content-language"]
+    assert_equal "60", headers["retry-after"]
     assert_includes body.first, "Demasiadas peticiones"
     assert_includes body.first, '<html lang="es">'
   end
@@ -76,7 +76,7 @@ class RackAttackResponderTest < ActiveSupport::TestCase
     payload = JSON.parse(body.first)
 
     assert_equal 429, status
-    assert_equal "application/json; charset=utf-8", headers["Content-Type"]
+    assert_equal "application/json; charset=utf-8", headers["content-type"]
     assert_equal 429, payload.dig("error", "status")
     assert_equal 60, payload.dig("error", "retry_after")
     assert_includes payload.dig("error", "message"), "demasiadas peticiones"
@@ -86,7 +86,7 @@ class RackAttackResponderTest < ActiveSupport::TestCase
     status, headers, body = RackAttackResponder.blocklisted(request_for("/presupuestos/ejecucion/-2020"))
 
     assert_equal 403, status
-    assert_nil headers["Retry-After"]
+    assert_nil headers["retry-after"]
     assert_includes body.first, "Petición no permitida"
   end
 

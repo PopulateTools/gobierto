@@ -98,14 +98,14 @@ class RackAttackResponder
       locale = locale_for(request)
       strings = messages.fetch(locale, messages.fetch(DEFAULT_LOCALE))
 
-      headers = { "Cache-Control" => "no-store", "Content-Language" => locale }
-      headers["Retry-After"] = retry_after.to_s if retry_after
+      headers = { "cache-control" => "no-store", "content-language" => locale }
+      headers["retry-after"] = retry_after.to_s if retry_after
 
       if wants_json?(request)
-        headers["Content-Type"] = "application/json; charset=utf-8"
+        headers["content-type"] = "application/json; charset=utf-8"
         body = { error: { status: status, message: strings[:heading], retry_after: retry_after }.compact }.to_json
       else
-        headers["Content-Type"] = "text/html; charset=utf-8"
+        headers["content-type"] = "text/html; charset=utf-8"
         body = html(strings, status: status, locale: locale)
       end
 

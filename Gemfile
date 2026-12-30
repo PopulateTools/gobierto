@@ -38,8 +38,6 @@ gem 'sprockets-rails', :require => 'sprockets/railtie'
 
 # Background processing
 gem "sidekiq", "~> 7.3"
-# AppSignal 3 breaks every Redis command of Sidekiq with 0.32; fixed in AppSignal 5.0.8
-gem "redis-client", "< 0.32"
 gem "sidekiq-monitor-stats"
 
 # AWS SDK client
@@ -91,8 +89,7 @@ gem "gobierto_budgets_data", git: "https://github.com/PopulateTools/gobierto_bud
 gem "rubyXL"
 
 # Performance
-# TODO: v3 raises a middleware error
-gem "appsignal"#, "= 3.0.6"
+gem "appsignal", "~> 5.0"
 
 # Auth strategies
 gem "net-ldap"

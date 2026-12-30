@@ -14,7 +14,7 @@
 
   <div class="form_item input_text">
     <%= label_tag "user_confirmation[name]" do %>
-      <%= t("activemodel.attributes.gobierto_admin/confirmation_form.name") %>
+      <%= t("activemodel.attributes.user/confirmation_form.name") %>
       <% if @user_confirmation_form.disabled_user_attribute?(:name) %>
         <i class="fas fa-lock tipsit" title="<%= t(".hints.census_locked") %>"></i>
       <% end %>

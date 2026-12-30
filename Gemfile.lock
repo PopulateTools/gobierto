@@ -122,8 +122,9 @@ GEM
       gyoku (>= 0.4.0)
       nokogiri
     ansi (1.5.0)
-    appsignal (3.7.5)
-      rack
+    appsignal (5.0.9)
+      logger
+      rack (>= 2.0.0)
     ast (2.4.2)
     aws-eventstream (1.4.1)
     aws-partitions (1.1196.0)
@@ -521,7 +522,7 @@ GEM
       tsort
     redcarpet (3.6.1)
     redis (4.5.1)
-    redis-client (0.31.0)
+    redis-client (0.32.0)
       connection_pool
     regexp_parser (2.9.2)
     reline (0.8.0)
@@ -650,7 +651,7 @@ PLATFORMS
 DEPENDENCIES
   actionpack-action_caching
   active_model_serializers
-  appsignal
+  appsignal (~> 5.0)
   aws-sdk-s3 (~> 1)
   aws-ses!
   base64 (~> 0.2.0)
@@ -715,7 +716,6 @@ DEPENDENCIES
   rb-readline
   redcarpet
   redis
-  redis-client (< 0.32)
   responders
   rexml
   route_translator

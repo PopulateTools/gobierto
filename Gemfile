@@ -167,5 +167,4 @@ group :development do
   gem "rubocop"
   gem "listen"
   gem "foreman"
-  gem "rb-readline"
 end

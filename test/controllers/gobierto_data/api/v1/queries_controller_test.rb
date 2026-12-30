@@ -312,6 +312,54 @@ module GobiertoData
           end
         end
 
+        def test_query_errors_are_not_cached
+          with(site: site) do
+            valid_sql = query.sql
+
+            [:json, :csv].each do |format|
+              query.update_column(:sql, "SELECT * FROM not_existing_table")
+              get gobierto_data_api_v1_query_path(query, format: format)
+              assert_includes response.body, "not_existing_table"
+
+              query.update_column(:sql, valid_sql)
+              get gobierto_data_api_v1_query_path(query, format: format)
+              refute_includes response.body, "not_existing_table"
+              assert_includes response.body, "7"
+            end
+          end
+        end
+
+        def test_query_data_after_the_dataset_is_updated
+          with(site: site) do
+            get gobierto_data_api_v1_query_path(query), as: :json
+            assert_equal [{ "count" => 7 }], response.parsed_body["data"]
+
+            query.update_column(:sql, "SELECT 8 AS count FROM users LIMIT 1")
+            get gobierto_data_api_v1_query_path(query), as: :json
+            assert_equal [{ "count" => 7 }], response.parsed_body["data"]
+
+            query.dataset.touch(:data_updated_at)
+            get gobierto_data_api_v1_query_path(query), as: :json
+            assert_equal [{ "count" => 8 }], response.parsed_body["data"]
+          end
+        end
+
+        def test_query_data_with_preview_token_is_not_cached_for_the_public
+          with(site: site) do
+            Connection.execute_query(site, "CREATE SCHEMA IF NOT EXISTS draft", write: true)
+            Connection.execute_query(site, "CREATE TABLE draft.unpublished AS SELECT 1 AS id", write: true)
+            query.update_column(:sql, "SELECT * FROM unpublished")
+
+            get gobierto_data_api_v1_query_path(query, preview_token: gobierto_admin_admins(:nick).preview_token), as: :json
+            assert_equal [{ "id" => 1 }], response.parsed_body["data"]
+
+            get gobierto_data_api_v1_query_path(query), as: :json
+            assert_empty response.parsed_body["data"]
+          end
+        ensure
+          Connection.execute_query(site, "DROP TABLE IF EXISTS draft.unpublished", write: true)
+        end
+
         # GET /api/v1/data/queries/1.xlsx
         def test_query_data_as_xlsx
           with(site: site) do

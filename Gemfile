@@ -42,8 +42,8 @@ gem "sidekiq", "~> 8.1"
 # AWS SDK client
 gem "aws-sdk-s3", "~> 1"
 
-# AWS SES client
-gem "aws-ses", git: "https://github.com/zebitex/aws-ses.git", ref: "78-sigv4-problem"
+# Email delivery with AWS SES
+gem "aws-actionmailer-ses", "~> 1"
 
 # Calendar view component
 gem "simple_calendar", "~> 3.1"

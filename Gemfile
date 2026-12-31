@@ -11,10 +11,10 @@ gem "cookies_eu"
 gem "dalli"
 gem "hashie"
 gem "ine-places"
-gem "jbuilder", "~> 2.5"
+gem "jbuilder", "~> 2.15"
 gem "mechanize"
 gem "meta-tags"
-gem "paper_trail", "~> 17.0.1"
+gem "paper_trail", "~> 17.1.0"
 gem "paranoia"
 gem "pg", "~> 1.1"
 gem "rails", "~> 8.1.4"
@@ -115,10 +115,10 @@ gem 'rexml'
 gem 'net-smtp', require: false
 gem 'net-pop', require: false
 gem 'matrix'
-gem "webrick", "~> 1.8"
+gem "webrick", "~> 1.9"
 gem 'prime'
 gem 'net-imap'
-gem 'base64', '~> 0.2.0'
+gem 'base64', '~> 0.3.0'
 
 # Gems that Ruby 4.0 does not include
 gem "bigdecimal"

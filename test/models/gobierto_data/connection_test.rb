@@ -37,6 +37,14 @@ module GobiertoData
       assert_equal [{ "test_count" => 7 }], hash_result["result"]
     end
 
+    def test_execute_query_output_xlsx_with_dates
+      sql = "SELECT CAST('2026-01-02' AS date) AS day, CAST('2026-01-02 03:04:05' AS timestamp) AS moment FROM users LIMIT 1"
+      xlsx = Connection.execute_query_output_xlsx(site, sql, {})
+      row = RubyXL::Parser.parse_buffer(xlsx).worksheets.first[1]
+
+      assert_equal ["2026-01-02", "2026-01-02 03:04:05"], row.cells.map(&:value)
+    end
+
     def test_execute_query_with_wrong_configuration
       module_settings = site.gobierto_data_settings
       module_settings.db_config = invalid_connection_config

@@ -3,8 +3,8 @@
 if ENV["MAILER_DELIVERY_METHOD"] == "ses"
   Rails.application.config.action_mailer.delivery_method = :ses
   Rails.application.config.action_mailer.ses_settings = {
-    access_key_id: ENV.fetch("AWS_ACCESS_KEY_ID") { "" },
-    secret_access_key: ENV.fetch("AWS_SECRET_ACCESS_KEY") { "" },
+    access_key_id: ENV.fetch("AWS_ACCESS_KEY_ID", ""),
+    secret_access_key: ENV.fetch("AWS_SECRET_ACCESS_KEY", ""),
     region: "eu-west-1"
   }
 

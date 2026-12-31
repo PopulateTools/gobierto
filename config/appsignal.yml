@@ -40,8 +40,6 @@ production:
   active: true
   revision: "<%= `[ -f REVISION ] && cat REVISION`.strip %>"
   ignore_namespaces:
-    - background_job
-    - background
     - rake
     - runner
     - ignore_on_appsignal

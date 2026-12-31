@@ -48,8 +48,9 @@ class AwsSesDeliveryTest < ActiveSupport::TestCase
 
   def stub_ses(status, body)
     @responses_served = 0
-    stub_request(:post, SES_URL).to_return do
+    stub_request(:post, SES_URL).to_return do |request|
       @responses_served += 1
+      @request_headers = request.headers
       { status: status, body: body, headers: { "Content-Type" => "text/xml" } }
     end
   end
@@ -62,6 +63,16 @@ class AwsSesDeliveryTest < ActiveSupport::TestCase
 
     assert_equal "0102019b-1111-2222-3333-444444444444-000000", email.message_id.split("@").first
     assert_equal 1, @responses_served
+  end
+
+  # Without it SES answers 404 and does not send the email
+  def test_the_request_declares_the_content_type_of_the_form
+    stub_ses(200, SENT_RESPONSE)
+
+    ses.deliver!(email)
+
+    assert_equal "application/x-www-form-urlencoded", @request_headers["Content-Type"]
+    assert_includes @request_headers["Authorization"], "SignedHeaders=content-type;host;x-amz-date"
   end
 
   def test_an_email_rejected_by_ses_raises_the_error_of_the_response

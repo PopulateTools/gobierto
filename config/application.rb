@@ -25,10 +25,14 @@ Bundler.require(*Rails.groups)
 module Gobierto
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults "7.0"
+    config.load_defaults "7.1"
 
     # SHA256 would sign out every user and break the signed ids already sent.
     config.active_support.key_generator_hash_digest_class = OpenSSL::Digest::SHA1
+
+    # The HTML5 sanitizer keeps the code of the styles and scripts, and the
+    # &nbsp; entities, in the excerpts and in the texts of the search.
+    config.action_view.sanitizer_vendor = Rails::HTML4::Sanitizer
 
     config.active_record.schema_format = :sql
 

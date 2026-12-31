@@ -80,7 +80,7 @@ class Site < ApplicationRecord
   # GobiertoDashboards integration
   has_many :dashboards, dependent: :destroy, class_name: "GobiertoDashboards::Dashboard"
 
-  serialize :configuration_data
+  serialize :configuration_data, coder: YAML
 
   before_save :store_configuration
   after_create :initialize_admins, :create_collections

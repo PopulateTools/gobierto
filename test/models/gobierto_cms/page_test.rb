@@ -59,5 +59,10 @@ module GobiertoCms
       assert [site_news, site_page, module_page].none?(&:public?)
     end
 
+    def test_the_text_for_the_search_has_no_code_nor_entities
+      page.body_translations = { "es" => "<style>p { color: red }</style><p>Hola&nbsp;mundo</p><script>alert(1)</script>" }
+
+      assert_equal({ "es" => "Hola\u00a0mundo" }, page.truncated_translations(:body))
+    end
   end
 end

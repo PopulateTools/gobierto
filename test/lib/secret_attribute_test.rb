@@ -24,4 +24,13 @@ class SecretAttributeTest < Minitest::Test
     assert_equal plain_text, decrypted_text
   end
 
+  # The passwords of the calendars saved before the Rails 7.1 defaults were
+  # serialized with Marshal.
+  def test_decrypt_a_secret_serialized_with_marshal
+    key = Rails.application.secret_key_base[0..31]
+    cypher_text = ActiveSupport::MessageEncryptor.new(key, serializer: Marshal).encrypt_and_sign("contraseña")
+
+    assert_equal "contraseña", SecretAttribute.decrypt(cypher_text)
+  end
+
 end

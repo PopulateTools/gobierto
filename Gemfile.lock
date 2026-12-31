@@ -20,17 +20,6 @@ GIT
       liquid (~> 4.0.0)
       rails (>= 5.0.6)
 
-GIT
-  remote: https://github.com/zebitex/aws-ses.git
-  revision: 65e1ff1c3c2031b243f773cb9e61df6e49db71dd
-  ref: 78-sigv4-problem
-  specs:
-    aws-ses (0.7.1)
-      builder
-      mail (> 2.2.5)
-      mime-types
-      xml-simple
-
 GEM
   remote: https://rubygems.org/
   specs:
@@ -126,9 +115,13 @@ GEM
       logger
       rack (>= 2.0.0)
     ast (2.4.2)
+    aws-actionmailer-ses (1.2.0)
+      actionmailer (>= 7.1.0)
+      aws-sdk-ses (~> 1, >= 1.50.0)
+      aws-sdk-sesv2 (~> 1, >= 1.34.0)
     aws-eventstream (1.4.1)
     aws-partitions (1.1196.0)
-    aws-sdk-core (3.278.1)
+    aws-sdk-core (3.279.0)
       aws-eventstream (~> 1, >= 1.4.1)
       aws-partitions (~> 1, >= 1.992.0)
       aws-sigv4 (~> 1.9)
@@ -143,6 +136,12 @@ GEM
     aws-sdk-s3 (1.250.0)
       aws-sdk-core (~> 3, >= 3.278.0)
       aws-sdk-kms (~> 1)
+      aws-sigv4 (~> 1.5)
+    aws-sdk-ses (1.121.0)
+      aws-sdk-core (~> 3, >= 3.279.0)
+      aws-sigv4 (~> 1.5)
+    aws-sdk-sesv2 (1.132.0)
+      aws-sdk-core (~> 3, >= 3.279.0)
       aws-sigv4 (~> 1.5)
     aws-sigv4 (1.12.1)
       aws-eventstream (~> 1, >= 1.0.2)
@@ -651,7 +650,6 @@ GEM
       base64
       websocket-extensions (>= 0.2.0)
     websocket-extensions (0.3.0)
-    xml-simple (1.1.8)
     xpath (3.2.0)
       nokogiri (~> 1.8)
     zeitwerk (2.7.3)
@@ -663,8 +661,8 @@ DEPENDENCIES
   actionpack-action_caching
   active_model_serializers
   appsignal (~> 5.0)
+  aws-actionmailer-ses (~> 1)
   aws-sdk-s3 (~> 1)
-  aws-ses!
   base64 (~> 0.2.0)
   bcrypt (~> 3.1.22)
   before_renders

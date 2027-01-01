@@ -81,9 +81,11 @@ module GobiertoInvestments
 
         assert has_css?(".counter-elements-text", text: "2", wait: 30)
         assert has_css?(".maplibregl-marker", count: 1)
-        within(".container-card") { click_link library.title }
+        # The API returns the projects without a fixed order
+        last_project = [pool, library].find { |project| has_link?(project.title, wait: 0) }
+        within(".container-card") { click_link last_project.title }
 
-        assert has_current_path?("/inversiones/proyectos/#{library.id}")
+        assert has_current_path?("/inversiones/proyectos/#{last_project.id}")
       end
     end
 

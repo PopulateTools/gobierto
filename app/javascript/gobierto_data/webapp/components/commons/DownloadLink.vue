@@ -5,6 +5,7 @@
   >
     <transition-group
       name="fade"
+      tag="span"
     >
       <template v-if="!editor">
         <a

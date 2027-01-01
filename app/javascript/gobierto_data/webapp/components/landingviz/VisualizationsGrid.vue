@@ -3,9 +3,11 @@
     v-if="publicVisualizations && publicVisualizations.length"
     class="gobierto-data-visualization--grid"
   >
-    <template v-for="{ config, name, id, slug, datasetName, items, columns } in publicVisualizations">
+    <template
+      v-for="{ config, name, id, slug, datasetName, items, columns } in publicVisualizations"
+      :key="id"
+    >
       <router-link
-        :key="id"
         :to="`/datos/${slug}/v/${id}`"
         class="gobierto-data-visualizations-name"
       >

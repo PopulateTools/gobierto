@@ -1,7 +1,7 @@
 import crossfilter from 'crossfilter2';
 import * as d3 from 'd3';
-import Vue from 'vue';
-import VueRouter from 'vue-router';
+import { createApp, nextTick } from 'vue';
+import { createRouter, createWebHistory } from 'vue-router';
 import {
   AmountDistributionBars,
   GroupPctDistributionBars
@@ -22,9 +22,6 @@ import AssigneesShow from '../webapp/containers/contracts/AssigneesShow.vue';
 // const ContractsIndex = () => import('../webapp/containers/contracts/ContractsIndex.vue');
 // const ContractsShow = () => import('../webapp/containers/contracts/ContractsShow.vue');
 // const AssigneesShow = () => import('../webapp/containers/contracts/AssigneesShow.vue');
-
-Vue.use(VueRouter);
-Vue.config.productionTip = false;
 
 // Mirrors CONTRACTING_SYSTEM_TYPES in open-licitaciones
 // (app/models/concerns/is_tender.rb). It is an official CODICE code, the order is
@@ -68,8 +65,8 @@ export class ContractsController {
       ]).then(rawData => {
         this.setGlobalVariables(rawData);
 
-        const router = new VueRouter({
-          mode: "history",
+        const router = createRouter({
+          history: createWebHistory(),
           routes: [
             {
               path: "/visualizaciones/contratos",
@@ -108,8 +105,8 @@ export class ContractsController {
         const baseTitle = document.title;
         router.afterEach(to => {
           // Wait 2 ticks
-          Vue.nextTick(() =>
-            Vue.nextTick(() => {
+          nextTick(() =>
+            nextTick(() => {
               let title = baseTitle;
 
               if (to.name === "contracts_show" || to.name === "tenders_show") {
@@ -155,10 +152,9 @@ export class ContractsController {
 
         const data = Object.assign(options, this.data)
 
-        this.vueApp = new Vue({
-          router,
-          data,
-        }).$mount(entryPoint);
+        this.vueApp = createApp({ data: () => data })
+          .use(router)
+          .mount(entryPoint);
       });
     }
   }
@@ -271,9 +267,8 @@ export class ContractsController {
 
     // Nothing mutates individual rows after this point (components copy rows
     // with spread before adding fields, crossfilter and dc charts only read).
-    // Freezing each row lets Vue 2 skip making its ~25 fields reactive, which
-    // on large sites (tens of thousands of rows) avoids hundreds of thousands
-    // of getter/setter + Dep allocations at startup. Freeze the rows, not the
+    // Vue does not make a frozen object reactive, and large sites have tens of
+    // thousands of rows, each one with ~25 fields. Freeze the rows, not the
     // arrays, so the in-place sorts above still work.
     this.data.contractsData.forEach(Object.freeze);
     this.unfilteredTendersData.forEach(Object.freeze);

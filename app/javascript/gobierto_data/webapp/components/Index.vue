@@ -15,10 +15,10 @@
           frequency,
         }
           in datasets"
+        :key="id"
       >
         <router-link
-          :key="id"
-          :to="{ path:`/datos/${slug}`, params: { activeSidebarTab: 1 }}"
+          :to="`/datos/${slug}`"
           class="gobierto-data-info-list-element"
         >
           <Info
@@ -37,7 +37,7 @@
 import Info from './commons/Info.vue';
 
 export default {
-  name: "Index",
+  name: "DatasetIndex",
   components: {
     Info
   },

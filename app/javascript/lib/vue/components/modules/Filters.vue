@@ -11,11 +11,13 @@
       >{{ labelClear }}</span>
     </transition>
 
-    <template v-for="filter in filters">
+    <template
+      v-for="filter in filters"
+      :key="filter.key"
+    >
       <!-- Filter type: calendar -->
       <template v-if="filter.type === 'date'">
         <Dropdown
-          :key="filter.key"
           @is-content-visible="filter.rotate = !filter.rotate"
         >
           <template #trigger>
@@ -35,7 +37,6 @@
       <!-- Filter type: checkbox -->
       <template v-else-if="filter.type === 'vocabulary_options'">
         <Dropdown
-          :key="filter.key"
           @is-content-visible="filter.rotate = !filter.rotate"
         >
           <template #trigger>
@@ -64,7 +65,6 @@
       <!-- Filter type: numeric range -->
       <template v-else-if="filter.type === 'numeric'">
         <Dropdown
-          :key="filter.key"
           @is-content-visible="filter.rotate = !filter.rotate"
         >
           <template #trigger>
@@ -98,7 +98,7 @@ import { ItemsFilterMixin } from '../../../../lib/vue/mixins';
 import { Checkbox, BlockHeader, Calendar, RangeBars, Dropdown } from '../../../../lib/vue/components';
 
 export default {
-  name: "Filters",
+  name: "FilterList",
   components: {
     Checkbox,
     BlockHeader,

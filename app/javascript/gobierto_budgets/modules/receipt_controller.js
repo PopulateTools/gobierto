@@ -1,8 +1,6 @@
 import { keys, sum, sumBy, takeRight } from 'lodash';
-import Vue from 'vue';
+import { createApp } from 'vue';
 import { accounting } from '../../lib/shared';
-
-Vue.config.productionTip = false
 
 window.GobiertoBudgets.ReceiptController = (function() {
 
@@ -26,13 +24,12 @@ window.GobiertoBudgets.ReceiptController = (function() {
 
   function _receiptCalculator(options) {
 
-    new Vue({
-      el: '#taxes_receipt',
+    const receipt = createApp({
       name: 'TaxesReceipt',
       directives: {
         focus: {
           // directive definition
-          inserted: function(el) {
+          mounted: function(el) {
             el.focus()
           }
         }
@@ -109,6 +106,10 @@ window.GobiertoBudgets.ReceiptController = (function() {
         }
       }
     });
+
+    // Keep the spaces between tags, because the design counts on them
+    receipt.config.compilerOptions.whitespace = 'preserve';
+    receipt.mount('#taxes_receipt');
   }
 
   return ReceiptController;

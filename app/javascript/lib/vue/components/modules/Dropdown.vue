@@ -9,7 +9,9 @@
 
     <div class="gobierto-vue-dropdown--content">
       <transition name="slide">
-        <slot v-if="isContentVisible" />
+        <div v-if="isContentVisible">
+          <slot />
+        </div>
       </transition>
     </div>
   </div>
@@ -17,7 +19,7 @@
 
 <script>
 export default {
-  name: 'Dropdown',
+  name: 'DropdownContent',
   data() {
     return {
       isContentVisible: true

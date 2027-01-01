@@ -30,9 +30,11 @@
 
     <!-- Icon type -->
     <div v-else-if="type === 'icon'">
-      <template v-for="(v, i) in value">
+      <template
+        v-for="(v, i) in value"
+        :key="`${v}-${i}`"
+      >
         <div
-          :key="`${v}-${i}`"
           class="investments-project-main--icon-text"
         >
           <i :class="`fas fa-${icon.name}`" /> <a

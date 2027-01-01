@@ -1,10 +1,12 @@
 <template>
   <nav class="gobierto-data-sets-nav">
     <ul>
-      <template v-for="({ path, label }, i) in routes">
+      <template
+        v-for="({ path, label }, i) in routes"
+        :key="path"
+      >
         <router-link
           v-slot="{ navigate }"
-          :key="path"
           :to="path"
           custom
         >

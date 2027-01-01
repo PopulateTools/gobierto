@@ -1,12 +1,12 @@
 ---
-description: JavaScript and Vue 2 conventions
+description: JavaScript and Vue 3 conventions
 globs: "*.js,*.vue"
 alwaysApply: false
 ---
 
 # JavaScript & Vue
 
-The front-end is **Vue 2.5** with **esbuild** (`jsbundling-rails`) and progressive enhancement on top of Turbolinks 5. There is no React, no Vite, no Stimulus, no Hotwire Turbo.
+The front-end is **Vue 3** (through [`@vue/compat`](https://v3-migration.vuejs.org/migration-build.html), which keeps the behavior of Vue 2 and warns about what has to change) with **esbuild** (`jsbundling-rails`) and progressive enhancement on top of Turbolinks 5. There is no React, no Vite, no Stimulus, no Hotwire Turbo.
 
 ## Where things live
 
@@ -17,6 +17,7 @@ The front-end is **Vue 2.5** with **esbuild** (`jsbundling-rails`) and progressi
 ## Conventions
 
 - Components are mounted on a DOM element via `data-` attributes — they don't drive SPA navigation.
+- Write components for Vue 3: declare `emits`, use `createApp`, `beforeUnmount` and `unmounted`. Don't add code that only works thanks to `@vue/compat`, because it will be removed.
 - Keep component state local. For cross-component coordination, use Vuex (already in use in some modules) or a small shared store, not global variables.
 - Use `_` prefixes for private JS methods.
 - Document non-trivial components with a short header: purpose, props, mount example.

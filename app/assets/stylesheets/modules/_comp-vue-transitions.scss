@@ -6,7 +6,7 @@
   transition: opacity 200ms ease-in;
 }
 
-.fade-enter,
+.fade-enter-from,
 .fade-leave-to {
   opacity: 0;
 }
@@ -19,7 +19,7 @@
   transition: all 200ms ease-in;
 }
 
-.slide-enter,
+.slide-enter-from,
 .slide-leave-to {
   transform: translateY(-100%);
   opacity: 0;

@@ -1,6 +1,5 @@
 import mitt from 'mitt';
-import Vue from 'vue';
-Vue.config.productionTip = false;
+import { createApp } from 'vue';
 
 window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
   function GobiertoAttachmentsController() {}
@@ -66,7 +65,41 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
       }
     };
 
-    Vue.component("FileUpload", {
+    var selector = "#gobierto-attachment";
+    var attachmentsApp = createApp({
+      data: function() {
+return {
+        attachmentsIdsAfterCreated: [],
+        attachmentsIdsAfterCreatedStr: "",
+        attachableType: $(selector).data("attachable-type"),
+        attachableId: $(selector).data("attachable-id")
+      };
+},
+      mounted: function() {
+        var self = this;
+        bus.on("site-attachments:newAttaching", function(attachment) {
+          self.attachmentsIdsAfterCreated.push(attachment.id);
+          self.attachmentsIdsAfterCreatedStr = self.attachmentsIdsAfterCreated.join(",");
+          $("#attachmentsIdsAfterCreated").val(self.attachmentsIdsAfterCreatedStr);
+        });
+        bus.on("file-popover:removeAttaching", function(attachment) {
+          var index = -1;
+          self.attachmentsIdsAfterCreated.forEach(function(a, i) {
+            if (a.id === attachment.id) index = i;
+          });
+          self.attachmentsIdsAfterCreated.splice(index, 1);
+          self.attachmentsIdsAfterCreatedStr = self.attachmentsIdsAfterCreated.join(",");
+          $("#attachmentsIdsAfterCreated").val(self.attachmentsIdsAfterCreatedStr);
+        });
+      },
+      methods: {
+        loadAttachments: function() {
+          bus.emit("site-attachments:load");
+        }
+      }
+    });
+
+    attachmentsApp.component("FileUpload", {
       data: function() {
         return {
           fileDragged: false,
@@ -167,7 +200,7 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
       template: "#file-upload"
     });
 
-    Vue.component("EditAttachment", {
+    attachmentsApp.component("EditAttachment", {
       mixins: [fileUtils, magnificPopup],
       data: function() {
         return {
@@ -231,7 +264,7 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
       template: "#edit-attachment"
     });
 
-    Vue.component("FilePopover", {
+    attachmentsApp.component("FilePopover", {
       mixins: [fileUtils],
       props: ["attachableId", "attachableType"],
       data: function() {
@@ -354,7 +387,7 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
       template: "#file-popover"
     });
 
-    Vue.component("SiteAttachments", {
+    attachmentsApp.component("SiteAttachments", {
       mixins: [fileUtils, magnificPopup],
       props: ["attachableId", "attachableType"],
       data: function() {
@@ -440,7 +473,7 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
       template: "#site-attachments"
     });
 
-    Vue.component("FileList", {
+    attachmentsApp.component("FileList", {
       mixins: [fileUtils],
       props: ["attachableId", "attachableType"],
       data: function() {
@@ -514,41 +547,9 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
       template: "#file-list-template"
     });
 
-    // start app
-    var selector = "#gobierto-attachment";
-    new Vue({
-      el: selector,
-      data: function() {
-return {
-        attachmentsIdsAfterCreated: [],
-        attachmentsIdsAfterCreatedStr: "",
-        attachableType: $(selector).data("attachable-type"),
-        attachableId: $(selector).data("attachable-id")
-      };
-},
-      mounted: function() {
-        var self = this;
-        bus.on("site-attachments:newAttaching", function(attachment) {
-          self.attachmentsIdsAfterCreated.push(attachment.id);
-          self.attachmentsIdsAfterCreatedStr = self.attachmentsIdsAfterCreated.join(",");
-          $("#attachmentsIdsAfterCreated").val(self.attachmentsIdsAfterCreatedStr);
-        });
-        bus.on("file-popover:removeAttaching", function(attachment) {
-          var index = -1;
-          self.attachmentsIdsAfterCreated.forEach(function(a, i) {
-            if (a.id === attachment.id) index = i;
-          });
-          self.attachmentsIdsAfterCreated.splice(index, 1);
-          self.attachmentsIdsAfterCreatedStr = self.attachmentsIdsAfterCreated.join(",");
-          $("#attachmentsIdsAfterCreated").val(self.attachmentsIdsAfterCreatedStr);
-        });
-      },
-      methods: {
-        loadAttachments: function() {
-          bus.emit("site-attachments:load");
-        }
-      }
-    });
+    // Keep the spaces between tags, because the design counts on them
+    attachmentsApp.config.compilerOptions.whitespace = "preserve";
+    attachmentsApp.mount(selector);
   }
 
   return GobiertoAttachmentsController;

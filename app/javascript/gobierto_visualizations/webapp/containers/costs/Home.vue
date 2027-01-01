@@ -83,10 +83,8 @@ export default {
     }
   },
   watch: {
-    $route(to) {
-      if (to.name) {
-        this.injectRouter()
-      }
+    $route() {
+      this.injectRouter()
     }
   },
   created() {

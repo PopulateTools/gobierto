@@ -17,7 +17,10 @@
       </div>
     </nav>
 
-    <template v-for="(_, i) in tabs">
+    <template
+      v-for="(_, i) in tabs"
+      :key="i"
+    >
       <slot
         v-if="activeTab === i"
         :name="`tab-${i}`"
@@ -28,7 +31,7 @@
 
 <script>
 export default {
-  name: "Tabs",
+  name: "PlanTabs",
   props: {
     tabs: {
       type: Array,

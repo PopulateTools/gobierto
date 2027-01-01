@@ -15,7 +15,7 @@ The main branch is `master`. The repository lives at `PopulateTools/gobierto` on
 ### Key Technologies
 
 - **Backend**: Ruby on Rails 8.1, Ruby 3.3.4, PostgreSQL, Redis, Sidekiq.
-- **Frontend**: Vue 2.5, esbuild (`jsbundling-rails`), SASS, PureCSS, Turbolinks 5, jQuery, FullCalendar, Leaflet, MapLibre, D3.
+- **Frontend**: Vue 3 (through `@vue/compat`), esbuild (`jsbundling-rails`), SASS, PureCSS, Turbolinks 5, jQuery, FullCalendar, Leaflet, MapLibre, D3.
 - **Multi-tenancy**: every site is a `Site` record; everything is scoped through `current_site`. There is no global "organization" concept.
 - **Authentication**: custom, based on `bcrypt` and `Authentication::Authenticable`. The application controller applies `authenticate_user_in_site` before_action globally.
 - **Authorization**: hand-rolled policies under `app/policies/gobierto_admin/`, base class `GobiertoAdmin::BasePolicy`.
@@ -51,7 +51,7 @@ For detailed coding standards and best practices, consult the rules in `.agents/
 
 - `rails.mdc` — Ruby/Rails conventions, modular architecture, service objects.
 - `tests.mdc` — Minitest, transactional fixtures, Capybara, VCR, factories.
-- `javascript.mdc` — Vue 2 components, esbuild, ESLint.
+- `javascript.mdc` — Vue 3 components, esbuild, ESLint.
 - `views.mdc` — ERB partials, helpers, assets, Turbolinks-friendly markup.
 - `i18n.mdc` — internationalization with `i18n-tasks`.
 - `gems.mdc` — adding dependencies.

@@ -37,10 +37,12 @@
           :class="{ 'is-clickable': hasPermalink }"
           class="gobierto-table__tr"
         >
-          <template v-for="[id, { type, cssClass }] in arrayColumnsFiltered">
+          <template
+            v-for="[id, { type, cssClass }] in arrayColumnsFiltered"
+            :key="id"
+          >
             <template v-if="type === 'money'">
               <td
-                :key="id"
                 :class="cssClass"
                 class="gobierto-table__td"
               >
@@ -62,7 +64,6 @@
             </template>
             <template v-else-if="type === 'date'">
               <td
-                :key="id"
                 :class="cssClass"
                 class="gobierto-table__td"
               >
@@ -84,7 +85,6 @@
             </template>
             <template v-else-if="type === 'truncate'">
               <td
-                :key="id"
                 class="gobierto-table__td"
               >
                 <template v-if="hasPermalink">
@@ -106,7 +106,6 @@
             </template>
             <template v-else>
               <td
-                :key="id"
                 :class="cssClass"
                 class="gobierto-table__td"
               >

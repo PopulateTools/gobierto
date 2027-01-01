@@ -49,6 +49,10 @@ class GobiertoVisualizations::VisualizationsSubsidiesTest < ActionDispatch::Inte
     }
   end
 
+  def fills_column?(svg)
+    svg.evaluate_script("Math.abs(this.getBoundingClientRect().width - this.parentElement.parentElement.getBoundingClientRect().width) < 1")
+  end
+
   def test_summary
     with(site: site, js: true) do
       visit @summary_path
@@ -83,6 +87,18 @@ class GobiertoVisualizations::VisualizationsSubsidiesTest < ActionDispatch::Inte
 
       assert first_beneficiary.has_content?('1')
       assert first_beneficiary.has_content?('146,00 €')
+    end
+  end
+
+  def test_charts_fill_their_column_when_the_summary_is_not_the_first_page
+    with(site: site, js: true) do
+      visit @subsidies_path
+
+      find("li.visualizations-home-nav--tab", match: :first).click
+
+      %w(category-bars amount-distribution-bars).each do |id|
+        assert(has_css?("##{id} svg") { |svg| fills_column?(svg) }, "#{id} does not fill its column")
+      end
     end
   end
 

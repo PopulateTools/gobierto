@@ -192,7 +192,7 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
             },
             success: function(response, textStatus, jqXHR) {
               if (jqXHR.status == 200) {
-                Vue.set(self, "attachment", response.attachment);
+                self.attachment = response.attachment;
                 self.openModal();
               }
             }
@@ -271,8 +271,8 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
             },
             success: function(response, textStatus, jqXHR) {
               if (jqXHR.status == 200) {
-                Vue.set(self, "attachment", response.attachment);
-                Vue.set(self, "show", true);
+                self.attachment = response.attachment;
+                self.show = true;
               }
             }
           });
@@ -284,7 +284,7 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
           var self = this;
           if (self.attachableId === "") {
             bus.emit("file-popover:removeAttaching", self.attachment);
-            Vue.set(self, "show", false);
+            self.show = false;
             return;
           }
 
@@ -302,7 +302,7 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
             },
             success: function(response, textStatus, jqXHR) {
               if (jqXHR.status == 200) {
-                Vue.set(self, "show", false);
+                self.show = false;
                 bus.emit("file-list:load");
               }
             }
@@ -395,7 +395,7 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
             },
             success: function(response, textStatus, jqXHR) {
               if (jqXHR.status == 200) {
-                Vue.set(self, "attachments", response.attachments);
+                self.attachments = response.attachments;
                 self.openModal();
               }
             }
@@ -497,7 +497,7 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
             },
             success: function(response, textStatus, jqXHR) {
               if (jqXHR.status == 200) {
-                Vue.set(self, "attachments", response.attachments);
+                self.attachments = response.attachments;
                 if (response.attachments.length > 0) {
                   self.showFiles = true;
                 } else {

@@ -1,5 +1,8 @@
 <template>
-  <div class="dashboards-viewer__card-container">
+  <div
+    class="dashboards-viewer__card-container"
+    @click="$emit('click', $event)"
+  >
     <div class="dashboards-viewer__card">
       <h2 class="dashboards-viewer__card-title">
         {{ title }}
@@ -23,6 +26,7 @@ export default {
       default: () => []
     },
   },
+  emits: ['click'],
   computed: {
     indicatorsLabel() {
       const amount = this.widgets_configuration ? this.widgets_configuration.map(({ indicator } = {}) => indicator).length : 0

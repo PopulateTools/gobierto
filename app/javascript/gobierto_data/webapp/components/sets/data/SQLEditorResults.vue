@@ -11,7 +11,7 @@
           class="btn-sql-editor btn-sql-revert-viz"
           icon="home"
           background="#fff"
-          @click.native="resetViz"
+          @click="resetViz"
         />
         <IconButton
           v-if="showVisualize"
@@ -19,7 +19,7 @@
           class="btn-sql-editor"
           icon="chart-area"
           background="#fff"
-          @click.native="showChart"
+          @click="showChart"
         />
         <SavingDialog
           v-if="perspectiveChanged"

@@ -2,6 +2,8 @@
   <div
     class="dashboards-maker--small-card"
     draggable
+    @drag="$emit('drag', $event)"
+    @dragend="$emit('dragend', $event)"
   >
     <span>{{ name }}</span>
   </div>
@@ -15,6 +17,7 @@ export default {
       type: String,
       default: null
     }
-  }
+  },
+  emits: ['drag', 'dragend']
 };
 </script>

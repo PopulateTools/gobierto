@@ -2,22 +2,32 @@
   <div class="planification-buttons">
     <router-link
       v-if="buttons.length"
+      v-slot="{ navigate }"
       :to="{ name: routes.PLAN, params: { ...$route.params } }"
-      class="planification-buttons__button"
-      :class="{ 'is-active': isActiveButton }"
-      tag="button"
+      custom
     >
-      {{ labelViewBy }} <strong>{{ labelCategory }}</strong>
+      <button
+        class="planification-buttons__button"
+        :class="{ 'is-active': isActiveButton }"
+        @click="navigate"
+      >
+        {{ labelViewBy }} <strong>{{ labelCategory }}</strong>
+      </button>
     </router-link>
     <router-link
       v-for="{ id, name } in buttons"
       :key="id"
+      v-slot="{ navigate }"
       :to="{ name: routes.TABLE, params: { ...$route.params, id } }"
-      class="planification-buttons__button"
-      :class="{ 'is-active': id === currentId && !isActiveButton }"
-      tag="button"
+      custom
     >
-      {{ labelViewBy }} <strong>{{ translate(name) }}</strong>
+      <button
+        class="planification-buttons__button"
+        :class="{ 'is-active': id === currentId && !isActiveButton }"
+        @click="navigate"
+      >
+        {{ labelViewBy }} <strong>{{ translate(name) }}</strong>
+      </button>
     </router-link>
   </div>
 </template>

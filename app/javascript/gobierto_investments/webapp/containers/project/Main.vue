@@ -80,9 +80,10 @@
           {{ labelDesc }}
         </h4>
 
-        <ReadMore :round-chars="300">
-          {{ project.description }}
-        </ReadMore>
+        <ReadMore
+          :text="project.description"
+          :round-chars="300"
+        />
       </div>
     </section>
   </div>

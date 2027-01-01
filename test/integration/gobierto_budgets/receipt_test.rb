@@ -36,12 +36,31 @@ class GobiertoBudgets::ReceiptTest < ActionDispatch::IntegrationTest
     end
   end
 
+  def test_type_the_amounts_of_the_receipt
+    save_receipt_configuration_as_text("manual_input" => true)
+
+    with(site: placed_site, js: true) do
+      visit gobierto_budgets_receipt_path
+
+      all(".toggle-clickable")[0].click
+      find(".receipt_calc input").send_keys("120", :enter)
+      all(".toggle-clickable")[1].click
+      find(".receipt_calc input").send_keys("80", :enter)
+
+      assert has_no_css?(".receipt_calc input")
+      assert_equal ["120 €", "80 €"], all(".toggle-clickable").first(2).map(&:text)
+
+      all(".toggle-clickable")[0].click
+      assert has_css?(".receipt_calc input", count: 1)
+    end
+  end
+
   private
 
   # The admin form saves the configuration as JSON text, which the page parses
-  def save_receipt_configuration_as_text
+  def save_receipt_configuration_as_text(options = {})
     module_settings = placed_site.gobierto_budgets_settings
-    configuration = module_settings.settings["budgets_receipt_configuration"]
+    configuration = module_settings.settings["budgets_receipt_configuration"].merge(options)
     module_settings.settings = module_settings.settings.merge("budgets_receipt_configuration" => configuration.to_json)
     module_settings.save!
   end

@@ -24,6 +24,10 @@ import { readMore } from '../../../../lib/shared';
 export default {
   name: "ReadMore",
   props: {
+    text: {
+      type: String,
+      default: ""
+    },
     seeMore: {
       type: String,
       default: I18n.t("gobierto_common.vue_components.read_more.more")
@@ -39,7 +43,6 @@ export default {
   },
   data() {
     return {
-      text: "",
       breakIndex: 0
     };
   },
@@ -55,8 +58,6 @@ export default {
     }
   },
   created() {
-    const { text = "" } = this.$slots.default[0];
-    this.text = text;
     this.breakIndex = this.roundChars + this.firstBreakAppearance() + 1;
   },
   mounted() {

@@ -8,7 +8,7 @@
             v-for="{ id: uid, attributes } in dashboards"
             :key="uid"
             v-bind="attributes"
-            @click.native="handleClick(uid)"
+            @click="handleClick(uid)"
           />
         </div>
       </template>

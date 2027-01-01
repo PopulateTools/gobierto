@@ -1,6 +1,3 @@
-/**
- * @jest-environment node
- */
 import * as esbuild from "esbuild";
 
 const bundledFiles = async nodeEnv => {

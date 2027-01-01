@@ -1,7 +1,7 @@
 import 'devbridge-autocomplete';
 import { AUTOCOMPLETE_DEFAULTS } from '../../../lib/shared';
 
-$(document).on('turbolinks:load', function() {
+function startSearch() {
   var $input = $('input#gobierto_search:visible');
   var $mobile_input = $('input#gobierto_search_mobile');
 
@@ -101,4 +101,11 @@ $(document).on('turbolinks:load', function() {
 
   $input.devbridgeAutocomplete($.extend({ appendTo: $input.parent() }, AUTOCOMPLETE_DEFAULTS, searchOptions));
   $mobile_input.devbridgeAutocomplete($.extend({ appendTo: $mobile_input.parent() }, AUTOCOMPLETE_DEFAULTS, searchOptions));
+}
+
+$(document).on('turbolinks:load', startSearch);
+
+// Turbolinks fires no events in the pages that disable it
+$(function() {
+  if (document.querySelector("body[data-turbolinks='false']")) startSearch();
 });

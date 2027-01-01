@@ -131,11 +131,11 @@ export class ContractsController {
         });
 
         // Events must listen BEFORE vue application to start (i.e. the trigger)
-        EventBus.$on("summary-ready", () => {
+        EventBus.on("summary-ready", () => {
           this._renderSummary();
         });
 
-        EventBus.$on("filter-changed", options => {
+        EventBus.on("filter-changed", options => {
           this._updateChartsFromFilter(options);
         });
 
@@ -144,11 +144,13 @@ export class ContractsController {
         // - dc charts sizes are calculated automatically, but if the page is not visible it won't calculate sizes properly
         // - Given all that: when we go from a page that is not summary to summary for the first time, the sizes must
         //   be calculated and the charts redrawn. This is why this event only needs to be listened once.
-        EventBus.$once("moved-to-summary", () => {
+        const redrawChartsOnce = () => {
+          EventBus.off("moved-to-summary", redrawChartsOnce);
           this._redrawCharts();
-        });
+        };
+        EventBus.on("moved-to-summary", redrawChartsOnce);
 
-        EventBus.$on("mounted", () => {
+        EventBus.on("mounted", () => {
           // Hide the external loader once the vueApp has been mounted in the DOM
           const loadingElement = document.querySelector(".js-loading");
           if (loadingElement) {
@@ -389,7 +391,7 @@ export class ContractsController {
     }
     this._refreshHandle = requestAnimationFrame(() => {
       this._refreshHandle = null;
-      EventBus.$emit("refresh-summary-data");
+      EventBus.emit("refresh-summary-data");
       this._renderTendersMetricsBox();
       this._renderContractsMetricsBox();
     });
@@ -509,7 +511,7 @@ export class ContractsController {
           chart.filters(),
           "contract_type"
         );
-        EventBus.$emit("dc-filter-selected", {
+        EventBus.emit("dc-filter-selected", {
           title: filter,
           id: "contract_types"
         });
@@ -531,7 +533,7 @@ export class ContractsController {
           chart.filters(),
           "process_type"
         );
-        EventBus.$emit("dc-filter-selected", {
+        EventBus.emit("dc-filter-selected", {
           title: filter,
           id: "process_types"
         });
@@ -554,7 +556,7 @@ export class ContractsController {
           chart.filters(),
           "final_amount_no_taxes"
         );
-        EventBus.$emit("dc-filter-selected", {
+        EventBus.emit("dc-filter-selected", {
           title: filter,
           id: "process_types"
         });
@@ -576,7 +578,7 @@ export class ContractsController {
           chart.filters(),
           "submission_date_year"
         );
-        EventBus.$emit("dc-filter-selected", { title: filter, id: "dates" });
+        EventBus.emit("dc-filter-selected", { title: filter, id: "dates" });
       }
     };
 
@@ -595,7 +597,7 @@ export class ContractsController {
           chart.filters(),
           "category_title"
         );
-        EventBus.$emit("dc-filter-selected", { title: filter, id: "category_title" });
+        EventBus.emit("dc-filter-selected", { title: filter, id: "category_title" });
       }
     };
 
@@ -614,7 +616,7 @@ export class ContractsController {
           chart.filters(),
           "contractor"
         );
-        EventBus.$emit("dc-filter-selected", { title: filter, id: "contractor" });
+        EventBus.emit("dc-filter-selected", { title: filter, id: "contractor" });
       }
     };
 

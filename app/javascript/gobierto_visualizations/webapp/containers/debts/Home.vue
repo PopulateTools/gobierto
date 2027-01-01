@@ -179,7 +179,7 @@ export default {
     }
   },
   mounted() {
-    EventBus.$emit("mounted");
+    EventBus.emit("mounted");
     this.initGobiertoVizzs();
   },
   methods: {

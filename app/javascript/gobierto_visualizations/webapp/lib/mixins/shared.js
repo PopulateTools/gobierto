@@ -5,14 +5,14 @@ export const SharedMixin = {
     this.items = this.buildItems();
   },
   mounted() {
-    EventBus.$on("refresh-summary-data", () => this.refreshSummaryData());
-    EventBus.$emit("summary-ready");
-    EventBus.$on("filtered-items-grouped", (data, value = "") =>
+    EventBus.on("refresh-summary-data", () => this.refreshSummaryData());
+    EventBus.emit("summary-ready");
+    EventBus.on("filtered-items-grouped", ({ data, value = "" }) =>
       this.updateItems(data, value)
     );
   },
   beforeDestroy() {
-    EventBus.$off("refresh-summary-data");
+    EventBus.off("refresh-summary-data");
   },
   methods: {
     updateItems(data, value) {

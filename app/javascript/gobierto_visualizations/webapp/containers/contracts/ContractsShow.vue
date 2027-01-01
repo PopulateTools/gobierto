@@ -318,7 +318,7 @@ export default {
     // the tender stays in the shadow. Residual case, not addressed here.
     const contract = this.contractsData.find(row => contractRoutingId(row) === itemId)
 
-    EventBus.$emit("refresh-active-tab");
+    EventBus.emit("refresh-active-tab");
 
     if (contract) {
       this.setupContractDetail(contract)

@@ -58,11 +58,11 @@ export default {
     'tenders_show': 2,
   },
   created(){
-    EventBus.$on('refresh-active-tab', () => this.refreshActiveTab());
+    EventBus.on('refresh-active-tab', () => this.refreshActiveTab());
     this.refreshActiveTab();
   },
   beforeUnmount(){
-    EventBus.$off('refresh-active-tab');
+    EventBus.off('refresh-active-tab');
   },
   methods: {
     refreshActiveTab() {

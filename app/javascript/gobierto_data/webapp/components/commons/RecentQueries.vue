@@ -21,6 +21,7 @@
 </template>
 
 <script>
+import { EventBus } from '../../../lib/event_bus';
 export default {
   name: "RecentQueries",
   props: {
@@ -55,8 +56,8 @@ export default {
       }
     },
     clickRunQueryHandler(code) {
-      this.$root.$emit("setCurrentQuery", code);
-      this.$root.$emit("runCurrentQuery");
+      EventBus.emit("setCurrentQuery", code);
+      EventBus.emit("runCurrentQuery");
     }
   }
 }

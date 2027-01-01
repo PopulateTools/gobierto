@@ -104,7 +104,7 @@ export default {
   },
   mounted() {
     this.injectRouter()
-    EventBus.$emit("mounted");
+    EventBus.emit("mounted");
   },
   methods: {
     onChangeFilterYear(value) {

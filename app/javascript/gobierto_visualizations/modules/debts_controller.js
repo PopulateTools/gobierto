@@ -46,7 +46,7 @@ export class DebtsController {
         });
 
         // Events must listen BEFORE vue application to start (i.e. the trigger)
-        EventBus.$on("mounted", () => {
+        EventBus.on("mounted", () => {
           // Hide the external loader once the vueApp has been mounted in the DOM
           const loadingElement = document.querySelector(".js-loading");
           if (loadingElement) {

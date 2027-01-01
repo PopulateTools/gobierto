@@ -36,18 +36,18 @@ export default {
     }
   },
   created() {
-    EventBus.$on('refresh-summary-data', () => {
+    EventBus.on('refresh-summary-data', () => {
       this.subsidiesData = this.$root.$data.subsidiesData
       this.items = this.subsidiesData.map(d => ({ ...d, href: `${location.origin}${location.pathname}/${d.id}` } ))
     });
-    EventBus.$on('filtered-items', (value) => this.updateFilteredItems(value))
+    EventBus.on('filtered-items', (value) => this.updateFilteredItems(value))
 
     this.items = this.subsidiesData.map(d => ({ ...d, href: `${location.origin}${location.pathname}/${d.id}` } ))
     this.columns = getSubsidiesColumns();
     this.showColumns = ['beneficiary', 'call','amount', 'grant_date']
   },
   beforeUnmount(){
-    EventBus.$off('refresh-summary-data');
+    EventBus.off('refresh-summary-data');
   },
   methods: {
     updateFilteredItems(value) {

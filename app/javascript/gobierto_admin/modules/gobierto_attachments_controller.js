@@ -1,3 +1,4 @@
+import mitt from 'mitt';
 import Vue from 'vue';
 Vue.config.productionTip = false;
 
@@ -13,7 +14,7 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
   }
 
   function app(attachmentsCollectionId) {
-    var bus = new Vue({});
+    var bus = mitt();
 
     var STATUS_INITIAL = 0,
       STATUS_SAVING = 1,
@@ -133,9 +134,9 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
             body: JSON.stringify(self.attachment),
           })
           .then(() => {
-            bus.$emit("site-attachments:load");
+            bus.emit("site-attachments:load");
             self.reset();
-            bus.$emit("file-upload:fileDraggedUpdated", self.fileDragged);
+            bus.emit("file-upload:fileDraggedUpdated", self.fileDragged);
           })
           .catch((error) => {
             console.error("Error:", error);
@@ -148,8 +149,8 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
           this.fileDragged = true;
           this.attachment.file_name = fileList[0].name;
           this.attachment.collection_id = this.collectionId;
-          bus.$emit("file-upload:fileDraggedUpdated", this.fileDragged);
-          bus.$emit("site-attachments:load");
+          bus.emit("file-upload:fileDraggedUpdated", this.fileDragged);
+          bus.emit("site-attachments:load");
 
           var reader = new FileReader();
           var self = this;
@@ -176,7 +177,7 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
       },
       mounted: function() {
         var self = this;
-        bus.$on("edit-attachment:load", function(data) {
+        bus.on("edit-attachment:load", function(data) {
           self.fetchData(data.id);
         });
       },
@@ -215,9 +216,9 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
             },
             success: function(response, textStatus, jqXHR) {
               if (jqXHR.status == 200) {
-                bus.$emit("file-popover:load", { id: self.attachment.id });
+                bus.emit("file-popover:load", { id: self.attachment.id });
                 self.closeModal();
-                bus.$emit("file-list:load");
+                bus.emit("file-list:load");
               }
             }
           });
@@ -252,7 +253,7 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
       },
       mounted: function() {
         var self = this;
-        bus.$on("file-popover:load", function(data) {
+        bus.on("file-popover:load", function(data) {
           self.fetchData(data.id);
         });
       },
@@ -277,12 +278,12 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
           });
         },
         editAttachment: function(id) {
-          bus.$emit("edit-attachment:load", { id: id });
+          bus.emit("edit-attachment:load", { id: id });
         },
         removeAttaching: function() {
           var self = this;
           if (self.attachableId === "") {
-            bus.$emit("file-popover:removeAttaching", self.attachment);
+            bus.emit("file-popover:removeAttaching", self.attachment);
             Vue.set(self, "show", false);
             return;
           }
@@ -302,7 +303,7 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
             success: function(response, textStatus, jqXHR) {
               if (jqXHR.status == 200) {
                 Vue.set(self, "show", false);
-                bus.$emit("file-list:load");
+                bus.emit("file-list:load");
               }
             }
           });
@@ -367,10 +368,10 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
       },
       mounted: function() {
         var self = this;
-        bus.$on("site-attachments:load", function() {
+        bus.on("site-attachments:load", function() {
           self.fetchData();
         });
-        bus.$on("file-upload:fileDraggedUpdated", function(value) {
+        bus.on("file-upload:fileDraggedUpdated", function(value) {
           self.fileDragged = value;
         });
       },
@@ -403,7 +404,7 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
         associateAttachment: function(attachment) {
           var self = this;
           if (this.attachableId === "") {
-            bus.$emit("site-attachments:newAttaching", attachment);
+            bus.emit("site-attachments:newAttaching", attachment);
             self.closeModal();
             return;
           }
@@ -420,7 +421,7 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
               xhr.setRequestHeader("X-CSRF-Token", $('meta[name="csrf-token"]').attr("content"));
             },
             success: function() {
-              bus.$emit("file-list:load");
+              bus.emit("file-list:load");
             },
             complete: function() {
               self.closeModal();
@@ -459,16 +460,16 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
       mounted: function() {
         var self = this;
         self.fetchData();
-        bus.$on("file-list:load", function() {
+        bus.on("file-list:load", function() {
           self.fetchData();
           self.showFiles = true;
         });
-        bus.$on("site-attachments:newAttaching", function(attachment) {
+        bus.on("site-attachments:newAttaching", function(attachment) {
           self.attachments.push(attachment);
           self.attachments = self.attachments.filter(onlyUnique);
           self.showFiles = true;
         });
-        bus.$on("file-popover:removeAttaching", function(attachment) {
+        bus.on("file-popover:removeAttaching", function(attachment) {
           var index = -1;
           self.attachments.forEach(function(a, i) {
             if (a.id === attachment.id) index = i;
@@ -479,7 +480,7 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
       },
       methods: {
         popover: function(e) {
-          bus.$emit("file-popover:load", { id: $(e.target).data("attachment-id") });
+          bus.emit("file-popover:load", { id: $(e.target).data("attachment-id") });
         },
         fetchData: function() {
           var self = this;
@@ -527,12 +528,12 @@ return {
 },
       mounted: function() {
         var self = this;
-        bus.$on("site-attachments:newAttaching", function(attachment) {
+        bus.on("site-attachments:newAttaching", function(attachment) {
           self.attachmentsIdsAfterCreated.push(attachment.id);
           self.attachmentsIdsAfterCreatedStr = self.attachmentsIdsAfterCreated.join(",");
           $("#attachmentsIdsAfterCreated").val(self.attachmentsIdsAfterCreatedStr);
         });
-        bus.$on("file-popover:removeAttaching", function(attachment) {
+        bus.on("file-popover:removeAttaching", function(attachment) {
           var index = -1;
           self.attachmentsIdsAfterCreated.forEach(function(a, i) {
             if (a.id === attachment.id) index = i;
@@ -544,7 +545,7 @@ return {
       },
       methods: {
         loadAttachments: function() {
-          bus.$emit("site-attachments:load");
+          bus.emit("site-attachments:load");
         }
       }
     });

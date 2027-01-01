@@ -99,6 +99,7 @@ import DownloadLink from '../../commons/DownloadLink.vue';
 import SavingDialog from '../../commons/SavingDialog.vue';
 import Visualizations from '../../commons/Visualizations.vue';
 import { convertVizToImgMixin } from '../../../../lib/commons.js';
+import { EventBus } from '../../../../lib/event_bus';
 
 export default {
   name: "SQLEditorResults",
@@ -226,14 +227,14 @@ export default {
       // get children configuration
       const config = this.$refs.viewer.getConfig()
       config.base64 = this.imageApi
-      this.$root.$emit("storeCurrentVisualization", config, opts);
+      EventBus.emit("storeCurrentVisualization", { config, opts });
     },
     updateVizNameHandler(value) {
       const {
         name: vizName
       } = value;
       this.labelValue = vizName
-      this.$root.$emit("eventIsVizModified", true);
+      EventBus.emit("eventIsVizModified", true);
     },
     resetViz() {
       this.showVisualize = true
@@ -242,7 +243,7 @@ export default {
 
       this.$refs.viewer.toggleConfigPerspective();
       this.$refs.viewer.resetConfig()
-      this.$root.$emit("resetVizEvent")
+      EventBus.emit("resetVizEvent")
     },
     showChart() {
       this.showVisualization = true
@@ -253,12 +254,12 @@ export default {
         this.perspectiveChanged = true
         this.showVisualize = false
         this.showResetViz = true
-        this.$root.$emit("showSavingDialogEvent")
+        EventBus.emit("showSavingDialogEvent")
       }
     },
     isPrivateChecked() {
       if (this.registrationDisabledAndUserIsLogged) {
-        this.$root.$emit("eventIsVizModified", true)
+        EventBus.emit("eventIsVizModified", true)
       }
     }
   },

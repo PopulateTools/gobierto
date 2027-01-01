@@ -50,12 +50,12 @@ export default {
     }
   },
   created() {
-    EventBus.$on('refresh-summary-data', () => {
+    EventBus.on('refresh-summary-data', () => {
       this.contractsData = this.$root.$data.contractsData
       this.buildItems()
     });
 
-    EventBus.$emit("refresh-active-tab");
+    EventBus.emit("refresh-active-tab");
 
     this.buildItems();
     this.showColumns = ['title', 'final_amount_no_taxes', 'gobierto_start_date',]

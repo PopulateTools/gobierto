@@ -123,6 +123,7 @@
 <script>
 import IconButton from './Button.vue';
 import PrivateIcon from './PrivateIcon.vue';
+import { EventBus } from '../../../lib/event_bus';
 
 export default {
   name: 'SavingDialog',
@@ -335,7 +336,7 @@ export default {
     },
     revertQueryHandler() {
       this.labelValue = this.value
-      this.$root.$emit('revertSavedQuery')
+      EventBus.emit('revertSavedQuery')
       this.disabledButton = true
     },
     onClickForkHandler() {

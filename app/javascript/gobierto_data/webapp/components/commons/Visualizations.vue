@@ -6,6 +6,7 @@
 </template>
 <script>
 /* global perspective */
+import { EventBus } from '../../../lib/event_bus';
 import 'perspective-map';
 import 'leaflet/dist/leaflet.css';
 
@@ -60,11 +61,11 @@ export default {
   mounted() {
     this.viewer = this.$refs["perspective-viewer"];
     this.checkIfQueryResultIsEmpty(this.items)
-    this.$root.$emit("showSavingDialogEventViz", false)
+    EventBus.emit("showSavingDialogEventViz", false)
   },
   beforeUnmount() {
     document.removeEventListener("click", this.$emit("show-saving"));
-    this.$root.$emit("showSavingDialogEventViz", false)
+    EventBus.emit("showSavingDialogEventViz", false)
   },
   methods: {
     // You can run a query that gets an empty result, and this isn't an error. But if the result comes empty Perspective has no data to build the table, so console returns an error. We need to check if the result of the query is equal to the columns
@@ -125,7 +126,7 @@ export default {
     toggleConfigPerspective() {
       this.viewer.toggleConfig()
       if (this.registrationDisabledAndUserIsLogged) {
-        this.$root.$emit("showSavedVizString", false)
+        EventBus.emit("showSavedVizString", false)
         const shadowRootPerspective = document.querySelector("perspective-viewer").shadowRoot
         const selectVizPerspective = shadowRootPerspective.getElementById("app")
         const clickableElementsPerspective = ["row_pivots", "vis_selector", "active_columns"]
@@ -133,7 +134,7 @@ export default {
           const parent = e.target.parentElement?.id
           if (clickableElementsPerspective.includes(parent)) {
             this.$emit("show-saving")
-            this.$root.$emit("isVizModified", true)
+            EventBus.emit("isVizModified", true)
           }
         })
       }

@@ -112,6 +112,7 @@ import Queries from '../../commons/Queries.vue';
 import PulseSpinner from '../../commons/PulseSpinner.vue';
 import RecentQueries from '../../commons/RecentQueries.vue';
 import SavingDialog from '../../commons/SavingDialog.vue';
+import { EventBus } from '../../../../lib/event_bus';
 
 export default {
   name: "SQLEditorHeader",
@@ -269,14 +270,14 @@ export default {
         name: queryName
       } = value;
       this.labelValue = queryName
-      this.$root.$emit('enableSavedButton')
+      EventBus.emit('enableSavedButton')
     },
     saveHandlerSavedQuery(opts) {
       // send the query to be stored
-      this.$root.$emit("storeCurrentQuery", opts);
+      EventBus.emit("storeCurrentQuery", opts);
     },
     clickRunQueryHandler() {
-      this.$root.$emit("runCurrentQuery");
+      EventBus.emit("runCurrentQuery");
     },
     openRecentModal() {
       this.isRecentModalActive = true;
@@ -291,7 +292,7 @@ export default {
       this.isQueriesModalActive = false;
     },
     resetQueryHandler() {
-      this.$root.$emit('resetQuery')
+      EventBus.emit('resetQuery')
       this.$router.push(
         `/datos/${this.$route.params.id}/${tabs[1]}`
       //Avoid errors when user goes to the same route
@@ -300,7 +301,7 @@ export default {
     },
     enabledInputQueries() {
       if (!this.enabledForkButton && this.isUserLogged) {
-        this.$root.$emit('eventToEnabledInputQueries')
+        EventBus.emit('eventToEnabledInputQueries')
         this.$nextTick(() => this.$refs.savingDialogQuery.inputFocus());
       }
     },
@@ -309,13 +310,13 @@ export default {
         this.$refs.savingDialogQuery.inputFocus()
         this.$refs.savingDialogQuery.inputSelect()
       });
-      this.$root.$emit('enableSavedButton')
-      this.$root.$emit('enabledForkPrompt')
-      this.$root.$emit('enabledRevertButton')
-      this.$root.$emit('disabledForkButton')
+      EventBus.emit('enableSavedButton')
+      EventBus.emit('enabledForkPrompt')
+      EventBus.emit('enabledRevertButton')
+      EventBus.emit('disabledForkButton')
     },
     isPrivateChecked() {
-      this.$root.$emit('eventIsQueryModified', true)
+      EventBus.emit('eventIsQueryModified', true)
     }
   },
 };

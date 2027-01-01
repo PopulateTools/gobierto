@@ -88,11 +88,11 @@ export default {
     this.initFilterOptions();
     this.updateCounters(true);
 
-    EventBus.$on('treemap-filter', ({ category, id }) => {
+    EventBus.on('treemap-filter', ({ category, id }) => {
       let filters = this.filters.find(( { id: i } ) => category === i) || {};
       this.handleCheckboxStatus( { id: id, filter: filters })
     })
-    EventBus.$on('dc-filter-selected', ({ title, id }) => {
+    EventBus.on('dc-filter-selected', ({ title, id }) => {
       const { options = [] } = this.filters.find(( { id: i } ) => id === i) || {};
 
       options.forEach(option => {
@@ -103,7 +103,7 @@ export default {
     });
   },
   beforeUnmount(){
-    EventBus.$off('dc-filter-selected');
+    EventBus.off('dc-filter-selected');
   },
   methods: {
     createIdBlockHeader(filterName) {
@@ -237,13 +237,13 @@ export default {
       filter.isEverythingChecked = !filter.isEverythingChecked;
       filter.options.map(d => (d.isOptionChecked = filter.isEverythingChecked));
 
-      EventBus.$emit('filter-changed', { all: true, titles: titles, id: filter.id });
-      EventBus.$emit("update-filters");
+      EventBus.emit('filter-changed', { all: true, titles: titles, id: filter.id });
+      EventBus.emit("update-filters");
     },
     handleCheckboxStatus({ id, filter }) {
       const option = filter.options.find(option => option.id === id)
-      EventBus.$emit('filter-changed', { all: false, title: option.title, id: filter.id });
-      EventBus.$emit("update-filters");
+      EventBus.emit('filter-changed', { all: false, title: option.title, id: filter.id });
+      EventBus.emit("update-filters");
     },
     toggle(filter){
       this.filters.forEach(_filter => {

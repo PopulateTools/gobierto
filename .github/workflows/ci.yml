@@ -25,7 +25,6 @@ env:
   RETRY_FAILING_TEST: 1
   ELASTICSEARCH_URL: http://localhost:9200
   ELASTICSEARCH_WRITING_URL: http://localhost:9200
-  CUSTOM_ENGINE_NAME_1: ${{ vars.CUSTOM_ENGINE_NAME_1 }}
   PGHOST: localhost
   PGUSER: gobierto
   PGPASSWORD: gobierto
@@ -99,7 +98,7 @@ jobs:
       - name: Copy database config
         run: cp config/database.yml.example config/database.yml
 
-      - name: Install custom engines
+      - name: Install the custom fields plugins
         run: script/custom_engines_ci_setup
 
       - name: Compile I18n JS file
@@ -257,7 +256,7 @@ jobs:
       - name: Setup the database
         run: bin/rails db:create db:migrate
 
-      - name: Install custom engines
+      - name: Install the custom fields plugins
         run: script/custom_engines_ci_setup
 
       - name: Setup budgets seeds

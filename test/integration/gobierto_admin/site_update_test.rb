@@ -112,6 +112,22 @@ YAML
       end
     end
 
+    def test_update_a_site_with_more_languages_than_the_current_one
+      other_site = sites(:santander)
+      titles = { "en" => "Citizen Transparency", "es" => "Transparencia Ciudadana", "ca" => "Transparència Ciutadana" }
+      other_site.update!(title_translations: titles)
+
+      with_signed_in_admin(admin) do
+        with_selected_site(site) do
+          visit edit_admin_site_path(other_site)
+          click_button "Update"
+
+          assert has_content?("Site was successfully updated")
+          assert_equal titles, other_site.reload.title_translations
+        end
+      end
+    end
+
     def test_change_site_home_page
       with_signed_in_admin(admin) do
         visit @path

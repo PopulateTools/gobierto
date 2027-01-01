@@ -108,7 +108,7 @@ module GobiertoData
         result.each_row do |row|
           row_index += 1
           row.each_with_index do |value, col_index|
-            sheet.add_cell(row_index, col_index, value)
+            sheet.add_cell(row_index, col_index, xlsx_value(value))
           end
         end
 
@@ -195,6 +195,11 @@ module GobiertoData
 
       def configuration_missing_error
         failed_query(I18n.t("activerecord.errors.models.gobierto_data/connection.missing_configuration"))
+      end
+
+      # Excel shows a date without a cell format as a number
+      def xlsx_value(value)
+        value.acts_like?(:date) || value.acts_like?(:time) ? value.to_fs(:db) : value
       end
 
       def secure_query?(query)

@@ -73,8 +73,6 @@ app/javascript/lib/i18n/modules/translations.js
 # Gobierto Engines
 vendor/gobierto_engines/*
 !vendor/gobierto_engines/.keep
-app/javascript/gencat
-app/javascript/gencat.js
 app/javascript/valencia
 app/javascript/valencia.js
 app/javascript/custom_fields_data_grid_plugin

@@ -32,7 +32,11 @@ export default [
       "no-trailing-spaces": "error",
       "object-curly-spacing": ["error", "always"],
       "no-console": "off",
-      "vue/no-deprecated-filter": "error" // Vue 3 has no filters
+      "vue/no-deprecated-filter": "error", // Vue 3 has no filters
+      "no-restricted-syntax": ["error", {
+        "selector": "CallExpression[callee.property.name=/^[$](on|off|once)$/]",
+        "message": "Vue 3 has no $on, $off or $once. Use an event bus created with mitt."
+      }]
     }
   }
 ]

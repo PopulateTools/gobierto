@@ -68,14 +68,14 @@ export default {
     isAssigneesShow() { return this.$route.name === 'assignees_show' },
   },
   created(){
-    EventBus.$on('refresh-summary-data', () => {
+    EventBus.on('refresh-summary-data', () => {
       this.contractsData = this.$root.$data.contractsData;
     });
-    EventBus.$on("update-filters", () => this.updateFilters());
-    EventBus.$on("update-tab", () => this.updateTab());
+    EventBus.on("update-filters", () => this.updateFilters());
+    EventBus.on("update-tab", () => this.updateTab());
   },
   mounted() {
-    EventBus.$emit("mounted");
+    EventBus.emit("mounted");
   },
   methods: {
     setActiveTab(tabIndex) {
@@ -83,7 +83,7 @@ export default {
       store.addCurrentTab(tabIndex);
 
       if (this.isSummaryPage(tabIndex)) {
-        EventBus.$emit("moved-to-summary");
+        EventBus.emit("moved-to-summary");
       }
     },
     isSummaryPage(tabIndex){

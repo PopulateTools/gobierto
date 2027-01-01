@@ -61,6 +61,7 @@ import { VisualizationFactoryMixin } from '../../../lib/factories/visualizations
 // ESBuild does not work properly with dynamic components
 import VisualizationsList from './VisualizationsList.vue';
 import VisualizationsItem from './VisualizationsItem.vue';
+import { EventBus } from '../../../lib/event_bus';
 
 const COMPONENTS = [
   VisualizationsList,
@@ -223,7 +224,7 @@ export default {
     }
   },
   mounted() {
-    this.$root.$emit('showSavingDialogEventViz', false)
+    EventBus.emit('showSavingDialogEventViz', false)
   },
   methods: {
     showVizElement(component) {
@@ -232,7 +233,7 @@ export default {
     },
     async deleteHandlerVisualization(id) {
       await this.deleteVisualization(id)
-      this.$root.$emit('reloadVisualizations')
+      EventBus.emit('reloadVisualizations')
     }
   }
 };

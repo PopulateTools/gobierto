@@ -166,9 +166,10 @@ import { DatasetFactoryMixin } from '../../lib/factories/datasets';
 import { QueriesFactoryMixin } from '../../lib/factories/queries';
 import { DataFactoryMixin } from '../../lib/factories/data';
 import { VisualizationFactoryMixin } from '../../lib/factories/visualizations';
+import { EventBus } from '../../lib/event_bus';
 
 export default {
-  name: "Dataset",
+  name: "DatasetDetail",
   components: {
     SummaryTab,
     DataTab,
@@ -402,97 +403,97 @@ export default {
     }
   },
   activated() {
-    this.$root.$on("deleteSavedQuery", this.deleteSavedQuery);
+    EventBus.on("deleteSavedQuery", this.deleteSavedQuery);
     // change the current query, triggering a new SQL execution
-    this.$root.$on("setCurrentQuery", this.setCurrentQuery);
+    EventBus.on("setCurrentQuery", this.setCurrentQuery);
     // execute the current query
-    this.$root.$on("runCurrentQuery", this.runCurrentQuery);
+    EventBus.on("runCurrentQuery", this.runCurrentQuery);
     // save the query in database
-    this.$root.$on("storeCurrentQuery", this.storeCurrentQuery);
+    EventBus.on("storeCurrentQuery", this.storeCurrentQuery);
     // save the visualization in database
-    this.$root.$on("storeCurrentVisualization", this.storeCurrentVisualization);
+    EventBus.on("storeCurrentVisualization", this.storeCurrentVisualization);
     // Reset to the default query
-    this.$root.$on("resetQuery", this.resetQuery);
+    EventBus.on("resetQuery", this.resetQuery);
     // reset to the saved query
-    this.$root.$on("revertSavedQuery", this.revertSavedQuery);
+    EventBus.on("revertSavedQuery", this.revertSavedQuery);
     // activate button to saved a query
-    this.$root.$on("enableSavedButton", this.activatedSavedButton);
+    EventBus.on("enableSavedButton", this.activatedSavedButton);
     // reset query flow to initial state
-    this.$root.$on("eventIsQueryModified", this.eventIsQueryModified);
+    EventBus.on("eventIsQueryModified", this.eventIsQueryModified);
     // disabled saved button
-    this.$root.$on("disabledSavedButton", this.disabledSavedButton);
+    EventBus.on("disabledSavedButton", this.disabledSavedButton);
     //Show a message for the user, your query is saved
-    this.$root.$on("disabledStringSavedQuery", this.disabledStringSavedQuery);
+    EventBus.on("disabledStringSavedQuery", this.disabledStringSavedQuery);
     // enabled button to saved a viz
-    this.$root.$on("enableSavedVizButton", this.activatedSavedVizButton);
+    EventBus.on("enableSavedVizButton", this.activatedSavedVizButton);
     //if user is logged show a prompt to saved a query
-    this.$root.$on(
+    EventBus.on(
       "isQuerySavingPromptVisible",
       this.isQuerySavingPromptVisibleHandler
     );
     //if user is logged show a prompt to saved a visualization
-    this.$root.$on(
+    EventBus.on(
       "isVizSavingPromptVisible",
       this.isVizSavingPromptVisibleHandler
     );
     //When user save a vizusliation show a string
-    this.$root.$on("showSavedVizString", this.showSavedVizString);
+    EventBus.on("showSavedVizString", this.showSavedVizString);
     //Show a string when the vis is modified
-    this.$root.$on("isVizModified", this.eventIsVizModified);
+    EventBus.on("isVizModified", this.eventIsVizModified);
     //Check if the query is ours if it isn't ours show a button to fork
-    this.$root.$on("disabledForkButton", this.disabledForkButton);
-    this.$root.$on("enabledForkPrompt", this.enabledForkPrompt);
+    EventBus.on("disabledForkButton", this.disabledForkButton);
+    EventBus.on("enabledForkPrompt", this.enabledForkPrompt);
     //If load a query from the other user show a button to revert the code of the editor
-    this.$root.$on("enabledRevertButton", this.activatedRevertButton);
-    this.$root.$on("disabledRevertButton", this.disabledRevertButton);
+    EventBus.on("enabledRevertButton", this.activatedRevertButton);
+    EventBus.on("disabledRevertButton", this.disabledRevertButton);
     //Show the name of the visualization
-    this.$root.$on("loadVizName", this.setVizName);
+    EventBus.on("loadVizName", this.setVizName);
     //Reload a list of private and public visualizations
-    this.$root.$on("reloadVisualizations", this.setVisualizations);
+    EventBus.on("reloadVisualizations", this.setVisualizations);
     //Check if the visualization is ours if it isn't ours show a button to fork
-    this.$root.$on("enabledForkVizButton", this.activateForkVizButton);
+    EventBus.on("enabledForkVizButton", this.activateForkVizButton);
     //Update the name of Visualization
-    this.$root.$on("updateVizName", this.eventToUpdateVizName);
+    EventBus.on("updateVizName", this.eventToUpdateVizName);
     //Enable input to write a name for query
-    this.$root.$on(
+    EventBus.on(
       "eventToEnabledInputQueries",
       this.eventToEnabledInputQueries
     );
     //Reset visualization flow
-    this.$root.$on("resetVizEvent", this.resetVizEvent);
+    EventBus.on("resetVizEvent", this.resetVizEvent);
     //Show saving dialog visualization
-    this.$root.$on("showSavingDialogEvent", this.showSavingDialogEvent);
+    EventBus.on("showSavingDialogEvent", this.showSavingDialogEvent);
     //Show saving dialog visualization tab item
-    this.$root.$on("showSavingDialogEventViz", this.showSavingDialogEventViz);
+    EventBus.on("showSavingDialogEventViz", this.showSavingDialogEventViz);
   },
   deactivated() {
-    this.$root.$off("deleteSavedQuery");
-    this.$root.$off("setCurrentQuery");
-    this.$root.$off("runCurrentQuery");
-    this.$root.$off("storeCurrentQuery");
-    this.$root.$off("storeCurrentVisualization");
-    this.$root.$off("resetQuery");
-    this.$root.$off("revertSavedQuery");
-    this.$root.$off("enableSavedButton");
-    this.$root.$off("eventIsQueryModified");
-    this.$root.$off("disabledSavedButton");
-    this.$root.$off("disabledStringSavedQuery");
-    this.$root.$off("disabledForkButton");
-    this.$root.$off("enabledForkPrompt");
-    this.$root.$off("enabledRevertButton");
-    this.$root.$off("disabledRevertButton");
-    this.$root.$off("isQuerySavingPromptVisible");
-    this.$root.$off("eventToEnabledInputQueries");
-    this.$root.$off("isVizSavingPromptVisible");
-    this.$root.$off("enableSavedVizButton");
-    this.$root.$off("showSavedVizString");
-    this.$root.$off("isVizModified");
-    this.$root.$off("loadVizName");
-    this.$root.$off("updateVizName");
-    this.$root.$off("reloadVisualizations");
-    this.$root.$off("enabledForkVizButton");
-    this.$root.$off("resetVizEvent");
-    this.$root.$off("showSavingDialogEvent");
+    EventBus.off("deleteSavedQuery");
+    EventBus.off("setCurrentQuery");
+    EventBus.off("runCurrentQuery");
+    EventBus.off("storeCurrentQuery");
+    EventBus.off("storeCurrentVisualization");
+    EventBus.off("resetQuery");
+    EventBus.off("revertSavedQuery");
+    EventBus.off("enableSavedButton");
+    EventBus.off("eventIsQueryModified");
+    EventBus.off("disabledSavedButton");
+    EventBus.off("disabledStringSavedQuery");
+    EventBus.off("disabledForkButton");
+    EventBus.off("enabledForkPrompt");
+    EventBus.off("enabledRevertButton");
+    EventBus.off("disabledRevertButton");
+    EventBus.off("isQuerySavingPromptVisible");
+    EventBus.off("eventToEnabledInputQueries");
+    EventBus.off("isVizSavingPromptVisible");
+    EventBus.off("enableSavedVizButton");
+    EventBus.off("showSavedVizString");
+    EventBus.off("isVizModified");
+    EventBus.off("loadVizName");
+    EventBus.off("updateVizName");
+    EventBus.off("reloadVisualizations");
+    EventBus.off("enabledForkVizButton");
+    EventBus.off("resetVizEvent");
+    EventBus.off("showSavingDialogEvent");
   },
   methods: {
     async handleDatasetTabs(path) {
@@ -829,7 +830,7 @@ export default {
         this.enabledQuerySavedButton = false;
       }
     },
-    async storeCurrentVisualization(config, opts) {
+    async storeCurrentVisualization({ config, opts }) {
       const {
         params: { queryId },
         name: nameComponent

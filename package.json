@@ -41,6 +41,7 @@
     "magnific-popup": "^1.1.0",
     "mailcheck": "^1.1.1",
     "mapbox-gl": "^1.4.1",
+    "mitt": "^3.0.1",
     "mustache": "^2.3.0",
     "normalize.css": "^8.0.1",
     "perspective-map": "^1.2.0",

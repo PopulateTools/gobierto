@@ -68,15 +68,15 @@ export default {
         filterItems = this.data.filter(contract => contract.assignee.toLowerCase().includes(query) || contract.title.toLowerCase().includes(query) || (contract.document_number || '').toLowerCase().includes(query))
       }
 
-      EventBus.$emit('filtered-items', value)
-      EventBus.$emit('filtered-items-grouped', filterItems, value)
-      EventBus.$emit('update-tab')
+      EventBus.emit('filtered-items', value)
+      EventBus.emit('filtered-items-grouped', { data: filterItems, value })
+      EventBus.emit('update-tab')
     },
     handlerClearSearch() {
       this.search = ''
-      EventBus.$emit('filtered-items', this.search)
-      EventBus.$emit('filtered-items-grouped', this.data)
-      EventBus.$emit('update-tab')
+      EventBus.emit('filtered-items', this.search)
+      EventBus.emit('filtered-items-grouped', { data: this.data })
+      EventBus.emit('update-tab')
     }
   }
 }

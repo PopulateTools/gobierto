@@ -74,6 +74,7 @@ import Visualizations from '../commons/Visualizations.vue';
 import SavingDialog from '../commons/SavingDialog.vue';
 import { getUserId } from '../../../lib/helpers';
 import { convertVizToImgMixin } from '../../../lib/commons.js';
+import { EventBus } from '../../../lib/event_bus';
 
 export default {
   name: "VisualizationsItem",
@@ -230,7 +231,7 @@ export default {
     }
   },
   created() {
-    this.$root.$emit("showSavedVizString", false);
+    EventBus.emit("showSavedVizString", false);
     const userId = getUserId()
     this.getDataVisualization(this.publicVisualizations);
     //Only getPrivate if user load a PrivateViz
@@ -243,10 +244,10 @@ export default {
   },
   beforeUnmount() {
     //Hide the string, and the buttons return to their initial state.
-    this.$root.$emit("isVizModified", false);
-    this.$root.$emit("showSavedVizString", false);
-    this.$root.$emit('enabledForkVizButton', false)
-    this.$root.$emit('showSavingDialogEventViz', false)
+    EventBus.emit("isVizModified", false);
+    EventBus.emit("showSavedVizString", false);
+    EventBus.emit('enabledForkVizButton', false)
+    EventBus.emit('showSavingDialogEventViz', false)
   },
   methods: {
     convertVizHandler(opts) {
@@ -265,7 +266,7 @@ export default {
       // get children configuration
       const config = this.$refs.viewer.getConfig()
       config.base64 = this.imageApi
-      this.$root.$emit("storeCurrentVisualization", config, opts);
+      EventBus.emit("storeCurrentVisualization", { config, opts });
       this.hidePromptSaveViz()
 
       const { plugin: updateConfigPlugin } = config
@@ -274,7 +275,7 @@ export default {
         If the chart change, we need to reload the visualization to
         show the new type of chart.*/
       if (updateConfigPlugin !== currentConfigPlugin) {
-        this.$root.$emit("reloadVisualizations")
+        EventBus.emit("reloadVisualizations")
         this.saveLoader = false
       }
     },
@@ -286,7 +287,7 @@ export default {
       } = value;
       this.labelValue = vizName
       if (this.registrationDisabledAndUserIsLogged) {
-        this.$root.$emit('updateVizName')
+        EventBus.emit('updateVizName')
       }
     },
     showSavingDialog() {
@@ -294,7 +295,7 @@ export default {
         this.showVisualize = false
         this.showResetViz = true
         //Enable saved button
-        this.$root.$emit('showSavingDialogEvent')
+        EventBus.emit('showSavingDialogEvent')
       }
     },
     getDataVisualization(data) {
@@ -332,27 +333,27 @@ export default {
         this.$refs.savingDialogVizElement.inputFocus()
         this.$refs.savingDialogVizElement.inputSelect()
       });
-      this.$root.$emit('enabledForkVizButton', false)
+      EventBus.emit('enabledForkVizButton', false)
       this.$refs.viewer.toggleConfigPerspective();
-      this.$root.$emit('showSavingDialogEventViz', true)
+      EventBus.emit('showSavingDialogEventViz', true)
     },
     isPrivateChecked() {
       if (this.registrationDisabledAndUserIsLogged) {
-        this.$root.$emit('isVizModified', true)
+        EventBus.emit('isVizModified', true)
       }
     },
     showPromptSaveViz() {
       this.$refs.viewer.toggleConfigPerspective();
       if (this.registrationDisabledAndUserIsLogged) {
-        this.$root.$emit('showSavingDialogEventViz', true)
+        EventBus.emit('showSavingDialogEventViz', true)
       }
     },
     hidePromptSaveViz() {
       this.$refs.viewer.toggleConfigPerspective();
       if (this.registrationDisabledAndUserIsLogged) {
-        this.$root.$emit('showSavingDialogEventViz', false)
-        this.$root.$emit('enableSavedVizButton', false)
-        this.$root.$emit("isVizModified", false);
+        EventBus.emit('showSavingDialogEventViz', false)
+        EventBus.emit('enableSavedVizButton', false)
+        EventBus.emit("isVizModified", false);
       }
     },
   }

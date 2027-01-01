@@ -69,7 +69,7 @@ export default {
     EventBus.on('refresh-active-tab', () => this.refreshActiveTab());
     this.refreshActiveTab();
   },
-  beforeUnmount(){
+  beforeDestroy(){
     EventBus.off('refresh-active-tab');
   },
   methods: {

@@ -43,6 +43,9 @@ export default [
       }, {
         "selector": "CallExpression[callee.object.name='Vue'][callee.property.name=/^(set|delete)$/], CallExpression[callee.property.name=/^[$](set|delete)$/]",
         "message": "Vue 3 has no Vue.set, Vue.delete, $set or $delete. Declare the property in data and assign it."
+      }, {
+        "selector": "ExportDefaultDeclaration > ObjectExpression > Property[key.name=/^(beforeUnmount|unmounted)$/]",
+        "message": "Vue 2.7 never runs the hooks of Vue 3. Use beforeDestroy or destroyed until the switch to Vue 3."
       }]
     }
   }

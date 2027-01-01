@@ -48,8 +48,8 @@ export default {
       this.horizontalCarousel = new HorizontalCarousel(this.$el);
     })
   },
-  beforeUnmount() {
-    this.horizontalCarousel.destroy();
+  beforeDestroy() {
+    this.horizontalCarousel?.destroy();
   }
 };
 </script>

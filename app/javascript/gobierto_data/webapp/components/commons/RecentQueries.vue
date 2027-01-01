@@ -39,7 +39,7 @@ export default {
   created() {
     document.addEventListener("keydown", this.onKeyDownNextRecentItem)
   },
-  beforeUnmount() {
+  beforeDestroy() {
     document.removeEventListener("keydown", this.onKeyDownNextRecentItem)
   },
   methods: {

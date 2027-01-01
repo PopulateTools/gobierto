@@ -1,7 +1,7 @@
 <template>
   <div class="gobierto-data-sql-editor-toolbar">
     <div class="gobierto-data-sql-editor-container">
-      <Button
+      <IconButton
         :title="labelResetQuery"
         class="btn-sql-editor"
         icon="home"
@@ -11,7 +11,7 @@
       />
     </div>
     <div class="gobierto-data-sql-editor-container">
-      <Button
+      <IconButton
         v-clickoutside="closeRecentModal"
         :class="{ 'remove-label' : removeLabelBtn }"
         :title="labelButtonRecentQueries"
@@ -90,7 +90,7 @@
       @is-private-checked="isPrivateChecked"
     />
 
-    <Button
+    <IconButton
       :text="labelRunQuery"
       :title="labelButtonRunQuery"
       class="btn-sql-editor btn-sql-editor-run"
@@ -99,7 +99,7 @@
       @click.native="clickRunQueryHandler()"
     >
       <PulseSpinner v-if="isQueryRunning" />
-    </Button>
+    </IconButton>
   </div>
 </template>
 <script>
@@ -107,7 +107,7 @@ import { VueDirectivesMixin } from '../../../../../lib/vue/directives';
 import { closableMixin } from '../../../../lib/commons.js';
 import { tabs } from '../../../../lib/router';
 
-import Button from '../../commons/Button.vue';
+import IconButton from '../../commons/Button.vue';
 import Queries from '../../commons/Queries.vue';
 import PulseSpinner from '../../commons/PulseSpinner.vue';
 import RecentQueries from '../../commons/RecentQueries.vue';
@@ -116,7 +116,7 @@ import SavingDialog from '../../commons/SavingDialog.vue';
 export default {
   name: "SQLEditorHeader",
   components: {
-    Button,
+    IconButton,
     RecentQueries,
     Queries,
     PulseSpinner,

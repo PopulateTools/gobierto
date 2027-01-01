@@ -1,5 +1,5 @@
 <template>
-  <Table
+  <SortableTable
     :data="items"
     :sort-column="'call'"
     :columns="subsidiesColumns"
@@ -10,14 +10,14 @@
 </template>
 
 <script>
-import { Table } from '../../../../lib/vue/components';
+import { Table as SortableTable } from '../../../../lib/vue/components';
 import { EventBus } from '../../lib/mixins/event_bus';
 import { getSubsidiesColumns } from '../../lib/config/subsidies.js';
 
 export default {
   name: 'SubsidiesIndex',
   components: {
-    Table
+    SortableTable
   },
   data() {
     return {

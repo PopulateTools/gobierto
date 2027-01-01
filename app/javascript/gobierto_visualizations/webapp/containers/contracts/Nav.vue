@@ -35,7 +35,7 @@
 import { EventBus } from '../../lib/mixins/event_bus';
 
 export default {
-  name: 'Nav',
+  name: 'ContractsNav',
   props: {
     activeTab: {
       type: Number,

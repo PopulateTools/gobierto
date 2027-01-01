@@ -52,7 +52,7 @@ import { EventBus } from '../../lib/mixins/event_bus';
 import { getSubsidiesFiltersConfig } from '../../lib/config/subsidies.js';
 
 export default {
-  name: 'Aside',
+  name: 'SubsidiesAside',
   components: {
     Dropdown,
     BlockHeader,

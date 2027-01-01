@@ -344,7 +344,7 @@ window.GobiertoAdmin.GobiertoAttachmentsController = (function() {
 
           try {
             this.copySuccessful = document.execCommand("copy");
-          } catch (err) {
+          } catch {
             this.copySuccessful = false;
           }
           document.body.removeChild(textArea);

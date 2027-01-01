@@ -55,7 +55,7 @@ import { getContractsFiltersConfig } from '../../lib/config/contracts.js';
 import { EventBus } from '../../lib/mixins/event_bus';
 
 export default {
-  name: 'Aside',
+  name: 'ContractsAside',
   components: {
     Dropdown,
     BlockHeader,

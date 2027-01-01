@@ -95,10 +95,8 @@ import { EventBus } from '../../lib/mixins/event_bus';
 import TableOds from './TableOds.vue';
 import TableBudgetsOds from './TableBudgetsOds.vue';
 
-let scaleColor = null
-
 export default {
-  name: 'Home',
+  name: 'OdssHome',
   inject: ['data'],
   components: {
     TableOds,
@@ -124,7 +122,7 @@ export default {
       labelTitleTotalUnassigned: I18n.t("gobierto_visualizations.visualizations.odss.unassigned") || "",
       labelTitleOds: I18n.t("gobierto_visualizations.visualizations.odss.label_title_ods") || "",
       labelTitleBudgetsOds: I18n.t("gobierto_visualizations.visualizations.odss.label_title_budgets_ods") || "",
-      odsImages: this.getOdsImages(this.data),
+      odsImages: this.getOdsImages(),
       odsCatalog: {
         1: {
           color: '#e5243b',
@@ -316,7 +314,7 @@ export default {
       ].join("")
     },
     parseDataTotal(rawData) {
-      const data = rawData.map(({ ods_code, amount, ...rest }) => {
+      const data = rawData.map(({ ods_code, amount }) => {
         return {
           id: ods_code,
           value: parseFloat(amount)
@@ -335,7 +333,7 @@ export default {
     odssTable(ods_code) {
       return this.odsCatalog[ods_code]
     },
-    getOdsImages(data) {
+    getOdsImages() {
       // Extract ODS image URLs from data attributes
       const odsImages = {};
 

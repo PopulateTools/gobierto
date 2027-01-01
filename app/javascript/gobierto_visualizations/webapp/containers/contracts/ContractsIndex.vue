@@ -1,5 +1,5 @@
 <template>
-  <Table
+  <SortableTable
     :data="items"
     :sort-column="'final_amount_no_taxes'"
     :sort-direction="'desc'"
@@ -12,7 +12,7 @@
 </template>
 
 <script>
-import { Table } from '../../../../lib/vue/components';
+import { Table as SortableTable } from '../../../../lib/vue/components';
 import { EventBus } from '../../lib/mixins/event_bus';
 import { getContractsColumns } from '../../lib/config/contracts.js';
 import { contractRoutingId } from '../../lib/utils';
@@ -20,7 +20,7 @@ import { contractRoutingId } from '../../lib/utils';
 export default {
   name: 'ContractsIndex',
   components: {
-    Table
+    SortableTable
   },
   data() {
     return {

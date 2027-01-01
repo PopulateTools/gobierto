@@ -5,7 +5,7 @@
       style="margin-bottom: 1rem;"
     >
       <div class="pure-u-1 pure-u-lg-4-4">
-        <Button
+        <IconButton
           v-if="showResetViz"
           :title="labelResetViz"
           class="btn-sql-editor btn-sql-revert-viz"
@@ -13,7 +13,7 @@
           background="#fff"
           @click.native="resetViz"
         />
-        <Button
+        <IconButton
           v-if="showVisualize"
           :text="labelVisualize"
           class="btn-sql-editor"
@@ -93,7 +93,7 @@
   </div>
 </template>
 <script>
-import Button from '../../commons/Button.vue';
+import IconButton from '../../commons/Button.vue';
 import DownloadButton from '../../commons/DownloadButton.vue';
 import DownloadLink from '../../commons/DownloadLink.vue';
 import SavingDialog from '../../commons/SavingDialog.vue';
@@ -105,7 +105,7 @@ export default {
   components: {
     Visualizations,
     DownloadButton,
-    Button,
+    IconButton,
     SavingDialog,
     DownloadLink
   },

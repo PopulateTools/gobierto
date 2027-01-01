@@ -5,11 +5,12 @@
   />
 </template>
 <script>
+/* global perspective */
 import 'perspective-map';
 import 'leaflet/dist/leaflet.css';
 
 export default {
-  name: "Visualizations",
+  name: "PerspectiveVisualization",
   props: {
     items: {
       type: String,

@@ -104,7 +104,7 @@ import CodeMirror from 'codemirror';
 import 'codemirror/mode/sql/sql.js';
 
 export default {
-  name: "Queries",
+  name: "DatasetQueries",
   components: {
     Caret,
     Dropdown,

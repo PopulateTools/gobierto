@@ -168,7 +168,7 @@ import { DataFactoryMixin } from '../../lib/factories/data';
 import { VisualizationFactoryMixin } from '../../lib/factories/visualizations';
 
 export default {
-  name: "Dataset",
+  name: "DatasetDetail",
   components: {
     SummaryTab,
     DataTab,

@@ -1,5 +1,6 @@
 import '../../assets/stylesheets/investments.scss'
 
+import { checkAndReportAccessibility } from '../lib/shared';
 import { InvestmentsController } from './modules/investments_controller.js';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -12,4 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
     tourUrl: appNode.dataset.tourUrl,
     mapboxToken: appNode.dataset.mapboxToken
   });
+
+  checkAndReportAccessibility();
 });

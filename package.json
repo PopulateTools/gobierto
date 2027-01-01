@@ -56,7 +56,6 @@
     "velocity-animate": "^1.5.1",
     "velocity-ui-pack": "^1.2.2",
     "vue": "^2.5.16",
-    "vue-axe": "^2.4.4",
     "vue-grid-layout": "^2.3.11",
     "vue-mapbox": "^0.4.1",
     "vue-router": "^3.1.3",

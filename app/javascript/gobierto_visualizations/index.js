@@ -1,5 +1,6 @@
 import '../../assets/stylesheets/visualizations.scss'
 
+import { checkAndReportAccessibility } from '../lib/shared';
 import { ContractsController } from './modules/contracts_controller.js';
 import { SubsidiesController } from './modules/subsidies_controller.js';
 import { CostsController } from './modules/costs_controller.js';
@@ -31,4 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (odssAppNode) {
     new OdssController({ ...odssAppNode.dataset });
   }
+
+  checkAndReportAccessibility();
 });

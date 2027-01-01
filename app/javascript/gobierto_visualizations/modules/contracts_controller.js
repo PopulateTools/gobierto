@@ -6,7 +6,6 @@ import {
   AmountDistributionBars,
   GroupPctDistributionBars
 } from '../../lib/visualizations';
-import { checkAndReportAccessibility } from '../../lib/vue/accessibility';
 import { money } from '../../lib/vue/filters';
 import { EventBus } from '../webapp/lib/mixins/event_bus';
 import { calculateSumMeanMedian, effectiveTenderId, getRemoteData } from '../webapp/lib/utils';
@@ -23,10 +22,6 @@ import AssigneesShow from '../webapp/containers/contracts/AssigneesShow.vue';
 // const ContractsIndex = () => import('../webapp/containers/contracts/ContractsIndex.vue');
 // const ContractsShow = () => import('../webapp/containers/contracts/ContractsShow.vue');
 // const AssigneesShow = () => import('../webapp/containers/contracts/AssigneesShow.vue');
-
-if (Vue.config.devtools) {
-  Vue.use(checkAndReportAccessibility)
-}
 
 Vue.use(VueRouter);
 Vue.config.productionTip = false;

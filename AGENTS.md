@@ -15,7 +15,7 @@ The main branch is `master`. The repository lives at `PopulateTools/gobierto` on
 ### Key Technologies
 
 - **Backend**: Ruby on Rails 8.1, Ruby 3.3.4, PostgreSQL, Redis, Sidekiq.
-- **Frontend**: Vue 2.5, esbuild (`jsbundling-rails`), SASS, PureCSS, Turbolinks 5, jQuery, FullCalendar, Leaflet, Mapbox-GL, D3.
+- **Frontend**: Vue 2.5, esbuild (`jsbundling-rails`), SASS, PureCSS, Turbolinks 5, jQuery, FullCalendar, Leaflet, MapLibre, D3.
 - **Multi-tenancy**: every site is a `Site` record; everything is scoped through `current_site`. There is no global "organization" concept.
 - **Authentication**: custom, based on `bcrypt` and `Authentication::Authenticable`. The application controller applies `authenticate_user_in_site` before_action globally.
 - **Authorization**: hand-rolled policies under `app/policies/gobierto_admin/`, base class `GobiertoAdmin::BasePolicy`.

@@ -1,3 +1,5 @@
+@use "sass:list";
+
 @import "normalize.css";
 @import "purecss/build/pure-nr";
 @import "purecss/build/grids-responsive";
@@ -609,7 +611,7 @@
     $ranges-opacity: 10%, 25%, 40%, 60%, 75%, 90%, 100%;
 
     &--item {
-      flex: 0 0 calc(100% / #{length($ranges-opacity)});
+      flex: 0 0 calc(100% / #{list.length($ranges-opacity)});
       display: flex;
       flex-direction: column;
 
@@ -618,10 +620,11 @@
       }
     }
 
-    @for $i from 1 through length($ranges-opacity) {
-      $opacity: nth($ranges-opacity, $i);
+    @for $i from 1 through list.length($ranges-opacity) {
+      $opacity: list.nth($ranges-opacity, $i);
 
       &--item:nth-child(#{$i}) &--heading {
+        // stylelint-disable-next-line color-function-notation -- --color-base-string is a list with commas, which the modern notation does not accept
         background-color: rgba(var(--color-base-string), $opacity);
 
         &::before {
@@ -629,6 +632,7 @@
         }
 
         &::after {
+          // stylelint-disable-next-line color-function-notation -- --color-base-string is a list with commas, which the modern notation does not accept
           border-left-color: rgba(var(--color-base-string), $opacity);
         }
       }
@@ -781,6 +785,7 @@
     border-radius: 100%;
     width: 64px;
     height: 64px;
+    // stylelint-disable-next-line color-function-notation -- --color-base-string is a list with commas, which the modern notation does not accept
     background-color: rgba(var(--color-base-string), 0.25);
 
     @include screen(768) {

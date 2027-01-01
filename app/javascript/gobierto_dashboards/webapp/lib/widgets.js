@@ -1,3 +1,4 @@
+import { markRaw } from 'vue';
 import WidgetHTML from '../components/WidgetHTML.vue';
 import WidgetIndicator from '../components/WidgetIndicator.vue';
 import WidgetIndicatorIndividual from '../components/WidgetIndicatorIndividual.vue';
@@ -20,7 +21,7 @@ export const Widgets = {
   HTML: {
     // name is a function to be resolved only when is mounted
     name: () => I18n.t("gobierto_dashboards.widgets.html") || "",
-    template: WidgetHTML,
+    template: markRaw(WidgetHTML),
     w: 6,
     h: 3,
     minW: 4,
@@ -28,7 +29,7 @@ export const Widgets = {
   },
   INDICATOR: {
     name: () => I18n.t("gobierto_dashboards.widgets.indicator") || "",
-    template: WidgetIndicator,
+    template: markRaw(WidgetIndicator),
     w: 6,
     h: 5,
     minW: 4,
@@ -37,11 +38,11 @@ export const Widgets = {
     subtypes: {
       individual: {
         name: () => I18n.t("gobierto_dashboards.widgets.individual") || "",
-        template: WidgetIndicatorIndividual
+        template: markRaw(WidgetIndicatorIndividual)
       },
       table: {
         name: () => I18n.t("gobierto_dashboards.widgets.table") || "",
-        template: WidgetIndicatorTable
+        template: markRaw(WidgetIndicatorTable)
       }
     }
   }

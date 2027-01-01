@@ -15,6 +15,7 @@
 </template>
 
 <script>
+import { markRaw } from 'vue';
 // ESBuild does not work properly with dynamic components
 import Map from '../../components/Map.vue';
 import Gallery from '../../components/Gallery.vue';
@@ -24,7 +25,7 @@ const COMPONENTS = [
   Map,
   Gallery,
   List
-];
+].map(component => markRaw(component));
 
 // define the components as dynamic
 // const COMPONENTS = [

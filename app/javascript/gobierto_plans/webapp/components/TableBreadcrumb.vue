@@ -1,6 +1,6 @@
 <template>
   <div class="planification-table__breadcrumb">
-    <router-link :to="{ name: routes.TABLE, params: { ...params } }">
+    <router-link :to="{ name: routes.TABLE, params }">
       <span class="planification-table__breadcrumb-group">
         {{ uid }}
       </span>
@@ -14,6 +14,7 @@
 
 <script>
 import { NamesMixin } from '../lib/mixins/names';
+import { planParams } from '../lib/plan-params';
 import { routes } from '../lib/router';
 
 export default {
@@ -36,7 +37,7 @@ export default {
       return routes
     },
     params() {
-      return this.$route.params;
+      return { ...planParams(this.$route), id: this.$route.params.id };
     },
   },
   created() {

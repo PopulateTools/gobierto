@@ -1,8 +1,8 @@
 /**
- * @jest-environment jsdom
+ * @vitest-environment jsdom
  */
 
-import data from '__mocks__/data.json'
+import data from './__mocks__/data.json'
 import { renderPerspective } from "../../../app/javascript/gobierto_embeds/render.js";
 import perspective from "@finos/perspective/dist/cjs/perspective.node.js";
 import "@finos/perspective-viewer/dist/umd/perspective-viewer.js";
@@ -22,11 +22,9 @@ describe('visualization', () => {
     expect(document.querySelector('perspective-viewer')).not.toBeNull();
   })
 
-  test('waits 1 second for Perspective to add the columns to the web component', (done) => {
-    setTimeout(() => {
-      expect(JSON.parse(document.querySelector('perspective-viewer').getAttribute('columns'))).toHaveLength(2);
-      done();
-    }, 1000);
+  test('waits 1 second for Perspective to add the columns to the web component', async () => {
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    expect(JSON.parse(document.querySelector('perspective-viewer').getAttribute('columns'))).toHaveLength(2);
   });
 
 })

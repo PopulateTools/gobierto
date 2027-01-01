@@ -21,7 +21,7 @@ The main branch is `master`. The repository lives at `PopulateTools/gobierto` on
 - **Authorization**: hand-rolled policies under `app/policies/gobierto_admin/`, base class `GobiertoAdmin::BasePolicy`.
 - **Notifications**: in-app notifications via `User::Notification` model + `User::NotificationMailer` + `User::NotificationDigest` service. There is no `noticed` gem.
 - **Testing**: Minitest with `use_transactional_tests = true` (no DatabaseCleaner). Capybara + Selenium for integration tests, VCR for HTTP fixtures, Mocha + Spy for mocking, Timecop for time, WebMock for HTTP guards.
-- **JS testing**: Jest 27 + esbuild.
+- **JS testing**: Vitest.
 - **Linting**: RuboCop, ESLint with `eslint-plugin-vue`, Stylelint with `stylelint-config-standard-scss`. Husky + lint-staged enforce checks on commit.
 - **Monitoring**: Appsignal (Ruby + JS).
 - **Deploy**: staging by pushing to the `staging` branch (see the `deploy-to-staging` skill); production via `script/production_deploy.sh`.

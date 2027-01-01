@@ -6,7 +6,6 @@ import {
   AmountDistributionBars,
   GroupPctDistributionBars
 } from '../../lib/visualizations';
-import { checkAndReportAccessibility } from '../../lib/vue/accessibility';
 import { money } from '../../lib/vue/filters';
 import { EventBus } from '../webapp/lib/mixins/event_bus';
 import { calculateSumMeanMedian, getRemoteData, sortByField } from '../webapp/lib/utils';
@@ -21,10 +20,6 @@ import SubsidiesShow from '../webapp/containers/subsidies/SubsidiesShow.vue';
 // const Summary = () => import('../webapp/containers/subsidies/Summary.vue');
 // const SubsidiesIndex = () => import('../webapp/containers/subsidies/SubsidiesIndex.vue');
 // const SubsidiesShow = () => import('../webapp/containers/subsidies/SubsidiesShow.vue');
-
-if (Vue.config.devtools) {
-  Vue.use(checkAndReportAccessibility)
-}
 
 Vue.use(VueRouter);
 Vue.config.productionTip = false;

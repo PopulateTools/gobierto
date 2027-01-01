@@ -1,4 +1,5 @@
 import '../../assets/stylesheets/data.scss'
+import { checkAndReportAccessibility } from '../lib/shared';
 import { GobiertoDataController } from './modules/gobierto_data_controller.js';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -8,4 +9,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const { siteName, logoUrl, homeUrl, registrationDisabled } = appNode.dataset
     new GobiertoDataController({ siteName, logoUrl, homeUrl, registrationDisabled });
   }
+
+  checkAndReportAccessibility();
 });

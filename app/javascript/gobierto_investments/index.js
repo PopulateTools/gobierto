@@ -1,5 +1,6 @@
 import '../../assets/stylesheets/investments.scss'
 
+import { checkAndReportAccessibility } from '../lib/shared';
 import { InvestmentsController } from './modules/investments_controller.js';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -11,4 +12,6 @@ document.addEventListener('DOMContentLoaded', () => {
     homeUrl: appNode.dataset.homeUrl,
     tourUrl: appNode.dataset.tourUrl
   });
+
+  checkAndReportAccessibility();
 });

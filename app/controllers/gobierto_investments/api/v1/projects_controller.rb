@@ -95,7 +95,8 @@ module GobiertoInvestments
         end
 
         def base_relation
-          current_site.projects
+          # Not `current_site.projects`: building a project there adds it to the list of the site
+          Project.where(site: current_site)
         end
 
         def resource_params

@@ -110,7 +110,7 @@ export default {
   },
   created() {
     // TODO Datasets should be order in filter mixin
-    this.sortedItems = this.items.sort(({ attributes: { name: a } = {} }, { attributes: { name: b } = {} }) => a.localeCompare(b));
+    this.sortedItems = [...this.items].sort(({ attributes: { name: a } = {} }, { attributes: { name: b } = {} }) => a.localeCompare(b));
 
     let { id } = this.$route.params
     this.selectCurrentDataset(id)

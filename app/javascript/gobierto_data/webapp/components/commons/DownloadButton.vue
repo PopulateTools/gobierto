@@ -1,6 +1,6 @@
 <template>
   <div class="gobierto-data-container-btn-download-data">
-    <Button
+    <IconButton
       v-clickoutside="closeMenu"
       :text="labelDownloadData"
       icon="download"
@@ -46,18 +46,18 @@
           </div>
         </template>
       </transition>
-    </Button>
+    </IconButton>
   </div>
 </template>
 <script>
-import Button from './Button.vue';
+import IconButton from './Button.vue';
 import { VueDirectivesMixin } from '../../../../lib/vue/directives';
 import { DownloadFilesFactoryMixin } from '../../../lib/factories/download';
 
 export default {
   name: 'DownloadButton',
   components: {
-    Button
+    IconButton
   },
   mixins: [VueDirectivesMixin, DownloadFilesFactoryMixin],
   props: {

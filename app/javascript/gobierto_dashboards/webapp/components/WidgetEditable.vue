@@ -10,12 +10,12 @@
       v-if="isEditionMode"
       class="dashboards-maker--widget__toolbox"
     >
-      <Button
+      <DashboardButton
         icon="edit"
         class="dashboards-maker--button__square"
         @click.native="handleClickEdit"
       />
-      <Button
+      <DashboardButton
         icon="trash"
         class="dashboards-maker--button__square"
         @click.native="handleClickDelete"
@@ -25,12 +25,12 @@
 </template>
 
 <script>
-import Button from './Button.vue'
+import DashboardButton from './Button.vue'
 
 export default {
   name: "WidgetEditable",
   components: {
-    Button
+    DashboardButton
   },
   props: {
     disabled: {

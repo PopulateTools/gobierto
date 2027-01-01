@@ -1,24 +1,24 @@
 <template>
-  <Header :highlight="isDirty">
+  <DashboardHeader :highlight="isDirty">
     <div class="dashboards-maker--header m_b_1">
       <slot name="title" />
 
       <div class="dashboards-maker--header dashboards-maker--header__buttons">
-        <Button
+        <DashboardButton
           icon="trash"
           template="link"
           @click.native="handleDeleteButton"
         >
           {{ deleteLabel }}
-        </Button>
-        <Button
+        </DashboardButton>
+        <DashboardButton
           v-if="showViewItem"
           icon="external-link-alt"
           template="link"
           @click.native="handleSeeItemButton"
         >
           {{ viewItemLabel }}
-        </Button>
+        </DashboardButton>
       </div>
     </div>
     <div class="dashboards-maker--header">
@@ -26,35 +26,35 @@
 
       <div class="dashboards-maker--button">
         <i v-if="isDirty">{{ changesLabel }}</i>
-        <Button
+        <DashboardButton
           v-if="isDirty"
           template="link"
           :class="{ 'is-shaking': shaking }"
           @click.native="handleCloseButton"
         >
           {{ closeNoSaveLabel }}
-        </Button>
-        <Button
+        </DashboardButton>
+        <DashboardButton
           :disabled="!isDirty"
           :class="{ 'is-shaking': shaking }"
           @click.native="handleSaveButton"
         >
           {{ saveLabel }}
-        </Button>
+        </DashboardButton>
       </div>
     </div>
-  </Header>
+  </DashboardHeader>
 </template>
 
 <script>
-import Header from '../layouts/Header.vue';
-import Button from './Button.vue';
+import DashboardHeader from '../layouts/Header.vue';
+import DashboardButton from './Button.vue';
 
 export default {
   name: "HeaderForm",
   components: {
-    Header,
-    Button
+    DashboardHeader,
+    DashboardButton
   },
   props: {
     isDirty: {

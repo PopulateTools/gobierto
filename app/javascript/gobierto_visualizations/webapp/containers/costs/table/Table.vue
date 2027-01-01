@@ -35,7 +35,7 @@ const COMPONENTS_TABLE = [
 // ];
 
 export default {
-  name: 'Table',
+  name: 'CostsTable',
   props: {
     items: {
       type: Array,

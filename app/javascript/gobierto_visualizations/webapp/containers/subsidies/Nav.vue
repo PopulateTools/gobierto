@@ -33,7 +33,7 @@
 
 <script>
 export default {
-  name: 'Nav',
+  name: 'SubsidiesNav',
   props: {
     activeTab: {
       type: Number,

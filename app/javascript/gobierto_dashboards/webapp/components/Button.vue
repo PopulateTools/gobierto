@@ -15,7 +15,7 @@
 
 <script>
 export default {
-  name: "Button",
+  name: "DashboardButton",
   props: {
     icon: {
       type: String,

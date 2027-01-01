@@ -30,11 +30,11 @@ The front-end is **Vue 2.5** with **esbuild** (`jsbundling-rails`) and progressi
   ```bash
   yarn stylelint
   ```
-- Husky + lint-staged run ESLint and related Jest tests on commit. Don't bypass the hook.
+- Husky + lint-staged run ESLint and related Vitest tests on commit. Don't bypass the hook.
 
 ## Adding a new component
 
 1. Pick the right module under `app/javascript/`.
 2. Mirror the existing pattern in that module — don't introduce a new folder structure unilaterally.
-3. Add a Jest test under `test/javascript/<module>/`. Run with `yarn test`.
+3. Add a Vitest test under `test/javascript/<module>/`. Run with `yarn test`.
 4. If the component talks to Rails, prefer `axios` (already a dependency) and JSON endpoints.

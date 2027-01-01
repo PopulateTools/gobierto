@@ -1,5 +1,4 @@
 @use "sass:list";
-
 @import "normalize.css";
 @import "purecss/build/pure-nr";
 @import "purecss/build/grids-responsive";
@@ -689,7 +688,7 @@
     z-index: 999;
   }
 
-  .mgl-map-wrapper {
+  .map-flyto-map {
     height: calc(100% - 79px);
   }
 
@@ -823,43 +822,4 @@
       font-weight: normal;
     }
   }
-
-  .mapboxgl-ctrl-bottom-left,
-  .mapboxgl-ctrl-bottom-right {
-    position: absolute;
-    pointer-events: none;
-    z-index: 2;
-  }
-
-  .mapboxgl-ctrl.mapboxgl-ctrl-attrib {
-    padding: 0 5px;
-    background-color: rgb(255 255 255 / 50%);
-    margin: 0;
-  }
-
-  .mapboxgl-ctrl-bottom-right {
-    bottom: 0;
-    right: 0;
-  }
-
-  .mapboxgl-ctrl-bottom-right .mapboxgl-ctrl {
-    float: right;
-  }
-
-  .mapboxgl-ctrl {
-    clear: both;
-    pointer-events: auto;
-    transform: translate(0, 0);
-  }
-
-  .mapboxgl-ctrl-attrib a {
-    color: rgb(0 0 0 / 75%);
-    text-decoration: none;
-  }
-
-  .mapboxgl-ctrl-attrib .mapbox-improve-map {
-    font-weight: bold;
-    margin-left: 2px;
-  }
-
 }

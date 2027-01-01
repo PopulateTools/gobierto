@@ -1,3 +1,4 @@
+@use "sass:list";
 @import "normalize.css";
 @import "purecss/build/pure-nr";
 @import "purecss/build/grids-responsive";
@@ -609,7 +610,7 @@
     $ranges-opacity: 10%, 25%, 40%, 60%, 75%, 90%, 100%;
 
     &--item {
-      flex: 0 0 calc(100% / #{length($ranges-opacity)});
+      flex: 0 0 calc(100% / #{list.length($ranges-opacity)});
       display: flex;
       flex-direction: column;
 
@@ -618,10 +619,11 @@
       }
     }
 
-    @for $i from 1 through length($ranges-opacity) {
-      $opacity: nth($ranges-opacity, $i);
+    @for $i from 1 through list.length($ranges-opacity) {
+      $opacity: list.nth($ranges-opacity, $i);
 
       &--item:nth-child(#{$i}) &--heading {
+        // stylelint-disable-next-line color-function-notation -- --color-base-string is a list with commas, which the modern notation does not accept
         background-color: rgba(var(--color-base-string), $opacity);
 
         &::before {
@@ -629,6 +631,7 @@
         }
 
         &::after {
+          // stylelint-disable-next-line color-function-notation -- --color-base-string is a list with commas, which the modern notation does not accept
           border-left-color: rgba(var(--color-base-string), $opacity);
         }
       }
@@ -685,7 +688,7 @@
     z-index: 999;
   }
 
-  .mgl-map-wrapper {
+  .map-flyto-map {
     height: calc(100% - 79px);
   }
 
@@ -781,6 +784,7 @@
     border-radius: 100%;
     width: 64px;
     height: 64px;
+    // stylelint-disable-next-line color-function-notation -- --color-base-string is a list with commas, which the modern notation does not accept
     background-color: rgba(var(--color-base-string), 0.25);
 
     @include screen(768) {
@@ -818,43 +822,4 @@
       font-weight: normal;
     }
   }
-
-  .mapboxgl-ctrl-bottom-left,
-  .mapboxgl-ctrl-bottom-right {
-    position: absolute;
-    pointer-events: none;
-    z-index: 2;
-  }
-
-  .mapboxgl-ctrl.mapboxgl-ctrl-attrib {
-    padding: 0 5px;
-    background-color: rgb(255 255 255 / 50%);
-    margin: 0;
-  }
-
-  .mapboxgl-ctrl-bottom-right {
-    bottom: 0;
-    right: 0;
-  }
-
-  .mapboxgl-ctrl-bottom-right .mapboxgl-ctrl {
-    float: right;
-  }
-
-  .mapboxgl-ctrl {
-    clear: both;
-    pointer-events: auto;
-    transform: translate(0, 0);
-  }
-
-  .mapboxgl-ctrl-attrib a {
-    color: rgb(0 0 0 / 75%);
-    text-decoration: none;
-  }
-
-  .mapboxgl-ctrl-attrib .mapbox-improve-map {
-    font-weight: bold;
-    margin-left: 2px;
-  }
-
 }

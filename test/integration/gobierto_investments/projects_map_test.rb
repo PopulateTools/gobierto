@@ -74,6 +74,22 @@ module GobiertoInvestments
       end
     end
 
+    def test_tour_shows_each_project_and_links_to_it
+      with(site: site, js: true) do
+        visit gobierto_investments_tour_path
+
+        within(".container-card") { assert has_link?(pool.title) }
+        assert has_css?(".maplibregl-marker", count: 1)
+        within(".container-card") { assert has_link?(library.title, wait: 5) }
+        assert has_css?(".counter-elements-text", text: "2")
+
+        click_button "See again"
+        within(".container-card") { click_link pool.title }
+
+        assert has_current_path?("/inversiones/proyectos/#{pool.id}")
+      end
+    end
+
     private
 
     def terms(name)

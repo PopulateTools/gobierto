@@ -18,7 +18,9 @@
 import Wkt from 'wicket';
 import Vue from 'vue';
 import GalleryItem from './GalleryItem.vue';
-import { Icon, featureGroup, geoJSON, map, tileLayer } from 'leaflet';
+import { Icon, featureGroup, geoJSON, map } from 'leaflet';
+import { maplibreGL } from '@maplibre/maplibre-gl-leaflet';
+import { MAP_ATTRIBUTION, MAP_STYLE } from '../conf/map.conf.js';
 import 'leaflet/dist/leaflet.css';
 
 // leaflet bug w/ webpack - https://github.com/PaulLeCam/react-leaflet/issues/255
@@ -40,17 +42,8 @@ export default {
   popupClass: "investments-home-main--map-popup",
   data() {
     return {
-      url: "https://api.tiles.mapbox.com/styles/v1/{username}/{style_id}/tiles/{tilesize}/{z}/{x}/{y}?access_token={token}",
-      tileOptions: {
-        username: "gobierto",
-        style_id: "ck18y48jg11ip1cqeu3b9wpar",
-        tilesize: "256",
-        token: this.$root?.$data?.mapboxToken || "",
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        minZoom: 6,
-        maxZoom: 16,
-        detectRetina: true
-      },
+      minZoom: 6,
+      maxZoom: 16,
       center: [40.199867, -4.0654947], // Spain center
       titleTour: I18n.t("gobierto_investments.projects.tour")
     };
@@ -63,19 +56,21 @@ export default {
   mounted() {
     const {
       center = this.center,
-      maxZoom = this.tileOptions.maxZoom,
-      minZoom = this.tileOptions.minZoom
+      maxZoom = this.maxZoom,
+      minZoom = this.minZoom
     } = this.items[0]?.locationOptions || {};
 
     this.center = center;
-    this.tileOptions = { ...this.tileOptions, maxZoom, minZoom };
+    this.minZoom = minZoom;
 
     // Leaflet objects stay out of data(), because Vue must not observe them
-    this.map = map(this.$refs.map, { scrollWheelZoom: false }).setView(this.center, minZoom);
-    tileLayer(this.url, this.tileOptions).addTo(this.map);
+    this.map = map(this.$refs.map, { scrollWheelZoom: false, maxZoom, minZoom }).setView(this.center, minZoom);
     this.features = featureGroup().addTo(this.map);
 
     this.drawItems();
+
+    // At the end, because it fails in browsers without WebGL and they can still show the projects
+    maplibreGL({ style: MAP_STYLE, attributionControl: { customAttribution: MAP_ATTRIBUTION } }).addTo(this.map);
   },
   beforeDestroy() {
     this.map.remove();
@@ -115,7 +110,7 @@ export default {
         if (bounds.isValid()) {
           this.map.fitBounds(bounds);
         } else {
-          this.map.setView(this.center, this.tileOptions.minZoom);
+          this.map.setView(this.center, this.minZoom);
         }
       });
     },

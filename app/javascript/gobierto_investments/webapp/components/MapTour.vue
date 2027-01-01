@@ -25,21 +25,10 @@
       </div>
     </div>
     <template>
-      <MglMap
-        :map-style="mapStyle"
-        :access-token="accessToken"
-        :scroll-zoom="scrollZoom"
-        @load="onMapLoaded"
-      >
-        <MglMarker :coordinates="coordinatesMarker">
-          <template #marker>
-            <img
-
-              src="/marker-icon-2273e3d8.png"
-            >
-          </template>
-        </MglMarker>
-      </MglMap>
+      <div
+        ref="map"
+        class="map-flyto-map"
+      />
       <div class="container-card">
         <div
           class="container-card-element"
@@ -72,59 +61,40 @@
   </div>
 </template>
 <script>
-import {
-  MglMap,
-  MglMarker
-} from 'vue-mapbox';
-import 'mapbox-gl/src/css/mapbox-gl.css'
+import { Map, Marker } from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
 import Wkt from 'wicket';
 import { CommonsMixin, baseUrl } from '../mixins/common.js';
+import { MAP_STYLE } from '../conf/map.conf.js';
 
 export default {
   name: "MapTour",
-  components: {
-    MglMap,
-    MglMarker
-  },
   mixins: [CommonsMixin],
   data() {
     return {
-      url: "https://api.tiles.mapbox.com/styles/v1/{username}/{style_id}/tiles/{tilesize}/{z}/{x}/{y}?access_token={token}",
-      mapStyle: "mapbox://styles/gobierto/ck18y48jg11ip1cqeu3b9wpar", // your map style
-      username: "gobierto",
-      style_id: "ck18y48jg11ip1cqeu3b9wpar",
-      tilesize: "256",
-      accessToken: this.$root?.$data?.mapboxToken || "",
       buttonExit: I18n.t("gobierto_investments.projects.exit"),
       buttonReload: I18n.t("gobierto_investments.projects.see"),
-      scrollZoom: false,
       geojsons: [],
-      mapbox: null,
       activeCardId: 0,
       titleCard: null,
       photoCard: null,
       item: null,
-      coordinatesMarker: [2.445,41.542],
       homeUrl: this.$root.$data.homeUrl,
       logoUrl: this.$root.$data.logoUrl,
-      siteName: this.$root.$data.siteName,
-      loadData: false,
-      loadMap: false
+      siteName: this.$root.$data.siteName
     };
   },
-  computed: {
-    combinedMapData(){
-      return this.loadData && this.loadMap
-    }
-  },
-  watch: {
-    combinedMapData(value){
-      if (value === true) {
-        this.cardsOnScreen(this.activeCardId)
-      }
-    }
-  },
-  async created() {
+  center: [2.445, 41.542],
+  async mounted() {
+    // MapLibre objects stay out of data(), because Vue must not observe them
+    this.map = new Map({
+      container: this.$refs.map,
+      style: MAP_STYLE,
+      center: this.$options.center,
+      scrollZoom: false
+    });
+    this.marker = new Marker().setLngLat(this.$options.center).addTo(this.map);
+
     const [
       { data: items = [] },
       { data: metadata = [] }
@@ -139,13 +109,13 @@ export default {
 
     this.setGeoJSONs(this.items);
 
-    this.loadData = true
+    this.cardsOnScreen();
+  },
+  beforeDestroy() {
+    clearTimeout(this.activeTour);
+    this.map.remove();
   },
   methods: {
-    onMapLoaded(event) {
-      this.map = event.map;
-      this.loadMap = true
-    },
     convertWKTtoGeoJSON(wktString) {
       const wkt = new Wkt.Wkt();
       wkt.read(wktString);
@@ -175,33 +145,22 @@ export default {
       return Math.floor(Math.random() * (max - min + 1) + min);
     },
     activeCard(card) {
-      this.titleCard = this.geojsons[card].title
-      this.photoCard = this.geojsons[card].photo
-      this.item = this.geojsons[card].id
+      const { id, title, photo, coordinates } = this.geojsons[card];
+      // the coordinates of a polygon are lists of points
+      const center = coordinates.length <= 1 ? coordinates[0][0] : coordinates;
 
-      if (this.geojsons[card].coordinates.length <= 1) {
-        // polygons
-        this.coordinatesMarker = this.geojsons[card].coordinates[0][0]
+      this.titleCard = title
+      this.photoCard = photo
+      this.item = id
 
-        this.map.flyTo({
-          center: this.coordinatesMarker,
-          zoom: this.randomNumbers(15, 17),
-          bearing: this.randomNumbers(-60, 60),
-          pitch: this.randomNumbers(10, 60),
-          speed: 0.75
-        });
-      } else {
-        // points
-        this.coordinatesMarker = this.geojsons[card].coordinates
-
-        this.map.flyTo({
-          center: this.coordinatesMarker,
-          zoom: this.randomNumbers(15, 17),
-          bearing: this.randomNumbers(-60, 60),
-          pitch: this.randomNumbers(10, 60),
-          speed: 0.75
-        });
-      }
+      this.marker.setLngLat(center);
+      this.map.flyTo({
+        center,
+        zoom: this.randomNumbers(15, 17),
+        bearing: this.randomNumbers(-60, 60),
+        pitch: this.randomNumbers(10, 60),
+        speed: 0.75
+      });
 
       this.activeCardId += 1
 

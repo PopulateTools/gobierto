@@ -85,6 +85,7 @@ Capybara.register_driver :headless_chrome do |app|
   options.args << "--ignore-certificate-errors" if ENV["TEST_SSL"]
   # Additional args to improve stability
   options.args << "--disable-gpu"
+  options.args << "--enable-unsafe-swiftshader" # WebGL without a GPU, for the maps
   options.args << "--disable-extensions"
   options.args << "--disable-web-security"
   options.args << "--disable-features=VizDisplayCompositor"

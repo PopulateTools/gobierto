@@ -63,8 +63,7 @@ export default {
     this.checkIfQueryResultIsEmpty(this.items)
     EventBus.emit("showSavingDialogEventViz", false)
   },
-  beforeUnmount() {
-    document.removeEventListener("click", this.$emit("show-saving"));
+  beforeDestroy() {
     EventBus.emit("showSavingDialogEventViz", false)
   },
   methods: {

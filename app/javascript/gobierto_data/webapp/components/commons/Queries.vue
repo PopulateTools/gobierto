@@ -21,11 +21,17 @@
                   @mouseleave="removeSQLCode()"
                 >
                   <router-link
+                    v-slot="{ href, navigate }"
                     :to="`/datos/${$route.params.id}/q/${id}`"
-                    class="gobierto-data-summary-queries-container-name"
-                    @click.native="closeYourQueriesModal()"
+                    custom
                   >
-                    {{ name }}
+                    <a
+                      :href="href"
+                      class="gobierto-data-summary-queries-container-name"
+                      @click="navigate($event); closeYourQueriesModal()"
+                    >
+                      {{ name }}
+                    </a>
                   </router-link>
 
                   <div class="gobierto-data-summary-queries-container-icon">
@@ -65,11 +71,17 @@
               @mouseleave="removeSQLCode()"
             >
               <router-link
+                v-slot="{ href, navigate }"
                 :to="`/datos/${$route.params.id}/q/${id}`"
-                class="gobierto-data-summary-queries-container-name"
-                @click.native="closeYourQueriesModal()"
+                custom
               >
-                {{ name }}
+                <a
+                  :href="href"
+                  class="gobierto-data-summary-queries-container-name"
+                  @click="navigate($event); closeYourQueriesModal()"
+                >
+                  {{ name }}
+                </a>
               </router-link>
             </div>
           </div>

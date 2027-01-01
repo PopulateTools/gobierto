@@ -6,7 +6,7 @@
         class="btn-sql-editor"
         icon="home"
         background="#fff"
-        @click.native="resetQueryHandler"
+        @click="resetQueryHandler"
         @enabled-input="enabledInputQueries"
       />
     </div>
@@ -18,7 +18,7 @@
         class="btn-sql-editor"
         icon="history"
         background="#fff"
-        @click.native="isRecentModalActive = !isRecentModalActive"
+        @click="isRecentModalActive = !isRecentModalActive"
       />
 
       <transition
@@ -96,7 +96,7 @@
       class="btn-sql-editor btn-sql-editor-run"
       icon="play"
       background="#fff"
-      @click.native="clickRunQueryHandler()"
+      @click="clickRunQueryHandler()"
     >
       <PulseSpinner v-if="isQueryRunning" />
     </IconButton>

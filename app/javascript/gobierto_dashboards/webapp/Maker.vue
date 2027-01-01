@@ -42,8 +42,8 @@
             v-for="({ name }, key) in cards"
             :key="key"
             :name="name()"
-            @drag.native="debounce(drag(key, $event), 1000)"
-            @dragend.native="dragend"
+            @drag="debounce(drag(key, $event), 1000)"
+            @dragend="dragend"
           />
         </MakerAside>
       </template>

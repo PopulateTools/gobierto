@@ -19,7 +19,7 @@
         :default-table-fields="defaultTableFields"
         :options="options"
         :style="{ cursor: !open ? 'pointer' : '' }"
-        @click.native="getProject(row)"
+        @click="getProject(row)"
       />
     </tbody>
   </table>

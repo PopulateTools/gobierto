@@ -13,11 +13,17 @@
         />
 
         <router-link
+          v-slot="{ href, navigate }"
           :to="`/datos/${slug}`"
-          class="gobierto-data-sidebar-datasets-name"
-          @click.native="selectCurrentDataset(slug)"
+          custom
         >
-          {{ name }}
+          <a
+            :href="href"
+            class="gobierto-data-sidebar-datasets-name"
+            @click="navigate($event); selectCurrentDataset(slug)"
+          >
+            {{ name }}
+          </a>
         </router-link>
 
         <div

@@ -55,6 +55,12 @@ export default {
     isSubsidiesIndex() { return this.$route.name === 'subsidies_index' },
     isSubsidiesShow() { return this.$route.name === 'subsidies_show' },
   },
+  watch: {
+    isSummary(isVisible) {
+      // The charts take their width from the page, which has none until it is shown
+      if (isVisible) this.$nextTick(() => EventBus.emit("moved-to-summary"));
+    }
+  },
   created() {
     EventBus.on('refresh-summary-data', () => {
       this.subsidiesData = this.$root.$data.subsidiesData;
@@ -69,16 +75,9 @@ export default {
     setActiveTab(tabIndex) {
       this.activeTabIndex = tabIndex;
       store.addCurrentTab(tabIndex);
-
-      if (this.isSummaryPage(tabIndex)) {
-        EventBus.emit("moved-to-summary");
-      }
     },
     isCurrentPath(componentPathName){
       return this.$route.name === componentPathName
-    },
-    isSummaryPage(tabIndex){
-      return tabIndex === 0
     },
     updateFilters() {
       const { name } = this.$route

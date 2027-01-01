@@ -32,10 +32,17 @@ export default [
       "no-trailing-spaces": "error",
       "object-curly-spacing": ["error", "always"],
       "no-console": "off",
-      "vue/no-deprecated-filter": "error", // Vue 3 has no filters
+      // Vue 3 has none of these
+      "vue/no-deprecated-filter": "error",
+      "vue/no-deprecated-router-link-tag-prop": "error",
+      "vue/no-deprecated-v-on-native-modifier": "error",
+      "vue/require-slots-as-functions": "error",
       "no-restricted-syntax": ["error", {
         "selector": "CallExpression[callee.property.name=/^[$](on|off|once)$/]",
         "message": "Vue 3 has no $on, $off or $once. Use an event bus created with mitt."
+      }, {
+        "selector": "CallExpression[callee.object.name='Vue'][callee.property.name=/^(set|delete)$/], CallExpression[callee.property.name=/^[$](set|delete)$/]",
+        "message": "Vue 3 has no Vue.set, Vue.delete, $set or $delete. Declare the property in data and assign it."
       }]
     }
   }

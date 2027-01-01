@@ -7,7 +7,7 @@
       icon-color="rgba(var(--color-base-string), .5)"
       background="#fff"
       class="gobierto-data-btn-download-data"
-      @click.native="isHidden = !isHidden"
+      @click="isHidden = !isHidden"
     >
       <transition
         name="fade"

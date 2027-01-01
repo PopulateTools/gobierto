@@ -13,12 +13,12 @@
       <DashboardButton
         icon="edit"
         class="dashboards-maker--button__square"
-        @click.native="handleClickEdit"
+        @click="handleClickEdit"
       />
       <DashboardButton
         icon="trash"
         class="dashboards-maker--button__square"
-        @click.native="handleClickDelete"
+        @click="handleClickDelete"
       />
     </div>
   </div>

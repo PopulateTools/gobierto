@@ -2,6 +2,7 @@
   <button
     class="dashboards-maker--button"
     :class="{ [`dashboards-maker--button__${template}`]: !!template }"
+    @click="$emit('click', $event)"
   >
     <i
       v-if="icon"
@@ -26,5 +27,6 @@ export default {
       default: null
     },
   },
+  emits: ['click'],
 }
 </script>

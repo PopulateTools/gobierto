@@ -7,7 +7,7 @@
         <DashboardButton
           icon="trash"
           template="link"
-          @click.native="handleDeleteButton"
+          @click="handleDeleteButton"
         >
           {{ deleteLabel }}
         </DashboardButton>
@@ -15,7 +15,7 @@
           v-if="showViewItem"
           icon="external-link-alt"
           template="link"
-          @click.native="handleSeeItemButton"
+          @click="handleSeeItemButton"
         >
           {{ viewItemLabel }}
         </DashboardButton>
@@ -30,14 +30,14 @@
           v-if="isDirty"
           template="link"
           :class="{ 'is-shaking': shaking }"
-          @click.native="handleCloseButton"
+          @click="handleCloseButton"
         >
           {{ closeNoSaveLabel }}
         </DashboardButton>
         <DashboardButton
           :disabled="!isDirty"
           :class="{ 'is-shaking': shaking }"
-          @click.native="handleSaveButton"
+          @click="handleSaveButton"
         >
           {{ saveLabel }}
         </DashboardButton>

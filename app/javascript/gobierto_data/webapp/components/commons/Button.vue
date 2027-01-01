@@ -2,6 +2,7 @@
   <button
     :style="{ 'color': color, 'background-color': background }"
     class="gobierto-data-btn-blue"
+    @click="$emit('click', $event)"
   >
     <i
       v-if="icon"
@@ -39,6 +40,7 @@ export default {
       type: String,
       default: 'var(--color-base)'
     }
-  }
+  },
+  emits: ['click']
 }
 </script>

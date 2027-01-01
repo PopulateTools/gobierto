@@ -50,7 +50,7 @@
       icon="save"
       background="#fff"
       class="btn-sql-editor"
-      @click.native="onClickSaveHandler"
+      @click="onClickSaveHandler"
     />
 
     <IconButton
@@ -60,7 +60,7 @@
       icon="code-branch"
       background="#fff"
       class="btn-sql-editor"
-      @click.native="onClickForkHandler"
+      @click="onClickForkHandler"
     />
 
     <!-- only show revert button when loaded queries from others users -->
@@ -70,7 +70,7 @@
         icon="undo"
         class="btn-sql-editor btn-sql-editor-revert"
         background="#fff"
-        @click.native="revertQueryHandler"
+        @click="revertQueryHandler"
       />
     </template>
 
@@ -80,7 +80,7 @@
         class="btn-sql-editor btn-sql-revert-query"
         icon="chart-area"
         background="#fff"
-        @click.native="showChart"
+        @click="showChart"
       />
     </template>
     <template v-if="isVizItemModified">
@@ -89,7 +89,7 @@
         class="btn-sql-editor btn-sql-revert-query"
         icon="undo"
         background="#fff"
-        @click.native="revertViz"
+        @click="revertViz"
       />
     </template>
 

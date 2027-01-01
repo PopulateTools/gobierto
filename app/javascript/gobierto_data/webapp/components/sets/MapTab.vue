@@ -6,7 +6,7 @@
       :class="{ 'isDisabled': !isDirty }"
       icon="chart-area"
       background="#fff"
-      @click.native="handleClick"
+      @click="handleClick"
     />
     <div class="gobierto-data-visualization--aspect-ratio-16-9">
       <Visualizations

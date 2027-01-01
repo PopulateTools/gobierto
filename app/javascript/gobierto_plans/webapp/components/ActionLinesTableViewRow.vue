@@ -1,5 +1,5 @@
 <template>
-  <tr>
+  <tr @click="$emit('click', $event)">
     <ActionLinesTableViewRowCell
       v-for="[column, value] in columns"
       :key="column"
@@ -33,6 +33,7 @@ export default {
       default: () => []
     }
   },
+  emits: ['click'],
   data() {
     return {
       columns: [],

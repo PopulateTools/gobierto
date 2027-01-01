@@ -107,7 +107,7 @@ export default {
       return [1, 2, 3, 4].filter(i => item[`secondary_ods_${i}`] && item[`secondary_ods_${i}_amount`])
     },
     parseAmount(value) {
-      return !isNaN(value) ? this.$options.filters.money(value) : this.$options.filters.truncate(value)
+      return !isNaN(value) ? this.money(value) : this.truncate(value)
     },
 
     showTooltip(event, item) {

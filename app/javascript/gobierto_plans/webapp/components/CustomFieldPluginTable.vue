@@ -6,7 +6,7 @@
           v-for="{ id, name_translations } in columns"
           :key="id"
         >
-          {{ name_translations | translate }}
+          {{ translate(name_translations) }}
         </th>
       </tr>
     </thead>
@@ -32,9 +32,6 @@ import { translate, date } from '../../../lib/vue/filters';
 
 export default {
   name: "CustomFieldPluginTable",
-  filters: {
-    translate
-  },
   props: {
     attributes: {
       type: Object,
@@ -56,6 +53,7 @@ export default {
     }
   },
   methods: {
+    translate,
     cellValue(row, { id, type }) {
       // Dates are stored as yyyy-mm-dd, read them in UTC so the day doesn't shift
       return type === "date" ? date(row[id], { timeZone: "UTC" }) : row[id];

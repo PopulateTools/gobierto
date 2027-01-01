@@ -50,12 +50,12 @@
                     class="gobierto-table__a"
                     @click.prevent="handleTableItem(item)"
                   >
-                    {{ item[id] | money }}
+                    {{ money(item[id]) }}
                   </a>
                 </template>
                 <template v-else>
                   <span>
-                    {{ item[id] | money }}
+                    {{ money(item[id]) }}
                   </span>
                 </template>
               </td>
@@ -72,12 +72,12 @@
                     class="gobierto-table__a"
                     @click.prevent="handleTableItem(item)"
                   >
-                    {{ item[id] | date }}
+                    {{ date(item[id]) }}
                   </a>
                 </template>
                 <template v-else>
                   <span>
-                    {{ item[id] | date }}
+                    {{ date(item[id]) }}
                   </span>
                 </template>
               </td>

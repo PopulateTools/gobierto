@@ -16,7 +16,7 @@
             <th class="left">
               {{ labelAmount }}
             </th>
-            <td>{{ amount | money }}</td>
+            <td>{{ money(amount) }}</td>
           </tr>
           <tr>
             <th class="left">

@@ -17,7 +17,7 @@
           <div class="inner">
             <h3>{{ labelCostPerInhabitant }}</h3>
             <div class="metric">
-              {{ totalCostPerHabitant | money }}
+              {{ money(totalCostPerHabitant) }}
             </div>
           </div>
         </div>

@@ -46,26 +46,26 @@
           :data-th="labelCostDirect"
           class="gobierto-visualizations-table-header--elements gobierto-visualizations-table-color-direct"
         >
-          <span>{{ costdirecte | money }}</span>
+          <span>{{ money(costdirecte) }}</span>
         </td>
         <td
           :data-th="labelCostIndirect"
           class="gobierto-visualizations-table-header--elements gobierto-visualizations-table-color-indirect"
         >
-          <span>{{ costindirecte | money }}</span>
+          <span>{{ money(costindirecte) }}</span>
         </td>
         <td
           :data-th="labelCostTotal"
           class="gobierto-visualizations-table-header--elements gobierto-visualizations-table-color-total"
         >
-          <span>{{ costtotal | money }}</span>
+          <span>{{ money(costtotal) }}</span>
         </td>
         <template v-if="total > 0">
           <td
             :data-th="labelCostInhabitant"
             class="gobierto-visualizations-table-header--elements gobierto-visualizations-table-color-inhabitant"
           >
-            <span>{{ totalPerHabitant | money }}</span>
+            <span>{{ money(totalPerHabitant) }}</span>
           </td>
         </template>
         <template v-else>
@@ -73,14 +73,14 @@
             :data-th="labelCostInhabitant"
             class="gobierto-visualizations-table-header--elements gobierto-visualizations-table-color-inhabitant"
           >
-            <span>{{ costperhabit | money }}</span>
+            <span>{{ money(costperhabit) }}</span>
           </td>
         </template>
         <td
           :data-th="labelIncome"
           class="gobierto-visualizations-table-header--elements gobierto-visualizations-table-color-income"
         >
-          <span>{{ ingressos | money }}</span>
+          <span>{{ money(ingressos) }}</span>
         </td>
         <td
           :data-th="labelCoverage"
@@ -113,31 +113,31 @@
               :data-th="labelCostDirect"
               class="gobierto-visualizations-table-header--elements gobierto-visualizations-table--secondlevel-elements gobierto-visualizations-table-color-direct"
             >
-              <span>{{ costdirecte | money }}</span>
+              <span>{{ money(costdirecte) }}</span>
             </td>
             <td
               :data-th="labelCostIndirect"
               class="gobierto-visualizations-table-header--elements gobierto-visualizations-table--secondlevel-elements gobierto-visualizations-table-color-indirect"
             >
-              <span>{{ costindirecte | money }}</span>
+              <span>{{ money(costindirecte) }}</span>
             </td>
             <td
               :data-th="labelCostTotal"
               class="gobierto-visualizations-table-header--elements gobierto-visualizations-table--secondlevel-elements gobierto-visualizations-table-color-total"
             >
-              <span>{{ costtotal | money }}</span>
+              <span>{{ money(costtotal) }}</span>
             </td>
             <td
               :data-th="labelCostInhabitant"
               class="gobierto-visualizations-table-header--elements gobierto-visualizations-table--secondlevel-elements gobierto-visualizations-table-color-inhabitant"
             >
-              <span>{{ costperhabit | money }}</span>
+              <span>{{ money(costperhabit) }}</span>
             </td>
             <td
               :data-th="labelIncome"
               class="gobierto-visualizations-table-header--elements gobierto-visualizations-table--secondlevel-elements gobierto-visualizations-table-color-income"
             >
-              <span>{{ ingressos | money }}</span>
+              <span>{{ money(ingressos) }}</span>
             </td>
             <td
               :data-th="labelCoverage"

@@ -6,7 +6,7 @@
     <template v-if="pluginType">
       <template v-if="rawIndicatorsType">
         <div class="project-description__title">
-          {{ attributes.name_translations | translate }}
+          {{ translate(attributes.name_translations) }}
         </div>
 
         <CustomFieldPluginRawIndicators :attributes="attributes" />
@@ -14,7 +14,7 @@
       <template v-else-if="pluginTableType">
         <div class="project-description__list mb1">
           <div class="project-description__title">
-            {{ attributes.name_translations | translate }}
+            {{ translate(attributes.name_translations) }}
           </div>
 
           <div class="project-description__desc">
@@ -30,7 +30,7 @@
     <template v-else>
       <div class="project-description__list mb1">
         <div class="project-description__title">
-          {{ attributes.name_translations | translate }}
+          {{ translate(attributes.name_translations) }}
         </div>
 
         <div class="project-description__desc">
@@ -55,7 +55,7 @@
               v-for="value in values"
               :key="value"
             >
-              {{ value | money }}
+              {{ money(value) }}
             </div>
           </template>
 
@@ -93,10 +93,6 @@ export default {
     CustomFieldSelection,
     CustomFieldImage
   },
-  filters: {
-    translate,
-    money
-  },
   mixins: [FieldTypeMixin],
   props: {
     attributes: {
@@ -115,6 +111,10 @@ export default {
     if (value) {
       this.values = Array.isArray(value) ? value : [value];
     }
+  },
+  methods: {
+    translate,
+    money
   }
 };
 </script>

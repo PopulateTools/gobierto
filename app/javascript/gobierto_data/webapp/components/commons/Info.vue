@@ -13,7 +13,7 @@
         <InfoBlockText
           v-if="dateUpdated"
           icon="clock"
-          :text="dateUpdated | convertDate"
+          :text="convertDate(dateUpdated)"
         />
         <InfoBlockText
           v-if="frequencyDataset"
@@ -43,15 +43,6 @@ export default {
   name: "DatasetInfo",
   components: {
     InfoBlockText,
-  },
-  filters: {
-    convertDate(valueDate) {
-      return date(valueDate, {
-        day : 'numeric',
-        month : 'short',
-        year : 'numeric'
-      })
-    }
   },
   props: {
     descriptionDataset: {
@@ -136,6 +127,13 @@ export default {
     }
   },
   methods: {
+    convertDate(valueDate) {
+      return date(valueDate, {
+        day : 'numeric',
+        month : 'short',
+        year : 'numeric'
+      })
+    },
     scrollDetail() {
       const element = document.getElementById('gobierto-datos-app');
       window.scrollTo({

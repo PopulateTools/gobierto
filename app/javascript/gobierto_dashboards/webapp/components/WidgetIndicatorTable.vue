@@ -23,7 +23,7 @@
                   />
                 </div>
               </div>
-              <span>{{ year | date({ year: "numeric" }) }}</span>
+              <span>{{ date(year, { year: "numeric" }) }}</span>
             </div>
           </template>
         </th>
@@ -61,10 +61,6 @@ const formatValues = (arr, prop, transform = x => x) =>
 
 export default {
   name: "WidgetIndicatorTable",
-  filters: {
-    percent,
-    date
-  },
   props: {
     title: {
       type: String,
@@ -123,6 +119,9 @@ export default {
         ...formatValues(valuesCalculated, "percentageRelative", percent)
       }
     ];
+  },
+  methods: {
+    date
   }
 };
 </script>

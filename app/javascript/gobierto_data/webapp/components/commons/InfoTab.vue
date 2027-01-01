@@ -20,7 +20,7 @@
           icon="clock"
           :icon-color="'#666'"
           :label="labelUpdated"
-          :text="dateUpdated | convertDate"
+          :text="convertDate(dateUpdated)"
         />
         <InfoBlockText
           v-if="frequencyDataset"
@@ -105,15 +105,6 @@ export default {
     DownloadButton,
     DownloadLink,
     IconButton
-  },
-  filters: {
-    convertDate(valueDate) {
-      return date(valueDate, {
-        day : 'numeric',
-        month : 'short',
-        year : 'numeric'
-      })
-    }
   },
   props: {
     descriptionDataset: {
@@ -202,6 +193,15 @@ export default {
       const { text: licenseDatasetText, url: licenseDatasetUrl } = this.licenseDataset
       this.licenseDatasetText = licenseDatasetText
       this.licenseDatasetUrl = licenseDatasetUrl
+    }
+  },
+  methods: {
+    convertDate(valueDate) {
+      return date(valueDate, {
+        day : 'numeric',
+        month : 'short',
+        year : 'numeric'
+      })
     }
   }
 }

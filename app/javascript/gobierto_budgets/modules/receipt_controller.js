@@ -29,18 +29,6 @@ window.GobiertoBudgets.ReceiptController = (function() {
     new Vue({
       el: '#taxes_receipt',
       name: 'TaxesReceipt',
-      filters: {
-        format: function (m) {
-          return accounting.formatMoney(m, "€", 0, ".", ",").replace(/,0+ €$/, ' €')
-        },
-        percent: function (value) {
-          if (!value) return
-
-          return value.toLocaleString(undefined, {
-            style: 'percent'
-          })
-        }
-      },
       directives: {
         focus: {
           // directive definition
@@ -76,6 +64,16 @@ window.GobiertoBudgets.ReceiptController = (function() {
           ? takeRight(years, 3) : years; // Max. 3 years
       },
       methods: {
+        format: function (m) {
+          return accounting.formatMoney(m, "€", 0, ".", ",").replace(/,0+ €$/, ' €')
+        },
+        percent: function (value) {
+          if (!value) return
+
+          return value.toLocaleString(undefined, {
+            style: 'percent'
+          })
+        },
         total: function(o) {
           return this.selected.length ? sumBy(this.selected, this.categories[o]) : sum(this.selected.filter(Number))
         },

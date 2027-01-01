@@ -42,15 +42,15 @@
                 <div class="bg" v-for="(year, i) in categories">
                   <template v-if="!manual">
                     <small>{{ getYear(i) }}</small>
-                    <small v-if="i !== 0">{{ getDiff(selected[index], i) | percent }}</small>
+                    <small v-if="i !== 0">{{ percent(getDiff(selected[index], i)) }}</small>
                     <small v-else></small>
-                    <span>{{ getValue(selected[index], i) | format }}</span>
+                    <span>{{ format(getValue(selected[index], i)) }}</span>
                   </template>
                   <template v-else>
                     <input type="text" v-model.lazy.number="selected[index]"
                       @keyup.enter.exact="toggleEdit(row, false)" @blur.exact="toggleEdit(row, false)" @keydown.tab.exact="toggleEdit(data[index + 1])" @keydown.shift.tab.exact="toggleEdit(data[index - 1])"
                       v-if="row.toggleEdit" v-focus>
-                    <span class="toggle-clickable" v-if="!row.toggleEdit" @click="toggleEdit(row, true)">{{ selected[index] | format }}</span>
+                    <span class="toggle-clickable" v-if="!row.toggleEdit" @click="toggleEdit(row, true)">{{ format(selected[index]) }}</span>
                   </template>
                 </div>
               </div>
@@ -75,13 +75,13 @@
                 <div class="bg" v-for="(year, i) in categories">
                   <template v-if="!manual">
                     <small>{{ getYear(i) }}</small>
-                    <small v-if="i !== 0">{{ (total(i) - total(i - 1)) / total(i) | percent }}</small>
+                    <small v-if="i !== 0">{{ percent((total(i) - total(i - 1)) / total(i)) }}</small>
                     <small v-else></small>
-                    <span>{{ total(i) | format }}</span>
+                    <span>{{ format(total(i)) }}</span>
                   </template>
                   <template v-else>
                     <span></span>
-                    <span>{{ total() | format }}</span>
+                    <span>{{ format(total()) }}</span>
                   </template>
                 </div>
               </div>
@@ -114,13 +114,13 @@
             <div class="bill_row">
               <div class="toggle"><i class="fas fa-plus"></i></div>
               <div class="line"><%= parent.name %></div>
-              <div class="figure">{{ ratio(<%= parent.percentage_of_total %>) | format }}</div>
+              <div class="figure">{{ format(ratio(<%= parent.percentage_of_total %>)) }}</div>
 
               <div class="hidden children">
                 <% budget_lines.each do |budget_line| %>
                   <div class="bill_row_child">
                     <div class="line"><%= budget_line.name %></div>
-                    <div class="figure">{{ ratio(<%= budget_line.percentage_of_total %>) | format }}</div>
+                    <div class="figure">{{ format(ratio(<%= budget_line.percentage_of_total %>)) }}</div>
                   </div>
                 <% end %>
               </div>

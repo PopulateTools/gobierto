@@ -40,7 +40,6 @@
         :current-viz-tab="currentVizTab"
         :enabled-fork-viz-button="enabledForkVizButton"
         :viz-input-focus="vizInputFocus"
-        :viz-id="vizID"
         :user-save-viz="userSaveViz"
         :show-private-public-icon-viz="showPrivatePublicIconViz"
         :show-private="showPrivate"

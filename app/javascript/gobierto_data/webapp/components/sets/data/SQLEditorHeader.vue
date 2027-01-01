@@ -77,7 +77,6 @@
       :is-fork-prompt-visible="isForkPromptVisible"
       :is-user-logged="isUserLogged"
       :enabled-fork-button="enabledForkButton"
-      :enabled-revert-button="enabledRevertButton"
       :is-query-saving-prompt-visible="isQuerySavingPromptVisible"
       :enabled-query-saved-button="enabledQuerySavedButton"
       :show-revert-query="showRevertQuery"

@@ -69,7 +69,6 @@
             :key="currentId"
             v-clickoutside="hideProject"
             :model="activeNode"
-            :options="options"
           >
             <div
               class="planification-floating-project__times"

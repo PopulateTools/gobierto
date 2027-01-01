@@ -147,6 +147,7 @@ import { EventBus } from '../../../lib/event_bus';
 
 export default {
   name: "VisualizationsList",
+  inheritAttrs: false,
   components: {
     Visualizations,
     PrivateIcon,

@@ -10,10 +10,10 @@
         :style="{ height: `${100 * (bar.count / totalItems)}%` }"
       >
         <span>{{
-          rangeMin(bar.start) | money({ minimumFractionDigits: 0 })
+          money(rangeMin(bar.start), { minimumFractionDigits: 0 })
         }}</span>
         <span>{{
-          rangeMax(bar.end) | money({ minimumFractionDigits: 0 })
+          money(rangeMax(bar.end), { minimumFractionDigits: 0 })
         }}</span>
       </div>
     </div>
@@ -25,8 +25,8 @@
       class="js-range-slider"
     />
     <div class="range-slider--values">
-      <span>{{ selectedMin | money({ minimumFractionDigits: 0 }) }}</span>
-      <span>{{ selectedMax | money({ minimumFractionDigits: 0 }) }}</span>
+      <span>{{ money(selectedMin, { minimumFractionDigits: 0 }) }}</span>
+      <span>{{ money(selectedMax, { minimumFractionDigits: 0 }) }}</span>
     </div>
   </div>
 </template>

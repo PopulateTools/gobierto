@@ -8,7 +8,7 @@
       :length="children.length"
       :level="level + 1"
     />
-    <div>{{ progress | percent }}</div>
+    <div>{{ percent(progress) }}</div>
   </div>
 </template>
 
@@ -20,9 +20,6 @@ export default {
   name: "ActionLineHeader",
   components: {
     NumberLabel
-  },
-  filters: {
-    percent
   },
   props: {
     model: {
@@ -45,6 +42,9 @@ export default {
     this.progress = progress;
     this.children = children;
     this.level = level;
+  },
+  methods: {
+    percent
   }
 };
 </script>

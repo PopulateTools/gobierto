@@ -5,7 +5,7 @@
       :key="phase.id"
       :title="phase.title"
       :count="phase.count"
-      :budget="phase.budget | money"
+      :budget="money(phase.budget)"
       :projects="phase.items"
       :is-negative="i > 2"
     />

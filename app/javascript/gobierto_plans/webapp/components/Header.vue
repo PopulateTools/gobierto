@@ -2,7 +2,7 @@
   <div class="planification-header">
     <div class="header-resume">
       <h3>{{ labelGlobalExecution }}</h3>
-      <span>{{ progress | percent }}</span>
+      <span>{{ percent(progress) }}</span>
     </div>
 
     <div class="header-detail">
@@ -15,10 +15,7 @@
 import { percent } from '../../../lib/vue/filters'
 
 export default {
-  name: "Header",
-  filters: {
-    percent
-  },
+  name: "PlanHeader",
   props: {
     options: {
       type: Object,
@@ -34,6 +31,9 @@ export default {
   created() {
     const { global_progress } = this.options
     this.progress = global_progress
+  },
+  methods: {
+    percent
   }
 }
 </script>

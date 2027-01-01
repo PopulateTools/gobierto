@@ -84,7 +84,7 @@
                   {{ labelPersonalCost }}
                 </span>
                 <span class="gobierto-visualizations-table-item-right-table-amount">
-                  {{ costPersonal | money }}
+                  {{ money(costPersonal) }}
                 </span>
               </div>
               <i
@@ -107,7 +107,7 @@
                   {{ labelGoodsServices }}
                 </span>
                 <span class="gobierto-visualizations-table-item-right-table-amount">
-                  {{ goodServices | money }}
+                  {{ money(goodServices) }}
                 </span>
               </div>
               <i
@@ -130,7 +130,7 @@
                   {{ labelExternalServices }}
                 </span>
                 <span class="gobierto-visualizations-table-item-right-table-amount">
-                  {{ externalServices | money }}
+                  {{ money(externalServices) }}
                 </span>
               </div>
               <i
@@ -153,7 +153,7 @@
                   {{ labelTransference }}
                 </span>
                 <span class="gobierto-visualizations-table-item-right-table-amount">
-                  {{ transferences | money }}
+                  {{ money(transferences) }}
                 </span>
               </div>
               <i
@@ -176,7 +176,7 @@
                   {{ labelEquipments }}
                 </span>
                 <span class="gobierto-visualizations-table-item-right-table-amount">
-                  {{ equiptments | money }}
+                  {{ money(equiptments) }}
                 </span>
               </div>
               <i
@@ -199,7 +199,7 @@
                   {{ labelCostIndirect }}
                 </span>
                 <span class="gobierto-visualizations-table-item-right-table-amount">
-                  {{ costIndirect | money }}
+                  {{ money(costIndirect) }}
                 </span>
               </div>
               <i
@@ -222,7 +222,7 @@
                   {{ labelTotal }}
                 </span>
                 <span class="gobierto-visualizations-table-item-right-table-amount">
-                  {{ costTotal | money }}
+                  {{ money(costTotal) }}
                 </span>
               </div>
             </div>
@@ -241,7 +241,7 @@
                   {{ labelPublicTax }}
                 </span>
                 <span class="gobierto-visualizations-table-item-right-table-amount">
-                  {{ calculateTax | money }}
+                  {{ money(calculateTax) }}
                 </span>
               </div>
               <i
@@ -264,7 +264,7 @@
                   {{ labelSubsidies }}
                 </span>
                 <span class="gobierto-visualizations-table-item-right-table-amount">
-                  {{ subsidies | money }}
+                  {{ money(subsidies) }}
                 </span>
               </div>
             </div>
@@ -274,7 +274,7 @@
                   {{ labelTotalIncome }}
                 </span>
                 <span class="gobierto-visualizations-table-item-right-table-amount">
-                  {{ income | money }}
+                  {{ money(income) }}
                 </span>
               </div>
               <i
@@ -306,7 +306,7 @@
                   {{ labelIncomeCost }}
                 </span>
                 <span class="gobierto-visualizations-table-item-right-table-amount">
-                  {{ incomeCost | money }}
+                  {{ money(incomeCost) }}
                 </span>
               </div>
               <i

@@ -18,13 +18,9 @@
 </template>
 
 <script>
-import { translate } from '../../../lib/vue/filters';
 
 export default {
   name: "CustomFieldParagraph",
-  filters: {
-    translate
-  },
   props: {
     attributes: {
       type: Object,

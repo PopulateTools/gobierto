@@ -23,7 +23,7 @@
                   />
                 </div>
               </div>
-              <span>{{ year | date({ year: "numeric" }) }}</span>
+              <span>{{ date(year, { year: "numeric" }) }}</span>
             </div>
           </template>
         </th>
@@ -61,10 +61,6 @@ const formatValues = (arr, prop, transform = x => x) =>
 
 export default {
   name: "WidgetIndicatorTable",
-  filters: {
-    percent,
-    date
-  },
   props: {
     title: {
       type: String,
@@ -87,7 +83,7 @@ export default {
   },
   created() {
     // filter the first four
-    const [y1, y2, y3, y4] = this.values.sort(
+    const [y1, y2, y3, y4] = [...this.values].sort(
       ({ date: a }, { date: b }) => new Date(a) < new Date(b)
     );
     // remove null/undefined, if there were < 4 years
@@ -123,6 +119,9 @@ export default {
         ...formatValues(valuesCalculated, "percentageRelative", percent)
       }
     ];
+  },
+  methods: {
+    date
   }
 };
 </script>

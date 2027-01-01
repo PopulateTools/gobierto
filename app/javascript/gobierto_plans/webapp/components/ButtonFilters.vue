@@ -17,7 +17,7 @@
       :class="{ 'is-active': id === currentId && !isActiveButton }"
       tag="button"
     >
-      {{ labelViewBy }} <strong>{{ name | translate }}</strong>
+      {{ labelViewBy }} <strong>{{ translate(name) }}</strong>
     </router-link>
   </div>
 </template>
@@ -29,9 +29,6 @@ import { PlansStore } from '../lib/store';
 
 export default {
   name: "ButtonFilters",
-  filters: {
-    translate
-  },
   props: {
     options: {
       type: Object,
@@ -69,6 +66,9 @@ export default {
       }
       return acc
     }, [])
+  },
+  methods: {
+    translate
   }
 }
 </script>

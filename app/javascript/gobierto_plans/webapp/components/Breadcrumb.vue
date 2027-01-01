@@ -17,15 +17,11 @@
 </template>
 
 <script>
-import { translate } from '../../../lib/vue/filters';
 import { routes } from '../lib/router';
 import { PlansStore } from '../lib/store';
 
 export default {
-  name: "Breadcrumb",
-  filters: {
-    translate
-  },
+  name: "PlanBreadcrumb",
   props: {
     model: {
       type: Object,

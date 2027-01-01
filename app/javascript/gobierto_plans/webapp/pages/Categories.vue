@@ -52,15 +52,11 @@ import ActionLineHeader from '../components/ActionLineHeader.vue';
 import ActionLines from '../components/ActionLines.vue';
 import RecursiveHeader from '../components/RecursiveHeader.vue';
 import RecursiveLines from '../components/RecursiveLines.vue';
-import { translate } from '../../../lib/vue/filters';
 import { ActiveNodeMixin } from '../lib/mixins/active-node';
 import { PlansStore } from '../lib/store';
 
 export default {
-  name: "Categories",
-  filters: {
-    translate
-  },
+  name: "PlanCategories",
   components: {
     SectionZero,
     Breadcrumb,

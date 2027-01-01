@@ -1,10 +1,10 @@
 <template>
   <td :data-custom-field-slug="attributes.uid">
     <template v-if="column === 'progress'">
-      {{ value | percent }}
+      {{ percent(value) }}
     </template>
     <template v-else-if="column === 'starts_at' || column === 'ends_at'">
-      {{ value | date }}
+      {{ date(value) }}
     </template>
     <template v-else-if="vocabularyType">
       <span :data-vocabulary-term-slug="vocabularySlug">{{ vocabularyValue }}</span>
@@ -22,10 +22,6 @@ import { NamesMixin } from '../lib/mixins/names';
 
 export default {
   name: "ActionLinesTableViewRowCell",
-  filters: {
-    percent,
-    date
-  },
   mixins: [NamesMixin, FieldTypeMixin],
   props: {
     column: {
@@ -57,6 +53,10 @@ export default {
     vocabularySlug() {
       return this.vocabulary.slug
     },
+  },
+  methods: {
+    percent,
+    date
   }
 };
 </script>

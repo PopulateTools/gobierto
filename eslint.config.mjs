@@ -31,7 +31,8 @@ export default [
       "keyword-spacing": ["error", { "after": true, "before": true }],
       "no-trailing-spaces": "error",
       "object-curly-spacing": ["error", "always"],
-      "no-console": "off"
+      "no-console": "off",
+      "vue/no-deprecated-filter": "error" // Vue 3 has no filters
     }
   }
 ]

@@ -99,11 +99,11 @@ export class SubsidiesController {
         });
 
         // Events must listen BEFORE vue application to start (i.e. the trigger)
-        EventBus.$on("summary-ready", () => {
+        EventBus.on("summary-ready", () => {
           this._renderSummary();
         });
 
-        EventBus.$on("filter-changed", options => {
+        EventBus.on("filter-changed", options => {
           this._updateChartsFromFilter(options);
         });
 
@@ -112,11 +112,13 @@ export class SubsidiesController {
         // - dc charts sizes are calculated automatically, but if the page is not visible it won't calculate sizes properly
         // - Given all that: when we go from a page that is not summary to summary for the first time, the sizes must
         //   be calculated and the charts redrawn. This is why this event only needs to be listened once.
-        EventBus.$once("moved-to-summary", () => {
+        const redrawChartsOnce = () => {
+          EventBus.off("moved-to-summary", redrawChartsOnce);
           this._redrawCharts();
-        });
+        };
+        EventBus.on("moved-to-summary", redrawChartsOnce);
 
-        EventBus.$on("mounted", () => {
+        EventBus.on("mounted", () => {
           // Hide the external loader once the vueApp has been mounted in the DOM
           const loadingElement = document.querySelector(".js-loading");
           if (loadingElement) {
@@ -186,7 +188,7 @@ export class SubsidiesController {
     this.reduced = { subsidiesData: reducedSubsidiesData };
 
     this.vueApp.subsidiesData = reducedSubsidiesData;
-    EventBus.$emit("refresh-summary-data");
+    EventBus.emit("refresh-summary-data");
 
     this._renderSubsidiesMetricsBox();
   }
@@ -333,7 +335,7 @@ export class SubsidiesController {
       dimension: dimension,
       onFilteredFunction: (chart, filter) => {
         this._refreshData(dimension.top(Infinity));
-        EventBus.$emit("dc-filter-selected", {
+        EventBus.emit("dc-filter-selected", {
           title: filter,
           id: "categories"
         });
@@ -351,7 +353,7 @@ export class SubsidiesController {
       dimension: dimension,
       onFilteredFunction: (chart, filter) => {
         this._refreshData(dimension.top(Infinity));
-        EventBus.$emit("dc-filter-selected", { title: filter, id: "dates" });
+        EventBus.emit("dc-filter-selected", { title: filter, id: "dates" });
       }
     };
 

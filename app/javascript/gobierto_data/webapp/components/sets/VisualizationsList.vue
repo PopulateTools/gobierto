@@ -125,6 +125,7 @@ import Visualizations from '../commons/Visualizations.vue';
 import PrivateIcon from '../commons/PrivateIcon.vue';
 import { getUserId } from '../../../lib/helpers';
 import CardVisualization from '../../layouts/CardVisualization.vue';
+import { EventBus } from '../../../lib/event_bus';
 
 
 export default {
@@ -199,9 +200,9 @@ export default {
       document.getElementById('gobierto-datos-app').scrollIntoView();
       const userId = Number(getUserId())
       this.$emit('change-viz', 1)
-      this.$root.$emit('loadVizName', vizName)
+      EventBus.emit('loadVizName', vizName)
       if (userId !== 0 && userId !== user) {
-        this.$root.$emit('enabledForkVizButton', true)
+        EventBus.emit('enabledForkVizButton', true)
       }
     },
     emitDeleteHandlerVisualization(id) {

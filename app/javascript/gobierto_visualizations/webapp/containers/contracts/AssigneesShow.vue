@@ -13,7 +13,7 @@
     </div>
 
     <div class="m_t_4">
-      <Table
+      <SortableTable
         :data="tableItems"
         :sort-column="'title'"
         :columns="assigneesShowColumns"
@@ -27,7 +27,7 @@
 
 <script>
 import { VueFiltersMixin } from '../../../../lib/vue/filters'
-import { Table } from '../../../../lib/vue/components';
+import { Table as SortableTable } from '../../../../lib/vue/components';
 import { EventBus } from '../../lib/mixins/event_bus';
 import { getAssigneesShowColumns } from '../../lib/config/contracts.js';
 import { contractRoutingId } from '../../lib/utils';
@@ -35,7 +35,7 @@ import { contractRoutingId } from '../../lib/utils';
 export default {
   name: 'AssigneesShow',
   components: {
-    Table
+    SortableTable
   },
   mixins: [VueFiltersMixin],
   data() {
@@ -50,12 +50,12 @@ export default {
     }
   },
   created() {
-    EventBus.$on('refresh-summary-data', () => {
+    EventBus.on('refresh-summary-data', () => {
       this.contractsData = this.$root.$data.contractsData
       this.buildItems()
     });
 
-    EventBus.$emit("refresh-active-tab");
+    EventBus.emit("refresh-active-tab");
 
     this.buildItems();
     this.showColumns = ['title', 'final_amount_no_taxes', 'gobierto_start_date',]

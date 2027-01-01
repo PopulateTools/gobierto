@@ -36,7 +36,7 @@
       <div class="pure-u-24-24">
         <div class="pure-g gutters">
           <div class="pure-u-1 pure-u-md-12-24">
-            <Table :data="creditorData" />
+            <DebtsTable :data="creditorData" />
           </div>
           <div class="pure-u-1 pure-u-md-12-24">
             <div
@@ -52,7 +52,7 @@
       <div class="pure-u-24-24">
         <div class="pure-g  gutters">
           <div class="pure-u-1 pure-u-md-12-24">
-            <Table :data="debtsData" />
+            <DebtsTable :data="debtsData" />
           </div>
           <div class="pure-u-1 pure-u-md-12-24">
             <div
@@ -98,7 +98,7 @@ import { BarChartSplit, BarChartStacked as OriginalBarChartStacked, TreeMap } fr
 import { money } from '../../../../lib/vue/filters';
 import { debtsEvolutionString } from '../../lib/config/debts.js';
 import { EventBus } from '../../lib/mixins/event_bus';
-import Table from './Table.vue';
+import DebtsTable from './Table.vue';
 
 let scaleColor = null
 
@@ -138,7 +138,7 @@ class BarChartStacked extends OriginalBarChartStacked {
 
     extra
       .selectAll("class", "extra-legend-value")
-      .data(([_, values]) => values)
+      .data(([, values]) => values)
       .enter()
       .append("text")
       .attr("class", "extra-legend-value")
@@ -149,10 +149,10 @@ class BarChartStacked extends OriginalBarChartStacked {
 }
 
 export default {
-  name: 'Home',
+  name: 'DebtsHome',
   inject: ['data'],
   components: {
-    Table
+    DebtsTable
   },
   data() {
     return {
@@ -179,7 +179,7 @@ export default {
     }
   },
   mounted() {
-    EventBus.$emit("mounted");
+    EventBus.emit("mounted");
     this.initGobiertoVizzs();
   },
   methods: {

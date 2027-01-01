@@ -44,7 +44,7 @@
     </template>
 
     <!-- show save button if there's no prompt but some name, otherwise, save button -->
-    <Button
+    <IconButton
       v-if="showSaveButton"
       :text="labelSave"
       icon="save"
@@ -53,7 +53,7 @@
       @click.native="onClickSaveHandler"
     />
 
-    <Button
+    <IconButton
       v-if="showForkButton"
       :text="labelFork"
       :title="labelButtonFork"
@@ -65,7 +65,7 @@
 
     <!-- only show revert button when loaded queries from others users -->
     <template v-if="showRevertButton">
-      <Button
+      <IconButton
         :text="labelRevert"
         icon="undo"
         class="btn-sql-editor btn-sql-editor-revert"
@@ -75,7 +75,7 @@
     </template>
 
     <template v-if="showEditButton">
-      <Button
+      <IconButton
         :text="labelEdit"
         class="btn-sql-editor btn-sql-revert-query"
         icon="chart-area"
@@ -84,7 +84,7 @@
       />
     </template>
     <template v-if="isVizItemModified">
-      <Button
+      <IconButton
         :text="labelCancel"
         class="btn-sql-editor btn-sql-revert-query"
         icon="undo"
@@ -121,13 +121,14 @@
   </div>
 </template>
 <script>
-import Button from './Button.vue';
+import IconButton from './Button.vue';
 import PrivateIcon from './PrivateIcon.vue';
+import { EventBus } from '../../../lib/event_bus';
 
 export default {
   name: 'SavingDialog',
   components: {
-    Button,
+    IconButton,
     PrivateIcon
   },
   props: {
@@ -335,7 +336,7 @@ export default {
     },
     revertQueryHandler() {
       this.labelValue = this.value
-      this.$root.$emit('revertSavedQuery')
+      EventBus.emit('revertSavedQuery')
       this.disabledButton = true
     },
     onClickForkHandler() {

@@ -42,7 +42,7 @@
         @prevent-reload="injectRouter"
         @update-year="updateData"
       />
-      <Table
+      <CostsTable
         :items-filter="groupDataFilter"
         :items="costDataFilter"
         :year="yearFiltered"
@@ -53,14 +53,14 @@
 </template>
 <script>
 import Distribution from './Distribution.vue'
-import Table from './table/Table.vue'
+import CostsTable from './table/Table.vue'
 import { EventBus } from '../../lib/mixins/event_bus';
 
 export default {
-  name: 'Home',
+  name: 'CostsHome',
   components: {
     Distribution,
-    Table
+    CostsTable
   },
   data() {
     return {
@@ -104,7 +104,7 @@ export default {
   },
   mounted() {
     this.injectRouter()
-    EventBus.$emit("mounted");
+    EventBus.emit("mounted");
   },
   methods: {
     onChangeFilterYear(value) {

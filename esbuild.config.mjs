@@ -23,7 +23,9 @@ fs.readdir(pathEntryPoints, async (_, files) => {
     bundle: true,
     sourcemap: true,
     metafile: true,
-    format: "esm",
+    // The pages load these files as classic scripts, where the variables of an
+    // ES module would be global and replace others of the browser, like Event
+    format: "iife",
     outdir: path.join(process.cwd(), "app/assets/builds"),
     preserveSymlinks: true,
     // splitting: true,

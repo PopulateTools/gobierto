@@ -3,9 +3,11 @@
     class="gobierto-visualizations-table"
     :class="{'gobierto-visualizations-table--subheader': blueHeader }"
   >
-    <template v-for="{ nomact, codiact, costdirecte, costindirecte, costtotal, total, costperhabit, ingressos, actintermitja, agrupacio, ordreagrup, totalPerHabitant, any_ } in items">
+    <template
+      v-for="{ nomact, codiact, costdirecte, costindirecte, costtotal, total, costperhabit, ingressos, actintermitja, agrupacio, ordreagrup, totalPerHabitant, any_ } in items"
+      :key="nomact"
+    >
       <tr
-        :key="nomact"
         class="gobierto-visualizations-tablerow--header"
         :class="{'act-has-children': hasChildren(total), 'gobierto-visualizations-tablesecondlevel--header': blueHeader }"
       >
@@ -33,7 +35,7 @@
         <template v-else>
           <td class="gobierto-visualizations-table-header--nav">
             <router-link
-              :to="{ name: 'TableItem', params: { item: codiact, id: ordreagrup, section: agrupacio, year: any_, description: nomact } }"
+              :to="{ name: 'TableItem', params: { item: codiact, id: ordreagrup, year: any_ } }"
               class="gobierto-visualizations-table-header--link"
             >
               <span class="gobierto-visualizations-table-header--nav-text">{{ nomact }}</span>
@@ -93,13 +95,13 @@
           class="gobierto-visualizations-table--secondlevel gobierto-visualizations-table--secondlevel-nested"
         >
           <tr
-            v-for="{ nomact, codiact, costdirecte, costindirecte, costtotal, costperhabit, ingressos, agrupacio, ordreagrup, any_ } in subItems"
+            v-for="{ nomact, codiact, costdirecte, costindirecte, costtotal, costperhabit, ingressos, ordreagrup, any_ } in subItems"
             :key="codiact"
             class="gobierto-visualizations-tablerow--header"
           >
             <td class="gobierto-visualizations-table--secondlevel-elements gobierto-visualizations-table-header--nav">
               <router-link
-                :to="{ name: 'TableItem', params: { item: codiact, id: ordreagrup, section: agrupacio, year: any_, description: nomact } }"
+                :to="{ name: 'TableItem', params: { item: codiact, id: ordreagrup, year: any_ } }"
                 class="gobierto-visualizations-table-header--link"
               >
                 <span class="gobierto-visualizations-table-header--nav-text">{{ nomact }}</span>

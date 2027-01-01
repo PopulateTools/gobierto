@@ -155,7 +155,7 @@ export default {
   mounted() {
     document.addEventListener("dragover", this.dragoverPosition);
   },
-  destroyed() {
+  unmounted() {
     document.removeEventListener("dragover", this.dragoverPosition);
   },
   methods: {
@@ -202,13 +202,14 @@ export default {
 
         // drag events triggers even before this.item has been updated
         if (Number.isInteger(ix)) {
-          // https://jbaysolutions.github.io/vue-grid-layout/guide/10-drag-from-outside.html
+          // https://grid-layout-plus.netlify.app/example/drag-from-outside.html
           // this block has been copied and adapted from the library example (quite a botch)
-          const el = this.$refs.viewer.$refs.widget[ix].$refs.item;
+          const { grid } = this.$refs.viewer.$refs;
+          const el = grid.getItem(i);
           const { top, left } = this.$refs.viewer.$el.getBoundingClientRect();
-          el.dragging = { top: this.y - top, left: this.x - left };
+          el.state.dragging = { top: this.y - top, left: this.x - left };
           const { x, y } = el.calcXY(this.y - top, this.x - left);
-          this.$refs.viewer.$refs.grid.dragEvent("dragstart", i, x, y, 1, 1);
+          grid.dragEvent("dragstart", i, x, y, 1, 1);
 
           // finally, update the item after its calculations, if changes
           if (x !== oldX || y !== oldY) {

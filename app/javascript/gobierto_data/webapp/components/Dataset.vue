@@ -300,12 +300,12 @@ export default {
       const {
         path,
         name,
-        params: { queryId },
+        params: { id, queryId },
         query: { sql }
       } = to;
 
-      // do nothing if the component is inactive
-      if (this._inactive) return null
+      // keep-alive has a component for each dataset, and only one has to handle the route
+      if (id !== this.datasetSlug) return null
 
       if (path !== from.path) {
         this.isQueryModified = false;
@@ -333,6 +333,8 @@ export default {
       name,
       params: { id }
     } = this.$route;
+
+    this.datasetSlug = id;
 
     let responseMetaData;
 

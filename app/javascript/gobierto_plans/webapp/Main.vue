@@ -4,15 +4,17 @@
     :message="labelLoading"
   />
   <div v-else>
-    <Header :options="options">
-      <template v-for="{ key, length } in summary">
+    <PlanHeader :options="options">
+      <template
+        v-for="{ key, length } in summary"
+        :key="key"
+      >
         <NumberLabel
-          :key="key"
           :length="length"
           :level="key"
         />
       </template>
-    </Header>
+    </PlanHeader>
 
     <Tabs :tabs="tabs">
       <template #tab-0>
@@ -29,7 +31,7 @@
 </template>
 
 <script>
-import Header from './components/Header.vue';
+import PlanHeader from './components/Header.vue';
 import NumberLabel from './components/NumberLabel.vue';
 import Tabs from './components/Tabs.vue';
 import { PlansFactoryMixin } from './lib/factory';
@@ -39,9 +41,9 @@ import { Loading } from '../../lib/vue/components';
 import { routes } from './lib/router';
 
 export default {
-  name: "Main",
+  name: "PlanMain",
   components: {
-    Header,
+    PlanHeader,
     NumberLabel,
     Loading,
     Tabs

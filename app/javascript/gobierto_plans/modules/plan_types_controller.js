@@ -1,8 +1,5 @@
-import Vue from 'vue';
+import { createApp } from 'vue';
 import { createRouter } from '../webapp/lib/router';
-
-Vue.config.productionTip = false;
-Vue.config.devtools = true;
 
 export class GobiertoPlansController {
   constructor(options = {}) {
@@ -12,9 +9,11 @@ export class GobiertoPlansController {
     const entryPoint = document.getElementById(selector);
     if (entryPoint) {
       const htmlRouterBlock = `
-      <keep-alive>
-        <router-view></router-view>
-      </keep-alive>
+      <router-view v-slot="{ Component }">
+        <keep-alive>
+          <component :is="Component"></component>
+        </keep-alive>
+      </router-view>
       `;
 
       entryPoint.innerHTML = htmlRouterBlock;
@@ -24,19 +23,14 @@ export class GobiertoPlansController {
 
       // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/match#Using_named_capturing_groups
       const { groups: { slug, year } = {} } = baseurl.match(/planes\/(?<slug>.*)\/(?<year>.*)/)
-      router.beforeEach((to, _, next) => {
-        const { slug: s, year: y } = to.params
+      router.beforeEach(({ name, params, query, hash }) => {
         // add slug & year to the $route.params from the baseurl, if they come empty
-        if (!s || !y) next({ ...to, params: { ...to.params, slug, year } })
-        else next()
+        if (!params.slug || !params.year) return { name, params: { ...params, slug, year }, query, hash }
       })
 
-      new Vue({
-        router,
-        data: function() {
-return { ...options, ...attrs, baseurl, dashboards: dashboards === 'true' };
-},
-      }).$mount(entryPoint);
+      createApp({ data: () => ({ ...options, ...attrs, baseurl, dashboards: dashboards === 'true' }) })
+        .use(router)
+        .mount(entryPoint);
     }
   }
 }

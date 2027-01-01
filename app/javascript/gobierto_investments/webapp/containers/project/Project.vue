@@ -42,34 +42,26 @@ export default {
     ProjectMain
   },
   mixins: [CommonsMixin],
-  async beforeRouteEnter(to, from, next) {
-    const { item } = to.params;
+  async beforeRouteEnter(to, _, next) {
+    const [
+      { data: item },
+      { data: metadata, meta: stats }
+    ] = await Promise.all([
+      fetch(`${baseUrl}/${to.params.id}`).then(r => r.json()),
+      fetch(`${baseUrl}/meta?stats=true`).then(r => r.json()),
+    ]);
 
-    if (!item) {
-      // If there's no item (project) it must request it
-      const [
-        { data: item },
-        { data: metadata, meta: stats }
-      ] = await Promise.all([
-        fetch(`${baseUrl}/${to.params.id}`).then(r => r.json()),
-        fetch(`${baseUrl}/meta?stats=true`).then(r => r.json()),
-      ]);
+    next(vm => {
+      if (stats) {
+        vm.phases = vm.getPhases(stats, metadata);
+      }
 
-      next(async vm => {
-        let project = vm.setItem(item, metadata);
+      vm.project = vm.setItem(item, metadata);
 
-        // Update $router
-        to.params.item = project;
-
-        if (stats) {
-          vm.phases = vm.getPhases(stats, metadata);
-        }
-
-        vm.project = project
-      });
-    } else {
-      next();
-    }
+      if (vm.project.title) {
+        document.title = `${vm.project.title} · ${vm.$root.baseTitle}`;
+      }
+    });
   },
   data() {
     return {
@@ -83,13 +75,6 @@ export default {
     this.labelDetailTitle = I18n.t(
       "gobierto_investments.projects.detail_title"
     );
-
-    const { item } = this.$route.params;
-
-    if (item) {
-      this.project = item;
-      this.phases = item.phasesDictionary;
-    }
   },
   methods: {
     navBack() {

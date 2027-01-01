@@ -1,5 +1,5 @@
-import Vue from 'vue';
-import VueRouter from 'vue-router';
+import { createApp } from 'vue';
+import { createRouter, createWebHistory } from 'vue-router';
 import { EventBus } from '../webapp/lib/mixins/event_bus';
 import { getRemoteData, toNumber } from '../webapp/lib/utils';
 import { debtsEvolutionString } from '../webapp/lib/config/debts.js';
@@ -7,9 +7,6 @@ import { debtsEvolutionString } from '../webapp/lib/config/debts.js';
 // ESBuild does not work properly with dynamic components
 import Home from '../webapp/containers/debts/Home.vue';
 // const Home = () => import('../webapp/containers/debts/Home.vue');
-
-Vue.use(VueRouter);
-Vue.config.productionTip = false;
 
 export class DebtsController {
   constructor(options) {
@@ -31,8 +28,8 @@ export class DebtsController {
         getRemoteData(options.debtsEvolutionEndpoint)
       ]).then(rawData => {
         this.setGlobalVariables(rawData);
-        const router = new VueRouter({
-          mode: "history",
+        const router = createRouter({
+          history: createWebHistory(),
           routes: [{
             path: "/visualizaciones/deuda",
             name: "Home",
@@ -51,13 +48,9 @@ export class DebtsController {
 
         const data = Object.assign(options, this.data)
 
-        this.vueApp = new Vue({
-          router,
-          // data,
-          provide: {
-            data
-          }
-        }).$mount(entryPoint);
+        this.vueApp = createApp({ provide: { data } })
+          .use(router)
+          .mount(entryPoint);
       });
     }
   }

@@ -1,17 +1,12 @@
-import Vue from 'vue';
-
-Vue.config.productionTip = false;
+import { createApp, h } from 'vue';
 
 export class GobiertoDashboardCommonsController {
-  constructor({ selector, render, ...moreOptions } = {}) {
-    this.selector = selector
-    this.app = new Vue({
-      data: moreOptions,
-      render
-    });
+  constructor({ node, component, ...moreOptions } = {}) {
+    this.node = node
+    this.app = createApp({ data: () => moreOptions, render: () => h(component) });
   }
 
   mount() {
-    this.app.$mount(this.selector)
+    this.app.mount(this.node)
   }
 }

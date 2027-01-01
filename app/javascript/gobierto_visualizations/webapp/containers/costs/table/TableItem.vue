@@ -59,8 +59,7 @@
           <span class="gobierto-visualizations-table-item-title">
             {{ labelObservation }}
           </span>
-          <!-- eslint-disable-next-line -->
-          <span class="gobierto-visualizations-table-item-text" v-html>
+          <span class="gobierto-visualizations-table-item-text">
             {{ observation }}
           </span>
         </div>

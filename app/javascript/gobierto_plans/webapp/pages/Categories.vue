@@ -7,10 +7,12 @@
     />
 
     <!-- avoid last level, as they're projects -->
-    <template v-for="i in lastLevel - 1">
+    <template
+      v-for="i in lastLevel - 1"
+      :key="i"
+    >
       <section
         v-if="isOpen(i)"
-        :key="i"
         :class="[`level_${i}`, 'category']"
         :style="`--category: var(--category-${color})`"
       >

@@ -16,7 +16,7 @@
 
 <script>
 import Wkt from 'wicket';
-import Vue from 'vue';
+import { h, render } from 'vue';
 import GalleryItem from './GalleryItem.vue';
 import { Icon, featureGroup, geoJSON, map } from 'leaflet';
 import { maplibreGL } from '@maplibre/maplibre-gl-leaflet';
@@ -72,7 +72,7 @@ export default {
     // At the end, because it fails in browsers without WebGL and they can still show the projects
     maplibreGL({ style: MAP_STYLE, attributionControl: { customAttribution: MAP_ATTRIBUTION } }).addTo(this.map);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.map.remove();
   },
   methods: {
@@ -82,8 +82,12 @@ export default {
       return wkt.toJson();
     },
     createCard(item) {
-      const Card = Vue.extend(GalleryItem);
-      return new Card({ router: this.$router, propsData: { item } }).$mount().$el;
+      const container = document.createElement("div");
+      const card = h(GalleryItem, { item });
+      // the card uses the router of the application
+      card.appContext = this.$.appContext;
+      render(card, container);
+      return container;
     },
     drawItem(item) {
       const width = this.map.getSize().x / 3;

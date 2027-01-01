@@ -1,8 +1,10 @@
 <template>
   <div class="tablerow">
-    <template v-for="indicator in indicators">
+    <template
+      v-for="indicator in indicators"
+      :key="indicator"
+    >
       <div
-        :key="indicator"
         class="tablerow__item"
       >
         <div class="tablerow__item-title">

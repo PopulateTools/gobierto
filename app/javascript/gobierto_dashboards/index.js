@@ -8,10 +8,11 @@ const dashboardSelector = "[dashboard-viewer-app]"
 
 // factory pattern
 const create = (selector, Instance) => {
-  const nodes = document.querySelectorAll(selector);
+  // Vue sets data-v-app in the elements that already have an application
+  const nodes = document.querySelectorAll(`${selector}:not([data-v-app])`);
 
   if (nodes.length && typeof Instance === "function") {
-    nodes.forEach(node => new Instance({ ...node.dataset, selector }).mount());
+    nodes.forEach(node => new Instance({ ...node.dataset, node }).mount());
   }
 }
 

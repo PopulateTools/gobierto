@@ -5,6 +5,6 @@ import { GobiertoDashboardCommonsController } from './dashboard_commons_controll
 
 export class GobiertoDashboardMakerController extends GobiertoDashboardCommonsController {
   constructor(options = {}) {
-    super({ ...options, render: h => h(Maker) })
+    super({ ...options, component: Maker })
   }
 }

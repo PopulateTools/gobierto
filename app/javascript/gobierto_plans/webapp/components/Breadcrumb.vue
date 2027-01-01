@@ -4,9 +4,11 @@
       {{ labelStarts }}
     </router-link>
 
-    <template v-for="{ id, attributes: { name } = {}} in parents">
+    <template
+      v-for="{ id, attributes: { name } = {}} in parents"
+      :key="id"
+    >
       <router-link
-        :key="id"
         :to="{ name: routes.CATEGORIES, params: { ...params, id } }"
       >
         <i class="fas fa-caret-right" />

@@ -19,7 +19,7 @@ export const CommonsMixin = {
   mixins: [VueFiltersMixin],
   methods: {
     nav(item) {
-      this.$router.push({ name: "project", params: { id: item.id, item } });
+      this.$router.push({ name: "project", params: { id: item.id } });
     },
     getPhases(stats, metadata) {
       const {

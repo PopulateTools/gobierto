@@ -1,20 +1,26 @@
 <template>
   <div>
-    <template v-for="line in parseInt(lines)">
+    <template
+      v-for="line in parseInt(lines)"
+      :key="`line-${line}`"
+    >
       <div
-        :key="`line-${line}`"
         :style="stylesLines()"
         class="gobierto-skeleton-spinner gobierto-skeleton-spinner-line"
       />
     </template>
-    <template v-for="square in parseInt(squaresRows)">
+    <template
+      v-for="square in parseInt(squaresRows)"
+      :key="`square-row-${square}`"
+    >
       <div
-        :key="`square-row-${square}`"
         class="gobierto-skeleton-spinner-container-squares"
       >
-        <template v-for="square in parseInt(squares)">
+        <template
+          v-for="square in parseInt(squares)"
+          :key="`square-${square}`"
+        >
           <div
-            :key="`square-${square}`"
             :style="styleSquares"
             class="gobierto-skeleton-spinner gobierto-skeleton-spinner-square"
           />

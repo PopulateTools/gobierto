@@ -10,7 +10,7 @@
         >
           <td class="gobierto-visualizations-table-header--nav">
             <router-link
-              :to="{ name: 'TableSecondLevel', params: { id: ordreagrup, year: any_, description: agrupacio } }"
+              :to="{ name: 'TableSecondLevel', params: { id: ordreagrup, year: any_ } }"
               class="gobierto-visualizations-table-header--link"
             >
               {{ agrupacio }}

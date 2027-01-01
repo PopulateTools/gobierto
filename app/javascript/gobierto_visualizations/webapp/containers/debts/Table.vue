@@ -7,9 +7,11 @@
           :key="index"
           class="gobierto-visualizations-table-debts-tr"
         >
-          <template v-for="(value, key) in item">
+          <template
+            v-for="(value, key) in item"
+            :key="key"
+          >
             <td
-              :key="key"
               class="gobierto-visualizations-table-debts-td"
             >
               {{ parseAmount(value) }}

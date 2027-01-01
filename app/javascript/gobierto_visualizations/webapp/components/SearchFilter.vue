@@ -52,7 +52,7 @@ export default {
     // rather than the event, since the event fires before the debounced run.
     this.debouncedFilterItems = debounce(this.handlerFilterItems, 250)
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.debouncedFilterItems.cancel()
   },
   methods: {

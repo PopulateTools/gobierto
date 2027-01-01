@@ -1,7 +1,7 @@
 import crossfilter from 'crossfilter2';
 import * as d3 from 'd3';
-import Vue from 'vue';
-import VueRouter from 'vue-router';
+import { createApp, nextTick } from 'vue';
+import { createRouter, createWebHistory } from 'vue-router';
 import {
   AmountDistributionBars,
   GroupPctDistributionBars
@@ -21,9 +21,6 @@ import SubsidiesShow from '../webapp/containers/subsidies/SubsidiesShow.vue';
 // const SubsidiesIndex = () => import('../webapp/containers/subsidies/SubsidiesIndex.vue');
 // const SubsidiesShow = () => import('../webapp/containers/subsidies/SubsidiesShow.vue');
 
-Vue.use(VueRouter);
-Vue.config.productionTip = false;
-
 export class SubsidiesController {
   constructor(options) {
     this.charts = {};
@@ -41,8 +38,8 @@ export class SubsidiesController {
       Promise.all([getRemoteData(options.subsidiesEndpoint)]).then(rawData => {
         this.setGlobalVariables(rawData);
 
-        const router = new VueRouter({
-          mode: "history",
+        const router = createRouter({
+          history: createWebHistory(),
           routes: [
             {
               path: "/visualizaciones/subvenciones",
@@ -76,8 +73,8 @@ export class SubsidiesController {
         const baseTitle = document.title;
         router.afterEach(to => {
           // Wait 2 ticks
-          Vue.nextTick(() =>
-            Vue.nextTick(() => {
+          nextTick(() =>
+            nextTick(() => {
               let title = baseTitle;
 
               if (to.name === "subsidies_show") {
@@ -123,10 +120,9 @@ export class SubsidiesController {
 
         const data = Object.assign(options, this.data)
 
-        this.vueApp = new Vue({
-          router,
-          data,
-        }).$mount(entryPoint);
+        this.vueApp = createApp({ data: () => data })
+          .use(router)
+          .mount(entryPoint);
       });
     }
   }

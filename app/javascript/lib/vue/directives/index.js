@@ -1,13 +1,13 @@
 export const clickoutside = {
-  bind(el, binding, vnode) {
+  beforeMount(el, { value: handler }) {
     el.clickOutsideEvent = (event) => {
       if (!(el === event.target || el.contains(event.target))) {
-        vnode.context[binding.expression](event);
+        handler(event);
       }
     };
     document.body.addEventListener('click', el.clickOutsideEvent)
   },
-  unbind(el) { document.body.removeEventListener('click', el.clickOutsideEvent) },
+  unmounted(el) { document.body.removeEventListener('click', el.clickOutsideEvent) },
   stopProp(event) { event.stopPropagation() }
 }
 

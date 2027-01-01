@@ -85,7 +85,7 @@ class GobiertoVisualizations::VisualizationsContractsTest < ActionDispatch::Inte
 
 
       ## Active tab is Summary
-      assert find(".visualizations-home-nav--tab.is-active").text, 'SUMMARY'
+      assert has_css?(".visualizations-home-nav--tab.is-active", text: /Summary/i)
 
       # Box
       metrics_box = find(".metric_box", match: :first)
@@ -150,7 +150,7 @@ class GobiertoVisualizations::VisualizationsContractsTest < ActionDispatch::Inte
       assert page.has_content?('AMOUNT')
 
       # Active tab is Contracts
-      assert find(".visualizations-home-nav--tab.is-active").text, 'CONTRACTS'
+      assert has_css?(".visualizations-home-nav--tab.is-active", text: /Contracts/i)
 
       sample_contract = all("tr.gobierto-table__tr")[4]
 
@@ -172,7 +172,7 @@ class GobiertoVisualizations::VisualizationsContractsTest < ActionDispatch::Inte
       sample_contract.click
 
       # Active tab is still Contracts
-      assert find(".visualizations-home-nav--tab.is-active").text, 'CONTRACTS'
+      assert has_css?(".visualizations-home-nav--tab.is-active", text: /Contracts/i)
 
       # Url is updated, keyed by contract_id: `id` no longer identifies a contract
       assert_equal current_path, "/visualizaciones/contratos/adjudicaciones/900193"
@@ -545,7 +545,7 @@ class GobiertoVisualizations::VisualizationsContractsTest < ActionDispatch::Inte
       assert page.has_no_content?("2017 (3)")
 
       table_rows = find_all(".gobierto-table tbody tr")
-      assert table_rows.size, 24
+      assert_equal 24, table_rows.size
 
       rows_years = table_rows.map{|tr| tr.find_all("td").last.text.split("/").last }.uniq
       assert_equal rows_years, ["2021"]

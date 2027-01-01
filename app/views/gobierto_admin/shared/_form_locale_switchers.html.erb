@@ -1,13 +1,14 @@
-<% if current_site.configuration.available_locales.length > 1 %>
+<% configuration = local_assigns.fetch(:site, current_site).configuration %>
+<% if configuration.available_locales.length > 1 %>
   <div class="globalize_tool">
     <label><%= t('.translate') %></label>
-    <% current_site.configuration.available_locales.each do |locale| %>
-      <a href="#" data-toggle-edit-locale="<%= locale %>" class="locale_option tipsit" title="<%= t('.define_content_in_locale', locale_name: t("locales.#{locale}")) %>" <%= %Q{data-loaded-locale="#{locale}"}.html_safe if locale == current_site.configuration.default_locale %>>
+    <% configuration.available_locales.each do |locale| %>
+      <a href="#" data-toggle-edit-locale="<%= locale %>" class="locale_option tipsit" title="<%= t('.define_content_in_locale', locale_name: t("locales.#{locale}")) %>" <%= %Q{data-loaded-locale="#{locale}"}.html_safe if locale == configuration.default_locale %>>
         <span class="locale"><%= t("locales.#{locale}_short").upcase %></span>
         <span class="status"></span>
       </a>
     <% end %>
   </div>
 <% else %>
-  <div <%= %Q{data-loaded-locale="#{current_site.configuration.default_locale}"}.html_safe %>></div>
+  <div <%= %Q{data-loaded-locale="#{configuration.default_locale}"}.html_safe %>></div>
 <% end %>

@@ -99,6 +99,8 @@ class GobiertoVisualizations::VisualizationsSubsidiesTest < ActionDispatch::Inte
       %w(category-bars amount-distribution-bars).each do |id|
         assert(has_css?("##{id} svg") { |svg| fills_column?(svg) }, "#{id} does not fill its column")
       end
+
+      assert has_css?("#gobierto-visualizations-treemap-categories .treemap-item")
     end
   end
 

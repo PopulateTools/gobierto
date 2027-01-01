@@ -95,7 +95,7 @@ export default {
       })
     });
   },
-  beforeUnmount(){
+  beforeDestroy(){
     EventBus.off('dc-filter-selected');
   },
   methods: {

@@ -16,7 +16,7 @@
 import { Datepicker } from '../../../../lib/shared';
 
 export default {
-  name: "Calendar",
+  name: "CalendarInput",
   props: {
     savedStartDate: {
       type: Date,
@@ -63,7 +63,7 @@ export default {
     this.endDate = this.savedEndDate;
     this.setDatePicker();
   },
-  beforeUnmount() {
+  beforeDestroy() {
     // https://vuejs.org/v2/cookbook/avoiding-memory-leaks.html
     this.datepicker.destroy();
   },

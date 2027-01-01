@@ -46,7 +46,7 @@ export default {
     this.columns = getSubsidiesColumns();
     this.showColumns = ['beneficiary', 'call','amount', 'grant_date']
   },
-  beforeUnmount(){
+  beforeDestroy(){
     EventBus.off('refresh-summary-data');
   },
   methods: {

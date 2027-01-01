@@ -53,7 +53,7 @@
 
 <script>
 export default {
-  name: "Autocomplete",
+  name: "AutocompleteInput",
   props: {
     label: {
       type: String,
@@ -87,7 +87,7 @@ export default {
   mounted() {
     document.addEventListener("click", this.handleClickOutside);
   },
-  unmounted() {
+  destroyed() {
     document.removeEventListener("click", this.handleClickOutside);
   },
   methods: {

@@ -232,12 +232,15 @@ export default {
   },
   created() {
     // it has to be the same event (keydown) as SQLEditorCode
-    document.addEventListener("keydown", this.keyboardShortcutsListener);
+    this.addKeyboardListener()
+  },
+  activated() {
+    this.addKeyboardListener()
   },
   deactivated() {
-    this.$destroy()
+    this.removeKeyboardListener()
   },
-  beforeUnmount() {
+  beforeDestroy() {
     this.removeKeyboardListener()
   },
   methods: {
@@ -261,6 +264,9 @@ export default {
       } else if ((e.keyCode == 10 || e.keyCode == 13) && (e.ctrlKey || e.metaKey)) {
         this.clickRunQueryHandler();
       }
+    },
+    addKeyboardListener() {
+      document.addEventListener("keydown", this.keyboardShortcutsListener);
     },
     removeKeyboardListener() {
       document.removeEventListener("keydown", this.keyboardShortcutsListener);

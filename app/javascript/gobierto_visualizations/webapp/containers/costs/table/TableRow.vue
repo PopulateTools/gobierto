@@ -35,8 +35,6 @@
             <router-link
               :to="{ name: 'TableItem', params: { item: codiact, id: ordreagrup, section: agrupacio, year: any_, description: nomact } }"
               class="gobierto-visualizations-table-header--link"
-              tag="a"
-              @click.native="loadTable(2)"
             >
               <span class="gobierto-visualizations-table-header--nav-text">{{ nomact }}</span>
             </router-link>
@@ -103,8 +101,6 @@
               <router-link
                 :to="{ name: 'TableItem', params: { item: codiact, id: ordreagrup, section: agrupacio, year: any_, description: nomact } }"
                 class="gobierto-visualizations-table-header--link"
-                tag="a"
-                @click="loadTable(2)"
               >
                 <span class="gobierto-visualizations-table-header--nav-text">{{ nomact }}</span>
               </router-link>
@@ -218,9 +214,6 @@ export default {
       }
       this.valueActIntermedia = this.selectedToggle
       this.$emit('filter-children', this.selectedToggle)
-    },
-    loadTable(value) {
-      this.$emit('load-table', value)
     },
     calculateCoverage(income, cost) {
       const coverage = costCoverage(income, cost)

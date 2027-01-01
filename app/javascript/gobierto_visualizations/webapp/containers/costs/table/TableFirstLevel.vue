@@ -12,7 +12,6 @@
             <router-link
               :to="{ name: 'TableSecondLevel', params: { id: ordreagrup, year: any_, description: agrupacio } }"
               class="gobierto-visualizations-table-header--link"
-              @click.native="loadTable"
             >
               {{ agrupacio }}
             </router-link>
@@ -89,9 +88,6 @@ export default {
     }
   },
   methods: {
-    loadTable() {
-      this.$emit('change-table-handler', 1)
-    },
     coverageDecimals(value) {
       if (value === null) return "—"
 

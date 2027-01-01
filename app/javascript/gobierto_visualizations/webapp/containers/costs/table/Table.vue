@@ -11,7 +11,6 @@
       :items="items"
       :items-filter="itemsFilter"
       :year="year"
-      @change-table-handler="changeTableComponent"
     />
   </div>
 </template>
@@ -35,7 +34,7 @@ const COMPONENTS_TABLE = [
 // ];
 
 export default {
-  name: 'Table',
+  name: 'CostsTable',
   props: {
     items: {
       type: Array,
@@ -102,9 +101,6 @@ export default {
     }
   },
   methods: {
-    changeTableComponent(value) {
-      this.currentComponent = COMPONENTS_TABLE[value];
-    },
     changeTitleSecondLevel(id) {
       const filterItems = this.itemsFilter.filter(element => element.ordreagrup === id)
 

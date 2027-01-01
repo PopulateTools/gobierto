@@ -4,8 +4,6 @@
       <router-link
         :to="{ path:`/visualizaciones/costes/${$route.params.year}`}"
         class="gobierto-visualizations-table-header--link-top"
-        tag="a"
-        @click.native="loadTable(0)"
       >
         <i class="fas fa-chevron-left" />
         {{ labelSeeAll }}
@@ -18,7 +16,6 @@
       :total-items="totalElements"
       :table-header="showTableHeader"
       @filter-children="agrupacioDataFilter"
-      @load-table="loadTable"
     />
   </div>
 </template>
@@ -127,9 +124,6 @@ export default {
       } else {
         this.totalElements = dataGroupIntermedia.length
       }
-    },
-    loadTable(value) {
-      this.$emit('change-table-handler', value)
     }
   }
 }

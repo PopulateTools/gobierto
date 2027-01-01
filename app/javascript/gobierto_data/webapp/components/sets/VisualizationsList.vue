@@ -22,29 +22,35 @@
                   class="gobierto-data-visualization--container"
                 >
                   <router-link
+                    v-slot="{ href, navigate }"
                     :to="`/datos/${$route.params.id}/v/${id}`"
-                    class="gobierto-data-visualizations-name"
-                    @click.native="loadViz(name, user_id)"
+                    custom
                   >
-                    <CardVisualization>
-                      <template #title>
-                        {{ name }}
-                      </template>
-                      <template v-if="config.base64">
-                        <img
-                          class="gobierto-data-visualization--image"
-                          :src="config.base64"
-                        >
-                      </template>
-                      <template v-else>
-                        <Visualizations
-                          :items="items"
-                          :config="config"
-                          :object-columns="objectColumns"
-                          :config-map="configMap"
-                        />
-                      </template>
-                    </CardVisualization>
+                    <a
+                      :href="href"
+                      class="gobierto-data-visualizations-name"
+                      @click="navigate($event); loadViz(name, user_id)"
+                    >
+                      <CardVisualization>
+                        <template #title>
+                          {{ name }}
+                        </template>
+                        <template v-if="config.base64">
+                          <img
+                            class="gobierto-data-visualization--image"
+                            :src="config.base64"
+                          >
+                        </template>
+                        <template v-else>
+                          <Visualizations
+                            :items="items"
+                            :config="config"
+                            :object-columns="objectColumns"
+                            :config-map="configMap"
+                          />
+                        </template>
+                      </CardVisualization>
+                    </a>
                   </router-link>
                   <div class="gobierto-data-visualization--icons">
                     <PrivateIcon
@@ -83,29 +89,35 @@
           <template v-for="{ config, items, name, id, user_id } in publicVisualizations">
             <div :key="id">
               <router-link
+                v-slot="{ href, navigate }"
                 :to="`/datos/${$route.params.id}/v/${id}`"
-                class="gobierto-data-visualizations-name"
-                @click.native="loadViz(name, user_id)"
+                custom
               >
-                <CardVisualization>
-                  <template #title>
-                    {{ name }}
-                  </template>
-                  <template v-if="config.base64">
-                    <img
-                      class="gobierto-data-visualization--image"
-                      :src="config.base64"
-                    >
-                  </template>
-                  <template v-else>
-                    <Visualizations
-                      :items="items"
-                      :config="config"
-                      :object-columns="objectColumns"
-                      :config-map="configMap"
-                    />
-                  </template>
-                </CardVisualization>
+                <a
+                  :href="href"
+                  class="gobierto-data-visualizations-name"
+                  @click="navigate($event); loadViz(name, user_id)"
+                >
+                  <CardVisualization>
+                    <template #title>
+                      {{ name }}
+                    </template>
+                    <template v-if="config.base64">
+                      <img
+                        class="gobierto-data-visualization--image"
+                        :src="config.base64"
+                      >
+                    </template>
+                    <template v-else>
+                      <Visualizations
+                        :items="items"
+                        :config="config"
+                        :object-columns="objectColumns"
+                        :config-map="configMap"
+                      />
+                    </template>
+                  </CardVisualization>
+                </a>
               </router-link>
             </div>
           </template>

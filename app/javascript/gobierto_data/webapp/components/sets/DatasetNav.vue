@@ -3,13 +3,18 @@
     <ul>
       <template v-for="({ path, label }, i) in routes">
         <router-link
+          v-slot="{ navigate }"
           :key="path"
           :to="path"
-          :class="{ 'is-active': activeDatasetTab === i }"
-          tag="li"
-          class="gobierto-data-sets-nav--tab"
+          custom
         >
-          <span>{{ label }}</span>
+          <li
+            :class="{ 'is-active': activeDatasetTab === i }"
+            class="gobierto-data-sets-nav--tab"
+            @click="navigate"
+          >
+            <span>{{ label }}</span>
+          </li>
         </router-link>
       </template>
     </ul>

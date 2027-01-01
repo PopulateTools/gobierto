@@ -5,8 +5,6 @@
         <router-link
           :to="{ path:`/visualizaciones/costes/${$route.params.year}`}"
           class="gobierto-visualizations-table-header--link-top"
-          tag="a"
-          @click.native="loadTable(0)"
         >
           {{ labelHome }}
         </router-link>
@@ -14,8 +12,6 @@
         <router-link
           :to="{ path:`/visualizaciones/costes/${$route.params.year}/${$route.params.id}`}"
           class="gobierto-visualizations-table-header--link-top"
-          tag="a"
-          @click.native="loadTable(1)"
         >
           {{ agrupacioID }}
         </router-link>
@@ -494,9 +490,6 @@ export default {
       this.costTotal = costTotal
       this.coverage = costCoverage(income, costTotal)
       this.codiAct = codiAct
-    },
-    loadTable(value) {
-      this.$emit('change-table-handler', value)
     }
   }
 }

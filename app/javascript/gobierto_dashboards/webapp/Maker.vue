@@ -35,17 +35,17 @@
       </template>
     </HeaderForm>
 
-    <Main>
+    <MakerMain>
       <template #aside>
-        <Aside>
+        <MakerAside>
           <SmallCard
             v-for="({ name }, key) in cards"
             :key="key"
             :name="name()"
-            @drag.native="debounce(drag(key, $event), 1000)"
-            @dragend.native="dragend"
+            @drag="debounce(drag(key, $event), 1000)"
+            @dragend="dragend"
           />
-        </Aside>
+        </MakerAside>
       </template>
 
       <Viewer
@@ -57,7 +57,7 @@
         @layout-updated="handleViewerUpdated"
         @layout-ready="handleViewerReady"
       />
-    </Main>
+    </MakerMain>
   </div>
 </template>
 
@@ -67,8 +67,8 @@ import { TextEditable } from '../../lib/vue/components';
 import Viewer from './Viewer.vue';
 import HeaderForm from './components/HeaderForm.vue';
 import SmallCard from './components/SmallCard.vue';
-import Aside from './layouts/Aside.vue';
-import Main from './layouts/Main.vue';
+import MakerAside from './layouts/Aside.vue';
+import MakerMain from './layouts/Main.vue';
 import { FactoryMixin } from './lib/factories';
 import { RequiredFields, Widgets } from './lib/widgets';
 
@@ -78,12 +78,12 @@ const seed = () =>
     .substring(7);
 
 export default {
-  name: "Maker",
+  name: "DashboardMaker",
   components: {
     Viewer,
     HeaderForm,
-    Main,
-    Aside,
+    MakerMain,
+    MakerAside,
     SmallCard,
     TextEditable
   },

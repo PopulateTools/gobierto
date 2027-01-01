@@ -16,7 +16,7 @@
 import { Datepicker } from '../../../../lib/shared';
 
 export default {
-  name: "Calendar",
+  name: "CalendarInput",
   props: {
     savedStartDate: {
       type: Date,

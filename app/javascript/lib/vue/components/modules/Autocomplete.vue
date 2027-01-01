@@ -53,7 +53,7 @@
 
 <script>
 export default {
-  name: "Autocomplete",
+  name: "AutocompleteInput",
   props: {
     label: {
       type: String,

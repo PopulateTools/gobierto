@@ -3,7 +3,7 @@
     <router-link
       v-if="buttons.length"
       v-slot="{ navigate }"
-      :to="{ name: routes.PLAN, params: { ...$route.params } }"
+      :to="{ name: routes.PLAN, params: planParams($route) }"
       custom
     >
       <button
@@ -18,7 +18,7 @@
       v-for="{ id, name } in buttons"
       :key="id"
       v-slot="{ navigate }"
-      :to="{ name: routes.TABLE, params: { ...$route.params, id } }"
+      :to="{ name: routes.TABLE, params: { ...planParams($route), id } }"
       custom
     >
       <button
@@ -34,6 +34,7 @@
 
 <script>
 import { translate } from '../../../lib/vue/filters';
+import { planParams } from '../lib/plan-params';
 import { routes } from '../lib/router';
 import { PlansStore } from '../lib/store';
 
@@ -78,6 +79,7 @@ export default {
     }, [])
   },
   methods: {
+    planParams,
     translate
   }
 }

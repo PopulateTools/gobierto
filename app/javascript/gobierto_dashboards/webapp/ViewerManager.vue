@@ -6,8 +6,8 @@
         <div class="dashboards-viewer__card-grid">
           <ListCard
             v-for="{ id: uid, attributes } in dashboards"
-            :key="uid"
             v-bind="attributes"
+            :key="uid"
             @click="handleClick(uid)"
           />
         </div>

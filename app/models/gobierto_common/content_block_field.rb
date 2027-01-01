@@ -6,7 +6,7 @@ module GobiertoCommon
 
     before_create :set_name, :set_position
 
-    serialize :label, type: Hash
+    serialize :label, type: Hash, coder: YAML
 
     scope :sorted, -> { order(position: :asc) }
 

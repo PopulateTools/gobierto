@@ -50,8 +50,8 @@ module I18n
 
         self.table_name = 'translations'
 
-        serialize :value
-        serialize :interpolations, type: Array
+        serialize :value, coder: YAML
+        serialize :interpolations, type: Array, coder: YAML
 
         class << self
           def locale(locale)

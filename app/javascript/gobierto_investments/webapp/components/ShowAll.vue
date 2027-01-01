@@ -19,6 +19,7 @@ export default {
       default: false
     }
   },
+  emits: ["show-all"],
   data() {
     return {
       labelShowAll: "",

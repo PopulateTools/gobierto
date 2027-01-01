@@ -230,6 +230,7 @@ export default {
       default: false
     }
   },
+  emits: ['save', 'key-down-input', 'is-private-checked', 'handler-fork', 'enabled-input', 'show-toggle-config', 'handler-revert-viz'],
   data() {
     return {
       isPrivate: false,

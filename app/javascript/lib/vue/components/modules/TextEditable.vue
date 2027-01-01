@@ -29,6 +29,7 @@ export default {
       default: false
     }
   },
+  emits: ["input"],
   methods: {
     handleEnterKey() {
       document.activeElement.blur()

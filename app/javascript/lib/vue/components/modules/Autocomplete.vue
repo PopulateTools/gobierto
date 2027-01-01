@@ -76,6 +76,7 @@ export default {
       default: null
     }
   },
+  emits: ["input", "change"],
   data() {
     return {
       results: this.items,

@@ -64,6 +64,7 @@ export default {
       default: null
     },
   },
+  emits: ['current-project'],
   data() {
     return {
       value: null,

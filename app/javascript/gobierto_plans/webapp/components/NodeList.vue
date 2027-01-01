@@ -41,6 +41,7 @@ export default {
       default: 0
     }
   },
+  emits: ["toggle"],
   data() {
     return {
       isOpen: false,

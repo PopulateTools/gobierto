@@ -20,6 +20,7 @@
 <script>
 export default {
   name: 'DropdownContent',
+  emits: ['is-content-visible'],
   data() {
     return {
       isContentVisible: true

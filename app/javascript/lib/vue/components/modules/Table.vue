@@ -214,6 +214,7 @@ export default {
       default: null
     },
   },
+  emits: ["on-href-click"],
   data() {
     return {
       mapColumns: new Map(),

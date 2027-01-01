@@ -10,9 +10,11 @@
       {{ title }}
     </div>
     <div class="graph-individual__metric--container">
-      <template v-for="{ metric, value } in metrics">
+      <template
+        v-for="{ metric, value } in metrics"
+        :key="metric"
+      >
         <div
-          :key="metric"
           class="graph-individual__metric"
         >
           <div class="graph-individual__metric--title">
@@ -57,7 +59,7 @@ export default {
     }
   },
   created() {
-    const [indicator] = this.values.sort(({ date: a }, { date: b }) => new Date(a) < new Date(b)) // first position will have the most up to date item
+    const [indicator] = [...this.values].sort(({ date: a }, { date: b }) => new Date(b) - new Date(a)) // first position will have the most up to date item
 
     if (indicator) {
       this.year = date(indicator.date, { year: 'numeric' })

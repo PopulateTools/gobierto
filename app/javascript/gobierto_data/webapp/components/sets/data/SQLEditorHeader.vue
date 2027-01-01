@@ -240,7 +240,7 @@ export default {
   deactivated() {
     this.removeKeyboardListener()
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.removeKeyboardListener()
   },
   methods: {

@@ -11,7 +11,7 @@ export const SharedMixin = {
       this.updateItems(data, value)
     );
   },
-  beforeDestroy() {
+  beforeUnmount() {
     EventBus.off("refresh-summary-data");
   },
   methods: {

@@ -30,9 +30,11 @@
           v-if="currentDatasetSlug === slug"
           class="gobierto-data-sidebar-datasets-container-columns"
         >
-          <template v-for="(type, column) in activeDatasetVisibleColumns">
+          <template
+            v-for="(type, column) in activeDatasetVisibleColumns"
+            :key="`${column}-${type}`"
+          >
             <div
-              :key="`${column}-${type}`"
               class="gobierto-data-sidebar-datasets-links-columns"
               :title="`${type}`"
             >

@@ -242,7 +242,7 @@ export default {
   mounted() {
     this.currentConfigChart = this.$refs.viewer.getConfig()
   },
-  beforeDestroy() {
+  beforeUnmount() {
     //Hide the string, and the buttons return to their initial state.
     EventBus.emit("isVizModified", false);
     EventBus.emit("showSavedVizString", false);

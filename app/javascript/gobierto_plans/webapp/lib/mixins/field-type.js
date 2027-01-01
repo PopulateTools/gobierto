@@ -47,16 +47,15 @@ export const FieldTypeMixin = {
     },
   },
   created() {
+    const { field_type, options } = this.attributes;
+    // options is null in the fields without configuration
     const {
-      field_type,
-      options: {
-        configuration: {
-          plugin_type,
-          plugin_configuration: { category_term_decorator, columns = [] } = {},
-          unit_type
-        } = {}
+      configuration: {
+        plugin_type,
+        plugin_configuration: { category_term_decorator, columns = [] } = {},
+        unit_type
       } = {}
-    } = this.attributes;
+    } = options || {};
     this.fieldType = field_type;
     this.pluginTypeName = plugin_type;
     this.tableColumns = columns;

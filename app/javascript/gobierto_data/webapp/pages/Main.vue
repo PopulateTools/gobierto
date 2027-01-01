@@ -27,13 +27,19 @@
       squares-rows="3"
       squares="1"
     />
-    <keep-alive v-else>
-      <router-view
-        :key="$route.params.id"
-        :datasets="parsedSubsetItems"
-        :page-title="pageTitle"
-      />
-    </keep-alive>
+    <router-view
+      v-else
+      v-slot="{ Component, route }"
+    >
+      <keep-alive>
+        <component
+          :is="Component"
+          :key="route.params.id"
+          :datasets="parsedSubsetItems"
+          :page-title="pageTitle"
+        />
+      </keep-alive>
+    </router-view>
   </Layout>
 </template>
 
@@ -57,7 +63,7 @@ const fields = [
 ];
 
 export default {
-  name: "Main",
+  name: "DataMain",
   components: {
     Layout,
     Sidebar,

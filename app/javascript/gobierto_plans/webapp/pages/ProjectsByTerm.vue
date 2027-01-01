@@ -13,10 +13,12 @@
         <ul class="planification-table">
           <li class="planification-table__li">
             <div class="planification-table__li--content">
-              <template v-for="[id, { name, visibility }] in selectedColumns">
+              <template
+                v-for="[id, { name, visibility }] in selectedColumns"
+                :key="id"
+              >
                 <div
                   v-if="visibility"
-                  :key="id"
                   class="planification-table__th"
                   @click="handleTableHeaderClick(id)"
                 >

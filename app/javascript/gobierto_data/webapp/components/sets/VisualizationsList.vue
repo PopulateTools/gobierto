@@ -16,9 +16,11 @@
           </template>
           <template v-else>
             <template v-if="privateVisualizations.length">
-              <template v-for="{ config, items, name, privacy_status, id, user_id } in privateVisualizations">
+              <template
+                v-for="{ config, items, name, privacy_status, id, user_id } in privateVisualizations"
+                :key="id"
+              >
                 <div
-                  :key="id"
                   class="gobierto-data-visualization--container"
                 >
                   <router-link
@@ -86,8 +88,11 @@
       </template>
       <div class="gobierto-data-visualization--grid">
         <template v-if="publicVisualizations.length">
-          <template v-for="{ config, items, name, id, user_id } in publicVisualizations">
-            <div :key="id">
+          <template
+            v-for="{ config, items, name, id, user_id } in publicVisualizations"
+            :key="id"
+          >
+            <div>
               <router-link
                 v-slot="{ href, navigate }"
                 :to="`/datos/${$route.params.id}/v/${id}`"

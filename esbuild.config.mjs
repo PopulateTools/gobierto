@@ -1,7 +1,6 @@
 import * as esbuild from "esbuild"
 import { sassPlugin } from "esbuild-sass-plugin"
-import vue from "esbuild-vue"
-import alias from "esbuild-plugin-alias"
+import vue from "unplugin-vue/esbuild"
 import env from "@intrnl/esbuild-plugin-env"
 import fs from "fs"
 import path from "path"
@@ -39,15 +38,25 @@ fs.readdir(pathEntryPoints, async (_, files) => {
       ".svg": "file",
       ".ttf": "file",
     },
+    alias: {
+      // Vue 3 with the behavior of Vue 2, which warns about what has to change
+      // https://v3-migration.vuejs.org/migration-build.html
+      vue: "@vue/compat/dist/vue.esm-bundler.js",
+    },
     define: {
       global: "window",
+      __VUE_OPTIONS_API__: "true",
+      __VUE_PROD_DEVTOOLS__: "false",
+      __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: "false",
     },
     plugins: [
-      vue(),
-      alias({
-        // enforces Vue package to use the compiler-included build version
-        // https://v2.vuejs.org/v2/guide/installation.html#Runtime-Compiler-vs-Runtime-only
-        vue: path.resolve(process.cwd(), "node_modules/vue/dist/vue.esm.js"),
+      vue({
+        // Keep the spaces between tags, because the design counts on them
+        template: { compilerOptions: {
+          whitespace: "preserve",
+          isCustomElement: tag => tag === "perspective-viewer",
+          compatConfig: { MODE: 2 }
+        } }
       }),
       env({
         // Only inject environment variables from dotenv files

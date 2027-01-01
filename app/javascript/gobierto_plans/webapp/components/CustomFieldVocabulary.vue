@@ -7,10 +7,10 @@
   <div v-else>
     <template
       v-for="{ id, name, group, term, hasLink } in vocabularies"
+      :key="id"
     >
       <router-link
         v-if="hasLink"
-        :key="id"
         :to="{ name: routes.TERM, params: { ...params, id: group, term } }"
         class="project-description__link"
         :data-vocabulary-term-slug="term"
@@ -19,7 +19,6 @@
       </router-link>
       <div
         v-else
-        :key="`vocab-${id}`"
         :data-vocabulary-term-slug="term"
       >
         {{ name }}

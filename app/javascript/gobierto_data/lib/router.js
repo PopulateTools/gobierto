@@ -1,7 +1,4 @@
-import Vue from 'vue';
-import VueRouter from 'vue-router';
-
-Vue.use(VueRouter);
+import { createRouter, createWebHistory } from 'vue-router';
 
 // ESBuild does not work properly with dynamic components
 import Main from '../webapp/pages/Main.vue';
@@ -24,8 +21,8 @@ export const ROUTE_NAMES = {
 }
 
 // https://router.vuejs.org/guide/essentials/nested-routes.html
-export const router = new VueRouter({
-  mode: 'history',
+export const router = createRouter({
+  history: createWebHistory(),
   routes: [
     {
       path: '/datos/v/visualizaciones',
@@ -47,8 +44,8 @@ export const router = new VueRouter({
           component: Dataset,
           name: ROUTE_NAMES.Dataset,
           // send props as a function, default to tab[0], otherwise take the index
-          props: ({ params: { tab = tabs[0] } }) => ({
-            activeDatasetTab: tabs.indexOf(tab)
+          props: ({ params: { tab } }) => ({
+            activeDatasetTab: tabs.indexOf(tab || tabs[0])
           })
         },
         {

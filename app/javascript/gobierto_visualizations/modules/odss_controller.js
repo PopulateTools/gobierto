@@ -1,13 +1,10 @@
-import Vue from 'vue';
-import VueRouter from 'vue-router';
+import { createApp } from 'vue';
+import { createRouter, createWebHistory } from 'vue-router';
 import { EventBus } from '../webapp/lib/mixins/event_bus';
 import { getRemoteData, toNumber } from '../webapp/lib/utils';
 
 // ESBuild does not work properly with dynamic components
 import Home from '../webapp/containers/odss/Home.vue';
-
-Vue.use(VueRouter);
-Vue.config.productionTip = false;
 
 export class OdssController {
   constructor(options) {
@@ -28,8 +25,8 @@ export class OdssController {
         getRemoteData(options.odssOdssBudgets)
       ]).then(rawData => {
         this.setGlobalVariables(rawData);
-        const router = new VueRouter({
-          mode: "history",
+        const router = createRouter({
+          history: createWebHistory(),
           routes: [{
             path: "/visualizaciones/ods",
             name: "Home",
@@ -48,13 +45,9 @@ export class OdssController {
 
         const data = Object.assign(options, this.data)
 
-        this.vueApp = new Vue({
-          router,
-          // data,
-          provide: {
-            data
-          }
-        }).$mount(entryPoint);
+        this.vueApp = createApp({ provide: { data } })
+          .use(router)
+          .mount(entryPoint);
       });
     }
   }

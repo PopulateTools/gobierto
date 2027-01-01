@@ -82,12 +82,6 @@
     </div>
   </div>
 </template>
-<style>
-.percentage {
-  font-size: 16px;
-  color: #AAA;
-}
-</style>
 <script>
 import { TreeMap } from 'gobierto-vizzs';
 import { money } from '../../../../lib/vue/filters';
@@ -340,8 +334,8 @@ export default {
       // Iterate from 1 to 17 to get all ODS image URLs
       for (let i = 0; i <= 17; i++) {
         const key = `odsImage-${i}`;
-        if (this.$root.$options.provide.data[key]) {
-          odsImages[i] = this.$root.$options.provide.data[key];
+        if (this.data[key]) {
+          odsImages[i] = this.data[key];
         }
       }
 

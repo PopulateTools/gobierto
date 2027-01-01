@@ -1,5 +1,5 @@
-import Vue from 'vue';
-import VueRouter from 'vue-router';
+import { createApp } from 'vue';
+import { createRouter, createWebHistory } from 'vue-router';
 
 // ESBuild does not work properly with dynamic components
 import Home from '../webapp/containers/home/Home.vue';
@@ -9,9 +9,6 @@ import MapTour from '../webapp/components/MapTour.vue';
 // const Project = () => import('../webapp/containers/project/Project.vue');
 // const MapTour = () => import('../webapp/components/MapTour.vue');
 
-Vue.use(VueRouter);
-Vue.config.productionTip = false;
-
 export class InvestmentsController {
   constructor(options) {
     const selector = "investments-app";
@@ -20,17 +17,19 @@ export class InvestmentsController {
     const entryPoint = document.getElementById(selector);
     if (entryPoint) {
       const htmlRouterBlock = `
-        <transition name="fade" mode="out-in">
-          <keep-alive>
-            <router-view :key="$route.path"></router-view>
-          </keep-alive>
-        </transition>
+        <router-view v-slot="{ Component, route }">
+          <transition name="fade" mode="out-in">
+            <keep-alive>
+              <component :is="Component" :key="route.path"></component>
+            </keep-alive>
+          </transition>
+        </router-view>
       `;
 
       entryPoint.innerHTML = htmlRouterBlock;
 
-      const router = new VueRouter({
-        mode: "history",
+      const router = createRouter({
+        history: createWebHistory(),
         routes: [
           { path: "/inversiones", name: "home", component: Home },
           { path: "/inversiones/proyectos/:id", name: "project", component: Project },
@@ -43,32 +42,14 @@ export class InvestmentsController {
       });
 
       const baseTitle = document.title;
-      router.afterEach(to => {
-        // Wait 2 ticks
-        Vue.nextTick(() =>
-          Vue.nextTick(() => {
-            let title = baseTitle;
-            if (to.name === "project") {
-              const { item: { title: projectTitle } = {} } = to.params;
-
-              if (projectTitle) {
-                const titleI18n = projectTitle
-                  ? `${projectTitle} · `
-                  : "";
-
-                title = `${titleI18n}${baseTitle}`;
-              }
-            }
-
-            document.title = title;
-          })
-        );
+      // Project.vue adds the name of the project
+      router.afterEach(() => {
+        document.title = baseTitle;
       });
 
-      new Vue({
-        router,
-        data: options,
-      }).$mount(entryPoint);
+      createApp({ data: () => ({ ...options, baseTitle }) })
+        .use(router)
+        .mount(entryPoint);
     }
   }
 }

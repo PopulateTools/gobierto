@@ -94,18 +94,19 @@
     </template>
 
     <!-- only show if label name is set OR the prompt is visible -->
-    <template v-if="isQueryOrVizModified">
-      <transition
-        name="fade"
-        mode="out-in"
+    <transition
+      name="fade"
+      mode="out-in"
+    >
+      <div
+        v-if="isQueryOrVizModified"
+        class="gobierto-data-sql-editor-modified-label-container"
       >
-        <div class="gobierto-data-sql-editor-modified-label-container">
-          <span class="gobierto-data-sql-editor-modified-label">
-            {{ labelModified }}
-          </span>
-        </div>
-      </transition>
-    </template>
+        <span class="gobierto-data-sql-editor-modified-label">
+          {{ labelModified }}
+        </span>
+      </div>
+    </transition>
     <transition
       name="fade"
       mode="out-in"

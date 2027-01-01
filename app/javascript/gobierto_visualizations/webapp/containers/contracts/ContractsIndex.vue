@@ -52,7 +52,7 @@ export default {
     this.columns = getContractsColumns();
     this.showColumns = ['assignee', 'title', 'gobierto_start_date', 'final_amount_no_taxes']
   },
-  beforeDestroy(){
+  beforeUnmount(){
     EventBus.off('refresh-summary-data');
   },
   methods: {

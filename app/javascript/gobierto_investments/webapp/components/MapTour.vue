@@ -111,7 +111,7 @@ export default {
 
     this.cardsOnScreen();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearTimeout(this.activeTour);
     this.map.remove();
   },

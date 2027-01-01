@@ -3,9 +3,11 @@
     class="level_0"
     :class="{ 'is-active': active, 'is-mobile-open': openMenu }"
   >
-    <template v-for="(model, index) in json">
+    <template
+      v-for="(model, index) in json"
+      :key="model.id"
+    >
       <NodeRoot
-        :key="model.id"
         :classes="[
           'category',
           { 'is-root-open': rootid === index }

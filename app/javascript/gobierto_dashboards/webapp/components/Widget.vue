@@ -24,12 +24,12 @@
 </template>
 
 <script>
-import { GridItem } from 'vue-grid-layout';
+import { GridItem } from 'grid-layout-plus';
 import WidgetEditable from './WidgetEditable.vue';
 import { clickoutside } from '../../../lib/vue/directives'
 
 export default {
-  name: "Widget",
+  name: "DashboardWidget",
   components: {
     GridItem,
     WidgetEditable

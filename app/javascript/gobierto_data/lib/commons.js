@@ -6,30 +6,28 @@ export const baseUrl = `${location.origin}/api/v1/data`
 export const closableMixin = {
   directives: {
     closable : {
-      bind (el, binding, vnode) {
-        const handleOutsideClick = (e) => {
+      beforeMount (el, { instance, value: { handler, exclude } }) {
+        el.handleOutsideClick = (e) => {
           e.stopPropagation()
-          const { handler, exclude } = binding.value
           let clickedOnExcludedEl = false
           exclude.forEach(refName => {
             if (!clickedOnExcludedEl ) {
-              const excludedEl = vnode.context.$refs[refName]
+              const excludedEl = instance.$refs[refName]
               if (excludedEl !== undefined) {
                 clickedOnExcludedEl = excludedEl.contains(e.target)
               }
             }
           })
           if (!el.contains(e.target) && !clickedOnExcludedEl) {
-            vnode.context[handler]()
+            instance[handler]()
           }
         }
-        document.addEventListener('click', handleOutsideClick)
-        document.addEventListener('touchstart', handleOutsideClick)
+        document.addEventListener('click', el.handleOutsideClick)
+        document.addEventListener('touchstart', el.handleOutsideClick)
       },
-      unbind () {
-        let handleOutsideClick
-        document.removeEventListener('click', handleOutsideClick)
-        document.removeEventListener('touchstart', handleOutsideClick)
+      unmounted (el) {
+        document.removeEventListener('click', el.handleOutsideClick)
+        document.removeEventListener('touchstart', el.handleOutsideClick)
       }
     }
   }

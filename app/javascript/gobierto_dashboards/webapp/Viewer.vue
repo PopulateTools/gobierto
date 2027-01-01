@@ -29,13 +29,13 @@
 </template>
 
 <script>
-import { GridLayout } from 'vue-grid-layout';
+import { GridLayout } from 'grid-layout-plus';
 import { Widgets } from './lib/widgets';
 import { FactoryMixin } from './lib/factories';
 import Widget from './components/Widget.vue';
 
 export default {
-  name: "Viewer",
+  name: "DashboardViewer",
   components: {
     GridLayout,
     Widget

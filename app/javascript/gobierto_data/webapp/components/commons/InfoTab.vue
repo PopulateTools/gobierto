@@ -74,7 +74,7 @@
           :to="`/datos/${$route.params.id}/${tabs[1]}`"
           class="gobierto-data-btn-preview"
         >
-          <Button
+          <IconButton
             :text="labelPreview"
             icon="table"
             icon-color="rgba(var(--color-base-string), .5)"
@@ -90,7 +90,7 @@
 import { formatNumbers } from '../../../../lib/shared';
 import { date } from '../../../../lib/vue/filters';
 import { tabs } from '../../../lib/router';
-import Button from '../commons/Button.vue';
+import IconButton from '../commons/Button.vue';
 import DownloadButton from '../commons/DownloadButton.vue';
 import DownloadLink from '../commons/DownloadLink.vue';
 import InfoBlockText from '../commons/InfoBlockText.vue';
@@ -104,7 +104,7 @@ export default {
     InfoBlockText,
     DownloadButton,
     DownloadLink,
-    Button
+    IconButton
   },
   filters: {
     convertDate(valueDate) {

@@ -163,7 +163,7 @@ import SortIcon from './SortIcon.vue'
 const collator = new Intl.Collator(I18n.locale)
 
 export default {
-  name: 'Table',
+  name: 'SortableTable',
   components: {
     SortIcon,
     TableColumnsSelector,

@@ -61,7 +61,7 @@ import { VisBubble } from '../../../../lib/visualizations';
 import { VueFiltersMixin } from '../../../../lib/vue/filters';
 
 export default {
-  name: 'Distribution',
+  name: 'CostsDistribution',
   mixins: [VueFiltersMixin],
   props: {
     data: {

@@ -3,7 +3,7 @@
     class="gobierto-visualizations-table"
     :class="{'gobierto-visualizations-table--subheader': blueHeader }"
   >
-    <template v-for="{ nomact, codiact, costdirecte, costindirecte, costtotal, total, index, costperhabit, ingressos, actintermitja, agrupacio, ordreagrup, totalPerHabitant, any_ } in items">
+    <template v-for="{ nomact, codiact, costdirecte, costindirecte, costtotal, total, costperhabit, ingressos, actintermitja, agrupacio, ordreagrup, totalPerHabitant, any_ } in items">
       <tr
         :key="nomact"
         class="gobierto-visualizations-tablerow--header"
@@ -95,7 +95,7 @@
           class="gobierto-visualizations-table--secondlevel gobierto-visualizations-table--secondlevel-nested"
         >
           <tr
-            v-for="{ nomact, codiact, costdirecte, costindirecte, costtotal, total, index, costperhabit, ingressos, coverage, agrupacio, ordreagrup, any_ } in subItems"
+            v-for="{ nomact, codiact, costdirecte, costindirecte, costtotal, costperhabit, ingressos, agrupacio, ordreagrup, any_ } in subItems"
             :key="codiact"
             class="gobierto-visualizations-tablerow--header"
           >

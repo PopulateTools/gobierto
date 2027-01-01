@@ -24,7 +24,7 @@
 import { VueFiltersMixin } from '../../../../lib/vue/filters'
 
 export default {
-  name: "Table",
+  name: "DebtsTable",
   mixins: [VueFiltersMixin],
   props: {
     data: {

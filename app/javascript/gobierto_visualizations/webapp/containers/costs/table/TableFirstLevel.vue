@@ -4,7 +4,7 @@
     <table class="gobierto-visualizations-table gobierto-visualizations-table-first-level">
       <tbody>
         <tr
-          v-for="{ agrupacio, costdirecte, costindirecte, costtotal, costperhabit, ingressos, coverage, ordreagrup, totalPerHabitant, any_ } in itemsFilter"
+          v-for="{ agrupacio, costdirecte, costindirecte, costtotal, ingressos, coverage, ordreagrup, totalPerHabitant, any_ } in itemsFilter"
           :key="agrupacio"
           class="gobierto-visualizations-tablerow--header"
         >

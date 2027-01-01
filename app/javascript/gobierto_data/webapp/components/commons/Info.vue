@@ -40,7 +40,7 @@ import InfoBlockText from '../commons/InfoBlockText.vue';
 const marked = require('marked');
 
 export default {
-  name: "Info",
+  name: "DatasetInfo",
   components: {
     InfoBlockText,
   },

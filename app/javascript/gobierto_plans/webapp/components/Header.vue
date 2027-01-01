@@ -15,7 +15,7 @@
 import { percent } from '../../../lib/vue/filters'
 
 export default {
-  name: "Header",
+  name: "PlanHeader",
   filters: {
     percent
   },

@@ -22,7 +22,7 @@ import { routes } from '../lib/router';
 import { PlansStore } from '../lib/store';
 
 export default {
-  name: "Breadcrumb",
+  name: "PlanBreadcrumb",
   filters: {
     translate
   },

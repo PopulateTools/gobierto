@@ -57,7 +57,7 @@ import { ActiveNodeMixin } from '../lib/mixins/active-node';
 import { PlansStore } from '../lib/store';
 
 export default {
-  name: "Categories",
+  name: "PlanCategories",
   filters: {
     translate
   },

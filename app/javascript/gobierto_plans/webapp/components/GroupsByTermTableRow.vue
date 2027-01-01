@@ -48,7 +48,7 @@ export default {
     },
     term: {
       type: Object,
-      default: () => []
+      default: () => ({})
     },
   },
   data() {

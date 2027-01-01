@@ -35,10 +35,10 @@
             {{ getVocabularyValue(column.id, v[column.id]) }}
           </div>
           <div v-else-if="column.type === 'date' || column.filter === 'date'">
-            {{ v[column.id] | date }}
+            {{ date(v[column.id]) }}
           </div>
           <div v-else-if="column.type === 'money' || column.filter === 'money'">
-            {{ v[column.id] | money }}
+            {{ money(v[column.id]) }}
           </div>
           <div v-else>
             {{ v[column.id] }}

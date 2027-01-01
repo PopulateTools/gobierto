@@ -93,14 +93,10 @@ import ProjectsByTermTableRow from '../components/ProjectsByTermTableRow.vue';
 import TableBreadcrumb from '../components/TableBreadcrumb.vue';
 import TableColumnsSelector from '../components/TableColumnsSelector.vue';
 import TableCellTemplates from '../components/TableCellTemplates.vue';
-import { percent } from '../../../lib/vue/filters'
 import { clickoutside } from '../../../lib/vue/directives'
 
 export default {
   name: "ProjectsByTerm",
-  filters: {
-    percent
-  },
   components: {
     NumberLabel,
     SortIcon,

@@ -58,7 +58,7 @@ class GobiertoVisualizations::VisualizationsSubsidiesTest < ActionDispatch::Inte
       visit @summary_path
 
       ## Active tab is Summary
-      assert find(".visualizations-home-nav--tab.is-active").text, 'RESUMEN'
+      assert has_css?(".visualizations-home-nav--tab.is-active", text: /Resumen/i)
 
       # Box
       metrics_box = find(".metric_box", match: :first)
@@ -113,7 +113,7 @@ class GobiertoVisualizations::VisualizationsSubsidiesTest < ActionDispatch::Inte
       assert page.has_content?('DATE')
 
       # Active tab is Subsidies
-      assert find(".visualizations-home-nav--tab.is-active").text, 'SUBSIDIES'
+      assert has_css?(".visualizations-home-nav--tab.is-active", text: /Subsidies/i)
       first_subsidy = find(".gobierto-table__tr", match: :first)
 
       # Beneficiary
@@ -130,7 +130,7 @@ class GobiertoVisualizations::VisualizationsSubsidiesTest < ActionDispatch::Inte
       first_subsidy.find(".gobierto-table__td", match: :first).find("a.gobierto-table__a").click
 
       # Active tab is still Subsidies
-      assert find(".visualizations-home-nav--tab.is-active").text, 'SUBSIDIES'
+      assert has_css?(".visualizations-home-nav--tab.is-active", text: /Subsidies/i)
 
       # Url is updated
       assert_equal current_path, "/visualizaciones/subvenciones/subvenciones/2016120195008"

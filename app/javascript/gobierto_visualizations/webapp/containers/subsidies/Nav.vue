@@ -68,7 +68,7 @@ export default {
       this.$emit("active-tab", index);
       if (scrollTo) this.scrollBehavior();
     },
-    tabIndexFromRouteName(name=this.$router.currentRoute.name){
+    tabIndexFromRouteName(name=this.$route.name){
       return this.$options.routesToNavBarMapping[name];
     },
     scrollBehavior() {

@@ -2,9 +2,6 @@
 .card_container {
   position: relative;
   perspective: 1000px;
-  perspective: 1000px;
-  perspective: 1000px;
-  perspective: 1000px;
   min-height: 180px;
   border-radius: 8px;
 
@@ -16,9 +13,6 @@
   .indicator_widget {
     transition: 0.6s;
     transform-style: preserve-3d;
-    transform-style: preserve-3d;
-    transform-style: preserve-3d;
-    transform-style: preserve-3d;
     position: relative;
   }
 
@@ -28,9 +22,6 @@
     background: #f0f9f9;
     width: 100%;
     height: auto;
-    backface-visibility: hidden;
-    backface-visibility: hidden;
-    backface-visibility: hidden;
     backface-visibility: hidden;
     position: absolute;
     top: 0;
@@ -236,7 +227,8 @@
   .widget_meta {
     padding: 1rem;
 
-    .fas {
+    .fas,
+    .far {
       font-size: 70%;
       color: #9c9c9c;
     }
@@ -281,9 +273,6 @@
   &.hover {
     .indicator_widget {
       transform: rotateY(180deg);
-      transform: rotateY(180deg);
-      transform: rotateY(180deg);
-      transform: rotateY(180deg);
     }
 
     .front,
@@ -295,15 +284,9 @@
   .front {
     z-index: 2;
     transform: rotateY(0deg);
-    transform: rotateY(0deg);
-    transform: rotateY(0deg);
-    transform: rotateY(0deg);
   }
 
   .back {
-    transform: rotateY(180deg);
-    transform: rotateY(180deg);
-    transform: rotateY(180deg);
     transform: rotateY(180deg);
   }
 

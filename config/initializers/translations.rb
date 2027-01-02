@@ -8,15 +8,12 @@ I18n::Backend::Gobierto.configure do |config|
   config.cleanup_with_destroy = true # defaults to false
 end
 
-module I18n
-  module JS
-    def self.translations
-      ::I18n::Backend::Simple.new.instance_eval do
-        init_translations unless initialized?
-        Private::HashWithSymbolKeys.new(translations)
-                                   .slice(*::I18n.available_locales)
-                                   .to_h
-      end
+module I18nJS
+  # The JavaScript code only uses the translations of the files, not those of the database
+  def self.translations
+    ::I18n::Backend::Simple.new.instance_eval do
+      init_translations unless initialized?
+      translations.slice(*::I18n.available_locales)
     end
   end
 end

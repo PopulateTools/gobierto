@@ -2073,10 +2073,10 @@ jqtree@^1.4.5:
   resolved "https://registry.yarnpkg.com/jqtree/-/jqtree-1.9.1.tgz#2e2efa6ae4212a16fdd2a28b9e91a9d3c16a0fb8"
   integrity sha512-0/NgiFd+227YHDgfXRnh50pYRc/8OLlJ9BDdwk4eJ/R11UA/6aEsWbGmBPwAHjG5pQPuNs2P21WNAX492U2dOw==
 
-"jquery@>=2.0.0 <4.0.0", jquery@^3.8.0:
-  version "3.8.0"
-  resolved "https://registry.yarnpkg.com/jquery/-/jquery-3.8.0.tgz#3bf83324052cc9e7148718e9d6ea3cde1b2b9f5a"
-  integrity sha512-AOYt0viqPysMUTq45O8gF9DuOnBT3Il/8WtM/TT8z/2QeGsZ70ImwSJtNFxznn2R71v8yIgaEunOGo82OY/f0g==
+"jquery@>=2.0.0 <4.0.0", jquery@^4:
+  version "4.1.0"
+  resolved "https://registry.yarnpkg.com/jquery/-/jquery-4.1.0.tgz#b15839cd1ea0e555ee3dce856dd9568e1b81f504"
+  integrity sha512-tnN2N83S+xD3yhmdBP4nnJ1XOO0Fl586rG23FA5h/JAe8XN3W9a1zGwDMltBptn+UpcqEKicnO61+jQ0EiF2fw==
 
 js-yaml@^5.4.1:
   version "5.7.0"

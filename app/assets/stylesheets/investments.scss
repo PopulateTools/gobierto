@@ -623,7 +623,6 @@
       $opacity: list.nth($ranges-opacity, $i);
 
       &--item:nth-child(#{$i}) &--heading {
-        // stylelint-disable-next-line color-function-notation -- --color-base-string is a list with commas, which the modern notation does not accept
         background-color: rgba(var(--color-base-string), $opacity);
 
         &::before {
@@ -631,7 +630,6 @@
         }
 
         &::after {
-          // stylelint-disable-next-line color-function-notation -- --color-base-string is a list with commas, which the modern notation does not accept
           border-left-color: rgba(var(--color-base-string), $opacity);
         }
       }
@@ -784,7 +782,6 @@
     border-radius: 100%;
     width: 64px;
     height: 64px;
-    // stylelint-disable-next-line color-function-notation -- --color-base-string is a list with commas, which the modern notation does not accept
     background-color: rgba(var(--color-base-string), 0.25);
 
     @include screen(768) {

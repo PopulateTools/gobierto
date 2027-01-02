@@ -178,8 +178,6 @@ GEM
       rexml
     crass (1.0.10)
     csv (3.4.0)
-    dalli (3.2.17)
-      logger
     date (3.7.1)
     declarative (0.0.20)
     declarative-option (0.1.0)
@@ -684,7 +682,6 @@ DEPENDENCIES
   charlock_holmes
   cookies_eu
   csv
-  dalli
   exchanger
   foreman
   geocoder (>= 1.8.2)

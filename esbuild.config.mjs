@@ -39,7 +39,9 @@ fs.readdir(pathEntryPoints, async (_, files) => {
       ".ttf": "file",
     },
     alias: {
-      vue: "./app/javascript/lib/vue/compat.js",
+      // The receipt, the indicators and the attachments have their templates in
+      // the views, so they need the build that includes the compiler
+      vue: "vue/dist/vue.esm-bundler.js",
     },
     define: {
       global: "window",
@@ -52,8 +54,7 @@ fs.readdir(pathEntryPoints, async (_, files) => {
         // Keep the spaces between tags, because the design counts on them
         template: { compilerOptions: {
           whitespace: "preserve",
-          isCustomElement: tag => tag === "perspective-viewer",
-          compatConfig: { MODE: 2 }
+          isCustomElement: tag => tag === "perspective-viewer"
         } }
       }),
       env({

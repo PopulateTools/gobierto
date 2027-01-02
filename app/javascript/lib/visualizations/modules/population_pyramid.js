@@ -120,8 +120,8 @@ export class VisPopulationPyramid {
     // Ensure data to null to force http request
     this.data = null;
 
-    let population = ""
-    let unemployed = ""
+    let population
+    let unemployed
 
     switch (filter) {
       case 0:

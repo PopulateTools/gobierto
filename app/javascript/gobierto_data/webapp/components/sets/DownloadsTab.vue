@@ -40,7 +40,6 @@ export default {
     },
     resourcesList: {
       type: Array,
-      required: true,
       default: () => []
     }
   },

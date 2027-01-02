@@ -190,7 +190,7 @@ export default {
       this.editor.setCursor(pos);
     },
     suggest(searchString) {
-      let token = searchString;
+      let token;
       if (searchString.startsWith(".")) token = searchString.substring(1);
       else token = searchString.toLowerCase();
       let resu = [];

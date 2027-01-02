@@ -78,6 +78,7 @@ import { EventBus } from '../../../lib/event_bus';
 
 export default {
   name: "VisualizationsItem",
+  inheritAttrs: false,
   components: {
     Visualizations,
     SavingDialog,

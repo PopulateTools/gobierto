@@ -63,6 +63,7 @@ import DashboardButton from './Button.vue';
 
 export default {
   name: "WidgetIndicator",
+  inheritAttrs: false,
   components: {
     DashboardButton,
     Autocomplete

@@ -36,9 +36,11 @@ module GobiertoAdmin
 
             click_button "Save"
             assert has_button?("Save", disabled: true)
-          end
 
-          assert_equal widgets + 1, saved_widgets(widgets + 1)
+            # Out of this block the site is no longer stubbed, and a request in
+            # progress would get a 403
+            assert_equal widgets + 1, saved_widgets(widgets + 1)
+          end
         end
 
         private

@@ -33,7 +33,6 @@
           :is-user-logged="isUserLogged"
           :enabled-viz-saved-button="enabledVizSavedButton"
           :show-private-public-icon-viz="showPrivatePublicIconViz"
-          :registration-disabled="registrationDisabled"
           @save="convertVizHandler"
           @key-down-input="updateVizNameHandler"
           @is-private-checked="isPrivateChecked"

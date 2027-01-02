@@ -39,9 +39,7 @@ fs.readdir(pathEntryPoints, async (_, files) => {
       ".ttf": "file",
     },
     alias: {
-      // Vue 3 with the behavior of Vue 2, which warns about what has to change
-      // https://v3-migration.vuejs.org/migration-build.html
-      vue: "@vue/compat/dist/vue.esm-bundler.js",
+      vue: "./app/javascript/lib/vue/compat.js",
     },
     define: {
       global: "window",

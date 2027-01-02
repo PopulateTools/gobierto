@@ -12,7 +12,10 @@
             </template>
 
             <div>
-              <transition-group name="fade">
+              <transition-group
+                name="fade"
+                tag="span"
+              >
                 <div
                   v-for="{ id, attributes: { sql, name, privacy_status }} in privateQueries"
                   :key="id"

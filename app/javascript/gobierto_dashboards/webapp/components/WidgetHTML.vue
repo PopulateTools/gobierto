@@ -16,6 +16,7 @@
 <script>
 export default {
   name: "WidgetHTML",
+  inheritAttrs: false,
   props: {
     raw: {
       type: String,

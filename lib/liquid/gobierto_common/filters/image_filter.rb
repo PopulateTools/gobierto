@@ -13,4 +13,4 @@ module Liquid
   end
 end
 
-Liquid::Template.register_filter(Liquid::GobiertoCommon::Filters::ImageFilter)
+Liquid::Environment.default.register_filter(Liquid::GobiertoCommon::Filters::ImageFilter)

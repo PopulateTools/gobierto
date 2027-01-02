@@ -123,7 +123,19 @@ module GobiertoData
         "SELECT table_to_xml('pg_user', true, true, '') FROM users",
         "SELECT set_config('search_path', 'draft', false) FROM users",
         "SELECT pg_catalog.version() FROM users",
-        "SELECT pg_catalog.pg_sleep(0) FROM users"
+        "SELECT pg_catalog.pg_sleep(0) FROM users",
+        "WITH names AS (SELECT usename FROM pg_user) SELECT usename FROM names, users",
+        "SELECT name FROM users UNION SELECT usename FROM pg_user",
+        "SELECT name FROM users, LATERAL (SELECT usename FROM pg_user) AS names",
+        "SELECT name FROM users, LATERAL pg_sleep(0)",
+        "SELECT name FROM users, ROWS FROM (pg_sleep(0), generate_series(1, 2)) AS numbers",
+        "SELECT name FROM users GROUP BY GROUPING SETS ((name), ((SELECT usename FROM pg_user LIMIT 1)))",
+        "SELECT JSON_VALUE((SELECT to_jsonb(usename) FROM pg_user LIMIT 1), '$') FROM users",
+        "SELECT name FROM users, JSON_TABLE((SELECT to_jsonb(usename) FROM pg_user LIMIT 1), '$' COLUMNS (usename text PATH '$')) AS names",
+        "SELECT name FROM users, XMLTABLE('/a' PASSING (SELECT usename::text::xml FROM pg_user LIMIT 1) COLUMNS usename text) AS names",
+        "SELECT usename INTO names FROM pg_user",
+        "COPY (SELECT usename FROM pg_user) TO STDOUT",
+        "SELECT name FROM users; SELECT usename FROM pg_user"
       ].each do |query|
         result = Connection.execute_query(site, query)
 

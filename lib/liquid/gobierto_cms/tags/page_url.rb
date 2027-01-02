@@ -27,4 +27,4 @@ module Liquid
   end
 end
 
-Liquid::Template.register_tag("page_url", Liquid::GobiertoCms::Tags::PageUrl)
+Liquid::Environment.default.register_tag("page_url", Liquid::GobiertoCms::Tags::PageUrl)

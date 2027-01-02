@@ -57,4 +57,4 @@ module Liquid
   end
 end
 
-Liquid::Template.register_tag("list_children_pages", Liquid::GobiertoCms::Tags::ListChildrenPages)
+Liquid::Environment.default.register_tag("list_children_pages", Liquid::GobiertoCms::Tags::ListChildrenPages)

@@ -4,12 +4,17 @@ ENV["RAILS_ENV"] = "test"
 ENV["DISABLE_DATABASE_ENVIRONMENT_CHECK"] = "1"
 ENV["HOST"] = "www.example.com"
 
+# Before the environment, to measure the files that it loads
+require "simplecov"
+SimpleCov.start if ENV["CI"]
+
 require File.expand_path("../../config/environment", __FILE__)
 require "rails/test_help"
 require "minitest/mock"
 require "minitest/reporters"
 require "spy/integration"
 require "webmock/minitest"
+require "support/clean_run"
 require "support/common_helpers"
 require "support/contexts"
 require "support/drivers"
@@ -30,8 +35,6 @@ require "minitest/retry"
 require "vcr"
 require "mocha/minitest"
 require "selenium/webdriver"
-require "simplecov"
-require "simplecov-cobertura"
 
 # The paths of the default locale have no prefix, so the routes have to load with
 # the default locale of the application.
@@ -39,15 +42,22 @@ Rails.application.reload_routes_unless_loaded
 I18n.default_locale = :en
 Time.zone = "Madrid"
 
-Minitest::Retry.use! if ENV["RETRY_FAILING_TEST"]
-Minitest::Retry.on_failure do |klass, test_name|
-  Capybara.reset_session!
-end
-
+# The reporters alias Minitest::Test#run, so they go before the modules prepended
+# to it: an alias of a prepended method would call itself forever.
 Minitest::Reporters.use! [
   Minitest::Reporters::DefaultReporter.new(color: true),
   Minitest::Reporters::MeanTimeReporter.new(color: true)
 ]
+
+# Writes the JUnit reports that script/ci/collect_timings reads. It goes after the
+# reporters above, which replace the ones registered before them.
+Minitest.load :ci
+
+Minitest::Test.prepend(CleanRun)
+Minitest::Retry.use! if ENV["RETRY_FAILING_TEST"]
+Minitest::Retry.on_failure do |klass, test_name|
+  Capybara.reset_session!
+end
 
 WebMock.disable_net_connect!(
   allow_localhost: true,

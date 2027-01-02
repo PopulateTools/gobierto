@@ -21,4 +21,4 @@ module Liquid
   end
 end
 
-Liquid::Template.register_tag("page_title", Liquid::GobiertoCms::Tags::PageTitle)
+Liquid::Environment.default.register_tag("page_title", Liquid::GobiertoCms::Tags::PageTitle)

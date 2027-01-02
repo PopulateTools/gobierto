@@ -11,15 +11,6 @@ GIT
       oj (~> 3.6)
       rake (~> 13.0)
 
-GIT
-  remote: https://github.com/maierru/liquid-rails.git
-  revision: f40da9a09f393726181747492f5bc389e456955f
-  specs:
-    liquid-rails (0.2.1)
-      kaminari (~> 1.2.1)
-      liquid (~> 4.0.0)
-      rails (>= 5.0.6)
-
 GEM
   remote: https://rubygems.org/
   specs:
@@ -346,7 +337,9 @@ GEM
     launchy (2.5.2)
       addressable (~> 2.8)
     lint_roller (1.1.0)
-    liquid (4.0.4)
+    liquid (5.14.1)
+      bigdecimal
+      strscan (>= 3.1.1)
     listen (3.10.1)
       logger
       rb-fsevent (~> 0.10, >= 0.10.3)
@@ -626,6 +619,7 @@ GEM
       sprockets (>= 3.0.0)
     spy (1.0.5)
     stringio (3.2.3)
+    strscan (3.2.1)
     thor (1.5.0)
     timecop (0.9.12)
     timeout (0.6.1)
@@ -696,8 +690,7 @@ DEPENDENCIES
   kaminari (~> 1.2)
   ladle
   launchy
-  liquid (~> 4.0)
-  liquid-rails!
+  liquid (~> 5.14)
   listen
   logger
   lograge

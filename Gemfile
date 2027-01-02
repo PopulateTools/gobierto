@@ -67,8 +67,7 @@ gem "json_translate"
 gem "route_translator"
 
 # Liquid
-gem "liquid", "~> 4.0"
-gem "liquid-rails", git: "https://github.com/maierru/liquid-rails.git"
+gem "liquid", "~> 5.14"
 
 # Google API
 gem "geocoder", ">= 1.8.2"

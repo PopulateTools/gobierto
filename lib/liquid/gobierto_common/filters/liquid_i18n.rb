@@ -74,4 +74,4 @@ module Liquid
   end
 end
 
-Liquid::Template.register_filter Liquid::GobiertoCommon::Filters::LiquidI18n
+Liquid::Environment.default.register_filter Liquid::GobiertoCommon::Filters::LiquidI18n

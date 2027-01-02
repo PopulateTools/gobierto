@@ -12,4 +12,4 @@ module Liquid
   end
 end
 
-Liquid::Template.register_tag("body_css_classes", Liquid::GobiertoCommon::Tags::BodyCssClasses)
+Liquid::Environment.default.register_tag("body_css_classes", Liquid::GobiertoCommon::Tags::BodyCssClasses)

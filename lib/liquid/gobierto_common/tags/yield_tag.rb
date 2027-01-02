@@ -24,4 +24,4 @@ module Liquid
   end
 end
 
-Liquid::Template.register_tag('yield', Liquid::GobiertoCommon::Tags::YieldTag)
+Liquid::Environment.default.register_tag('yield', Liquid::GobiertoCommon::Tags::YieldTag)

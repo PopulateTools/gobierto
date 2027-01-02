@@ -17,4 +17,4 @@ module Liquid
   end
 end
 
-Liquid::Template.register_tag("render_partial", Liquid::GobiertoCommon::Tags::RenderPartial)
+Liquid::Environment.default.register_tag("render_partial", Liquid::GobiertoCommon::Tags::RenderPartial)

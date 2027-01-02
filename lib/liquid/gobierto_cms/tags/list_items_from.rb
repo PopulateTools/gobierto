@@ -69,4 +69,4 @@ module Liquid
   end
 end
 
-Liquid::Template.register_tag("list_items_from", Liquid::GobiertoCms::Tags::ListItemsFrom)
+Liquid::Environment.default.register_tag("list_items_from", Liquid::GobiertoCms::Tags::ListItemsFrom)

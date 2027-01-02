@@ -1,7 +1,7 @@
 @import "normalize.css";
 @import "purecss/build/pure-nr";
 @import "purecss/build/grids-responsive";
-@import "@fortawesome/fontawesome-free/css/all.css";
+@import "modules/icons";
 @import "https://fonts.googleapis.com/css?family=Work+Sans:200,400,700,600|Source+Sans+Pro:200,400,700,600";
 @import "modules/css-conf";
 @import "modules/populities";
@@ -887,7 +887,7 @@
     padding-bottom: 2rem;
   }
 
-  //REVIEW: This class prevent/disabled/destroyed click event on data element from top menu
+  // REVIEW: This class prevent/disabled/destroyed click event on data element from top menu
   &-top-menu a {
     pointer-events: none;
   }

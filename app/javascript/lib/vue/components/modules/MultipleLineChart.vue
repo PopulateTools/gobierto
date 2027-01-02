@@ -57,6 +57,7 @@ export default {
       default: 30
     }
   },
+  emits: ['showTooltip'],
   data() {
     return {
       svgWidth: 0,

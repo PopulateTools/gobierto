@@ -38,6 +38,7 @@ export default {
       default: false
     },
   },
+  emits: ["select-all", "toggle"],
   data() {
     return {
       labelAll: "",

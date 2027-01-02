@@ -65,6 +65,7 @@ export default {
       default: false
     },
   },
+  emits: ['delete', 'change'],
   data() {
     return {
       edit: false

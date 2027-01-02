@@ -41,6 +41,7 @@ export default {
       default: () => {}
     }
   },
+  emits: ["update"],
   methods: {
     handleUpdate(items) {
       this.$emit("update", items);

@@ -15,13 +15,14 @@
 <script>
 // TODO: component UNREVIEWED YET
 export default {
-  name: "Nav",
+  name: "DatasetNav",
   props: {
     activeTab: {
       type: Number,
       default: 0
     }
   },
+  emits: ["active-tab"],
   data() {
     return {
       labelDatasets: I18n.t("gobierto_data.projects.dataset") || ''

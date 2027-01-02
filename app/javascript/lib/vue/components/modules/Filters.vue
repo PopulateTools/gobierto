@@ -120,6 +120,7 @@ export default {
       default: () => {}
     }
   },
+  emits: ["update", "clear"],
   data() {
     return {
       labelClear: I18n.t("gobierto_common.vue_components.filters.clear") || "",

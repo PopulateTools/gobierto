@@ -81,6 +81,7 @@ export default {
       default: false
     }
   },
+  emits: ['prevent-reload', 'update-year'],
   data() {
     return {
       labelDistribution: I18n.t("gobierto_visualizations.visualizations.costs.distribution") || "",

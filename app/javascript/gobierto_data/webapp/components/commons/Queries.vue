@@ -140,6 +140,7 @@ export default {
       default: false
     }
   },
+  emits: ["close-queries-modal"],
   data() {
     return {
       labelYourQueries: I18n.t("gobierto_data.projects.yourQueries") || "",

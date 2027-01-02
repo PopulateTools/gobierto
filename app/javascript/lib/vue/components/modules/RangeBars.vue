@@ -65,6 +65,7 @@ export default {
     }
   },
   inRangeClass: "in-range",
+  emits: ["range-change"],
   data() {
     return {
       defaultRange: [this.min, this.max],

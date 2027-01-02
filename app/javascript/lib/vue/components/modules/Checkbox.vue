@@ -56,6 +56,7 @@ export default {
       default: null
     }
   },
+  emits: ["checkbox-change"],
   data() {
     return {
       seed: Math.random().toString(36).substring(7)

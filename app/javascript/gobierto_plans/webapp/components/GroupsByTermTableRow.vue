@@ -48,6 +48,7 @@ export default {
       default: () => ({})
     },
   },
+  emits: ['show-nested-groups'],
   data() {
     return {
       name: '',

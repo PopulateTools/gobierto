@@ -67,6 +67,7 @@ export default {
       default: 0
     },
   },
+  emits: ["active-tab", "update"],
   data() {
     return {
       labelSets: I18n.t("gobierto_data.projects.sets") || "",

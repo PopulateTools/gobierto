@@ -87,6 +87,17 @@ class GobiertoVisualizations::VisualizationsSubsidiesTest < ActionDispatch::Inte
 
       assert first_beneficiary.has_content?('1')
       assert first_beneficiary.has_content?('146,00 €')
+
+      # Treemap, which is drawn again when the filters change
+      treemap = find("#gobierto-visualizations-treemap-categories")
+
+      assert treemap.has_css?(".treemap-item", text: "16 Subvenciones")
+
+      find(".gobierto-filter-checkbox--label", text: "CULTURA").click
+
+      assert find(".metric_box", match: :first).has_content?("2\nsubvenciones por importe de")
+      assert treemap.has_no_css?(".treemap-item", text: "16 Subvenciones")
+      assert treemap.has_css?(".treemap-item")
     end
   end
 

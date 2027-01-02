@@ -41,6 +41,7 @@ export default {
       default: 0
     }
   },
+  emits: ["active-tab"],
   data() {
     return {
       labelMap: "",

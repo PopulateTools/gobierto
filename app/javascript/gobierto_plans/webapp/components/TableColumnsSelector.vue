@@ -48,6 +48,7 @@ export default {
       default: () => []
     },
   },
+  emits: ['toggle-visibility'],
   data() {
     return {
       showColumnsModal: false,

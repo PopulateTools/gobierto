@@ -38,6 +38,7 @@ export default {
       default: false
     }
   },
+  emits: ['edit', 'delete'],
   data() {
     return {
       isToolboxVisible: false

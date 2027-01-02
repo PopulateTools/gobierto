@@ -1,7 +1,7 @@
 <template>
   <div
     class="dashboards-maker--small-card"
-    draggable
+    draggable="true"
     @drag="$emit('drag', $event)"
     @dragend="$emit('dragend', $event)"
   >

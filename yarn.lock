@@ -16,13 +16,6 @@
   dependencies:
     "@appsignal/javascript" "=1.6.1"
 
-"@appsignal/vue@^1.1.5":
-  version "1.1.7"
-  resolved "https://registry.yarnpkg.com/@appsignal/vue/-/vue-1.1.7.tgz#be74b32b9f662e7d4b6f91830a4b892c81a088d3"
-  integrity sha512-YLmLkJ0Df/IAdCKwHTb+3n8CLICQfO2UOD7JNvtaA+0x96/BB+XABdMV5SSdnFOK+/JFCPYjibVtTgOGDnle9Q==
-  dependencies:
-    "@appsignal/javascript" "=1.6.1"
-
 "@babel/helper-string-parser@^7.29.20":
   version "7.29.20"
   resolved "https://registry.yarnpkg.com/@babel/helper-string-parser/-/helper-string-parser-7.29.20.tgz#27df22ea7c9c11e989f00fe06bf0515b0e262c1b"

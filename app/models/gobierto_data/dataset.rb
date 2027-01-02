@@ -164,7 +164,7 @@ module GobiertoData
     end
 
     def delete_dataset_table_gobierto_data
-      GobiertoData::Connection.execute_query(site, "drop table #{table_name}")
+      GobiertoData::Connection.execute_query(site, "drop table #{table_name}", write: true)
     end
 
     def refresh_cached_data

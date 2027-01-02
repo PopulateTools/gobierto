@@ -178,6 +178,7 @@ export default {
       default: false
     }
   },
+  emits: ["filter-children"],
   data() {
     return {
       labelTotal: I18n.t("gobierto_visualizations.visualizations.costs.total") || "",

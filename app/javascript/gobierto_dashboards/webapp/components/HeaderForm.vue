@@ -70,6 +70,7 @@ export default {
       default: true
     },
   },
+  emits: ["delete", "view", "save", "close"],
   data() {
     return {
       deleteLabel: I18n.t("gobierto_dashboards.delete") || "",

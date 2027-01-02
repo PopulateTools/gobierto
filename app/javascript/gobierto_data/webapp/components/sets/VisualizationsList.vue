@@ -147,7 +147,6 @@ import { EventBus } from '../../../lib/event_bus';
 
 export default {
   name: "VisualizationsList",
-  inheritAttrs: false,
   components: {
     Visualizations,
     PrivateIcon,
@@ -156,6 +155,7 @@ export default {
     Loading,
     CardVisualization
   },
+  inheritAttrs: false,
   props: {
     datasetId: {
       type: Number,
@@ -190,6 +190,7 @@ export default {
       default: () => {}
     },
   },
+  emits: ["change-viz", "emit-delete"],
   data() {
     return {
       labelVisEmpty: I18n.t("gobierto_data.projects.visEmpty") || "",

@@ -49,6 +49,7 @@ export default {
       default: () => {}
     },
   },
+  emits: ["open-menu-mobile"],
   data() {
     return {
       image: null,

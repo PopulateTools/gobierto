@@ -29,5 +29,6 @@ export default {
       default: ""
     }
   },
+  emits: ["active-button"],
 }
 </script>

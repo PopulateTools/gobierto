@@ -27,6 +27,7 @@ export default {
       default: null
     }
   },
+  emits: ["calendar-change"],
   data() {
     return {
       labelDate: I18n.t("gobierto_common.vue_components.calendar.date") || "",

@@ -48,6 +48,7 @@ export default {
       default: 0
     }
   },
+  emits: ["active-tab"],
   data() {
     return {
       labelSummary: I18n.t("gobierto_visualizations.visualizations.subsidies.nav.summary"),

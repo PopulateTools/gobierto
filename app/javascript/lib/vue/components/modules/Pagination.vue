@@ -52,6 +52,7 @@ export default {
       default: ''
     },
   },
+  emits: ["show-data"],
   data() {
     return {
       labelNext: I18n.t("gobierto_common.vue_components.pagination.next"),

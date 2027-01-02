@@ -27,6 +27,7 @@ export default {
       default: false
     }
   },
+  emits: ["change"],
   data() {
     return {
       text: this.raw

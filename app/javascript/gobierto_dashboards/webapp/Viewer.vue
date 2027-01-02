@@ -55,6 +55,7 @@ export default {
       default: false
     }
   },
+  emits: ["layout-updated", "layout-ready"],
   data() {
     return {
       columns: 12,

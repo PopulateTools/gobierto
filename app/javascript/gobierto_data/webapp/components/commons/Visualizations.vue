@@ -38,6 +38,7 @@ export default {
       default: false
     }
   },
+  emits: ["show-saving"],
   data() {
     return {
       prevConfig: this.config

@@ -63,11 +63,11 @@ import DashboardButton from './Button.vue';
 
 export default {
   name: "WidgetIndicator",
-  inheritAttrs: false,
   components: {
     DashboardButton,
     Autocomplete
   },
+  inheritAttrs: false,
   props: {
     subtype: {
       type: String,
@@ -82,6 +82,7 @@ export default {
       default: () => []
     }
   },
+  emits: ["change"],
   data() {
     return {
       subtypes: Widgets.INDICATOR.subtypes,

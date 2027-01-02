@@ -6,6 +6,8 @@ module GobiertoData
   class Connection < ActiveRecord::Base
     self.abstract_class = true
 
+    READ_STATEMENTS = [:select_stmt, :explain_stmt].freeze
+
     BLACKLISTED_TABLES = %w(
       schemata
       information_schema.schemata
@@ -208,7 +210,7 @@ module GobiertoData
 
         nodes = query_nodes(parsed_query.tree.to_h)
 
-        secure_tables_called?(nodes) && secure_functions_called?(nodes)
+        reads_with_one_statement?(parsed_query, nodes) && secure_tables_called?(nodes) && secure_functions_called?(nodes)
       rescue PgQuery::ParseError
         # Invalid queries are considered insecure
         false
@@ -222,6 +224,15 @@ module GobiertoData
         when Array then tree.flat_map { |value| query_nodes(value) }
         else []
         end
+      end
+
+      def reads_with_one_statement?(parsed_query, nodes)
+        return false unless parsed_query.tree.stmts.one?
+
+        # A statement can contain others, such as EXPLAIN DELETE or an UPDATE inside WITH
+        statements = nodes.flat_map(&:keys).select { |key| key.end_with?("_stmt") }
+
+        (statements - READ_STATEMENTS).empty? && nodes.none? { |node| node[:into_clause].present? }
       end
 
       def secure_tables_called?(nodes)

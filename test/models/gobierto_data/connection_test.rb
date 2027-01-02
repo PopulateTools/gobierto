@@ -143,6 +143,49 @@ module GobiertoData
       end
     end
 
+    def test_read_queries_only_allow_one_statement_that_reads
+      [
+        "UPDATE users SET name = name",
+        "UPDATE users SET name = name RETURNING name",
+        "DELETE FROM users WHERE id = 0",
+        "INSERT INTO users (name) SELECT name FROM users WHERE id = 0",
+        "MERGE INTO users USING users AS source ON false WHEN MATCHED THEN DO NOTHING",
+        "WITH changed AS (UPDATE users SET name = name RETURNING name) SELECT name FROM changed",
+        "SELECT name FROM users WHERE id IN (SELECT id FROM users); SELECT name FROM users",
+        "SELECT name FROM users; DO $$ BEGIN NULL; END $$",
+        "SELECT name INTO copied_users FROM users",
+        "CREATE TABLE copied_users AS SELECT name FROM users",
+        "DROP TABLE users",
+        "ALTER TABLE users RENAME TO copied_users",
+        "TRUNCATE users",
+        "LOCK TABLE users",
+        "COPY users TO STDOUT",
+        "COPY users TO PROGRAM 'true'",
+        "GRANT SELECT ON users TO PUBLIC",
+        "EXPLAIN DELETE FROM users WHERE id = 0",
+        "EXPLAIN ANALYZE UPDATE users SET name = name",
+        "EXPLAIN SELECT name FROM users; SELECT name FROM users"
+      ].each do |query|
+        Connection.stub(:with_site_database, ->(*, **) { flunk "It reached the database: #{query}" }) do
+          assert_equal({ errors: [{ sql: "Query not allowed" }] }, Connection.execute_query(site, query), query)
+          assert_equal({ errors: [{ sql: "Query not allowed" }] }, Connection.execute_query_output_csv(site, query, { col_sep: "," }), query)
+        end
+      end
+    end
+
+    def test_execute_query_allows_every_way_to_read
+      [
+        "SELECT name FROM users;",
+        "SELECT name FROM users -- a comment; with a semicolon",
+        "(SELECT name FROM users) UNION ALL (SELECT name FROM users) ORDER BY name LIMIT 1",
+        "TABLE users",
+        "WITH RECURSIVE numbers AS (SELECT 1 AS n FROM users UNION SELECT n + 1 FROM numbers WHERE n < 3) SELECT n FROM numbers",
+        "SELECT 'DROP TABLE users; DELETE FROM users' AS text FROM users"
+      ].each do |query|
+        assert_kind_of PG::Result, Connection.execute_query(site, query), query
+      end
+    end
+
     def test_execute_query_allows_subqueries_in_any_part_of_the_query
       [
         "SELECT ROW((SELECT name FROM users LIMIT 1)) FROM users",

@@ -1,2 +1,4 @@
 $('#data-block').html('<%=j render 'data_block' %>');
 $('#treemap .treemap_node').html('');
+// The clicked link is no longer in the page, so its ajax:complete event does not reach the document
+$(document).trigger('ajaxSuccess');

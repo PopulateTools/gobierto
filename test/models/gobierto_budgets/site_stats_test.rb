@@ -86,6 +86,20 @@ module GobiertoBudgets
       get_spy&.unhook
     end
 
+    def test_reads_each_budget_line_once
+      stats = self.stats
+      get_spy = Spy.on(SearchEngine.client, :get).and_call_through
+
+      2.times do
+        assert_equal 0, stats.auto_funding(2000)
+        assert_equal 0, stats.net_savings(2000)
+      end
+
+      assert_equal 5, get_spy.calls.count
+    ensure
+      get_spy&.unhook
+    end
+
     def test_total_budget_updated
       # when no data
       assert_nil stats.total_budget_updated

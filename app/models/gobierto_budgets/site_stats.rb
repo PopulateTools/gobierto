@@ -292,27 +292,22 @@ module GobiertoBudgets
     end
 
     def get_income_budget_line(year, code)
-      kind = GobiertoBudgets::BudgetLine::INCOME
-      type = GobiertoBudgets::EconomicArea.area_name
-      id = [@site.organization_id, year, code, kind, type].join("/")
-      index =  GobiertoBudgetsData::GobiertoBudgets::SearchEngineConfiguration::BudgetLine.index_forecast
-
-      result = GobiertoBudgets::SearchEngine.client.get index: index, id: id
-      result["_source"]["amount"]
-    rescue Elasticsearch::Transport::Transport::Errors::NotFound
-      0
+      budget_line_amount(year, code, GobiertoBudgets::BudgetLine::INCOME)
     end
 
     def get_expense_budget_line(year, code)
-      kind = GobiertoBudgets::BudgetLine::EXPENSE
-      type = GobiertoBudgets::EconomicArea.area_name
-      id = [@site.organization_id, year, code, kind, type].join("/")
-      index =  GobiertoBudgetsData::GobiertoBudgets::SearchEngineConfiguration::BudgetLine.index_forecast
+      budget_line_amount(year, code, GobiertoBudgets::BudgetLine::EXPENSE)
+    end
 
-      result = GobiertoBudgets::SearchEngine.client.get index: index, id: id
-      result["_source"]["amount"]
-    rescue Elasticsearch::Transport::Transport::Errors::NotFound
-      0
+    def budget_line_amount(year, code, kind)
+      memoize(:budget_line_amount, year, code, kind) do
+        SearchEngine.client.get(
+          index: GobiertoBudgetsData::GobiertoBudgets::SearchEngineConfiguration::BudgetLine.index_forecast,
+          id: [organization_id, year, code, kind, GobiertoBudgets::EconomicArea.area_name].join("/")
+        )["_source"]["amount"]
+      rescue Elasticsearch::Transport::Transport::Errors::NotFound
+        0
+      end
     end
 
     # Pages read the same values several times; missing values are kept too

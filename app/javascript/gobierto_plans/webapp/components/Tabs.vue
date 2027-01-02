@@ -8,7 +8,7 @@
         <router-link
           v-for="(tab, i) in tabs"
           :key="tab.title"
-          :to="{ params: { ...$route.params }, ...tab }"
+          :to="tabRoute(tab)"
           class="planification-tabs__item"
           :class="{ 'is-active': activeTab === i }"
         >
@@ -17,7 +17,10 @@
       </div>
     </nav>
 
-    <template v-for="(_, i) in tabs">
+    <template
+      v-for="(_, i) in tabs"
+      :key="i"
+    >
       <slot
         v-if="activeTab === i"
         :name="`tab-${i}`"
@@ -27,8 +30,10 @@
 </template>
 
 <script>
+import { planParams } from '../lib/plan-params';
+
 export default {
-  name: "Tabs",
+  name: "PlanTabs",
   props: {
     tabs: {
       type: Array,
@@ -42,6 +47,12 @@ export default {
     },
     displayNavbar() {
       return this.tabs.length > 1
+    }
+  },
+  methods: {
+    tabRoute(tab) {
+      const { name: current, params } = this.$route
+      return { params: tab.name === current ? params : planParams(this.$route), ...tab }
     }
   }
 };

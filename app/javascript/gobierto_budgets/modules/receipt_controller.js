@@ -1,8 +1,6 @@
 import { keys, sum, sumBy, takeRight } from 'lodash';
-import Vue from 'vue';
+import { createApp } from 'vue';
 import { accounting } from '../../lib/shared';
-
-Vue.config.productionTip = false
 
 window.GobiertoBudgets.ReceiptController = (function() {
 
@@ -26,25 +24,12 @@ window.GobiertoBudgets.ReceiptController = (function() {
 
   function _receiptCalculator(options) {
 
-    new Vue({
-      el: '#taxes_receipt',
+    const receipt = createApp({
       name: 'TaxesReceipt',
-      filters: {
-        format: function (m) {
-          return accounting.formatMoney(m, "€", 0, ".", ",").replace(/,0+ €$/, ' €')
-        },
-        percent: function (value) {
-          if (!value) return
-
-          return value.toLocaleString(undefined, {
-            style: 'percent'
-          })
-        }
-      },
       directives: {
         focus: {
           // directive definition
-          inserted: function(el) {
+          mounted: function(el) {
             el.focus()
           }
         }
@@ -52,7 +37,7 @@ window.GobiertoBudgets.ReceiptController = (function() {
       data: function() {
         return {
           locale: I18n.locale,
-          data: options.receiptConfiguration.budgets_simulation_sections || [],
+          data: (options.receiptConfiguration.budgets_simulation_sections || []).map(section => ({ ...section, toggleEdit: false })),
           manual: options.receiptConfiguration.manual_input || false,
           selected: [],
           categories: []
@@ -76,6 +61,16 @@ window.GobiertoBudgets.ReceiptController = (function() {
           ? takeRight(years, 3) : years; // Max. 3 years
       },
       methods: {
+        format: function (m) {
+          return accounting.formatMoney(m, "€", 0, ".", ",").replace(/,0+ €$/, ' €')
+        },
+        percent: function (value) {
+          if (!value) return
+
+          return value.toLocaleString(undefined, {
+            style: 'percent'
+          })
+        },
         total: function(o) {
           return this.selected.length ? sumBy(this.selected, this.categories[o]) : sum(this.selected.filter(Number))
         },
@@ -107,14 +102,14 @@ window.GobiertoBudgets.ReceiptController = (function() {
         toggleEdit: function(data, force) {
           if (!data) return
 
-          if (Object.prototype.hasOwnProperty.call(data, 'toggleEdit')) {
-            data.toggleEdit = (typeof force === 'undefined') ? !data.toggleEdit : force
-          } else {
-            this.$set(data, 'toggleEdit', true) // Add reactivity properties dinamically
-          }
+          data.toggleEdit = (typeof force === 'undefined') ? !data.toggleEdit : force
         }
       }
     });
+
+    // Keep the spaces between tags, because the design counts on them
+    receipt.config.compilerOptions.whitespace = 'preserve';
+    receipt.mount('#taxes_receipt');
   }
 
   return ReceiptController;

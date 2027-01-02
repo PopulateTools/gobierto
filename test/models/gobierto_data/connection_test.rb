@@ -37,6 +37,14 @@ module GobiertoData
       assert_equal [{ "test_count" => 7 }], hash_result["result"]
     end
 
+    def test_execute_query_output_xlsx_with_dates
+      sql = "SELECT CAST('2026-01-02' AS date) AS day, CAST('2026-01-02 03:04:05' AS timestamp) AS moment FROM users LIMIT 1"
+      xlsx = Connection.execute_query_output_xlsx(site, sql, {})
+      row = RubyXL::Parser.parse_buffer(xlsx).worksheets.first[1]
+
+      assert_equal ["2026-01-02", "2026-01-02 03:04:05"], row.cells.map(&:value)
+    end
+
     def test_execute_query_with_wrong_configuration
       module_settings = site.gobierto_data_settings
       module_settings.db_config = invalid_connection_config
@@ -103,6 +111,50 @@ module GobiertoData
       end
     end
 
+    def test_execute_query_does_not_allow_system_tables_nor_functions_in_any_part_of_the_query
+      [
+        "SELECT ROW((SELECT usename FROM pg_user LIMIT 1)) FROM users",
+        "SELECT COUNT(*) FILTER (WHERE (SELECT true FROM pg_user LIMIT 1)) FROM users",
+        "SELECT SUM(id) OVER (PARTITION BY (SELECT usename FROM pg_user LIMIT 1)) FROM users",
+        "SELECT xmlelement(name a, (SELECT usename FROM pg_user LIMIT 1)) FROM users",
+        "SELECT ROW((SELECT table_name FROM information_schema.tables LIMIT 1)) FROM users",
+        "SELECT ROW(version()) FROM users",
+        "SELECT query_to_xml('SELECT usename FROM pg_user', true, true, '') FROM users",
+        "SELECT table_to_xml('pg_user', true, true, '') FROM users",
+        "SELECT set_config('search_path', 'draft', false) FROM users",
+        "SELECT pg_catalog.version() FROM users",
+        "SELECT pg_catalog.pg_sleep(0) FROM users"
+      ].each do |query|
+        result = Connection.execute_query(site, query)
+
+        assert_equal({ errors: [{ sql: "Query not allowed" }] }, result, query)
+      end
+    end
+
+    def test_execute_query_allows_subqueries_in_any_part_of_the_query
+      [
+        "SELECT ROW((SELECT name FROM users LIMIT 1)) FROM users",
+        "SELECT COUNT(*) FILTER (WHERE (SELECT true FROM users LIMIT 1)) FROM users",
+        "WITH names AS (SELECT name FROM users) SELECT upper(name) FROM names",
+        "SELECT name, RANK() OVER (ORDER BY id) FROM public.users",
+        "SELECT CASE WHEN id > 1 THEN COALESCE(name, '') END FROM users WHERE id IN (SELECT id FROM users)",
+        "EXPLAIN SELECT * FROM users"
+      ].each do |query|
+        assert_kind_of PG::Result, Connection.execute_query(site, query), query
+      end
+    end
+
+    # PostgreSQL turns this syntax into calls to functions of pg_catalog
+    def test_execute_query_allows_the_functions_with_their_own_syntax
+      [
+        "SELECT COUNT(*), EXTRACT(YEAR FROM created_at) AS year FROM users GROUP BY year",
+        "SELECT TRIM(name), SUBSTRING(name FROM 1 FOR 2), POSITION('a' IN name) FROM users",
+        "SELECT created_at AT TIME ZONE 'UTC' FROM users"
+      ].each do |query|
+        assert_kind_of PG::Result, Connection.execute_query(site, query), query
+      end
+    end
+
     def test_execute_query_with_module_disabled
       result = Connection.execute_query(site_with_module_disabled, "SELECT COUNT(*) FROM users")
       hash_result = JSON.parse(result.to_json)
@@ -116,6 +168,37 @@ module GobiertoData
 
     def test_test_connection_config_with_invalid_config
       assert_raises(Exception) { Connection.test_connection_config(invalid_connection_config) }
+    end
+
+    def test_queries_succeed_when_the_first_config_of_the_process_is_invalid
+      Connection.remove_connection
+      assert_raises(ActiveRecord::AdapterNotSpecified) { Connection.test_connection_config(invalid_connection_config) }
+
+      assert Connection.test_connection_config(valid_connection_config)
+    end
+
+    def test_queries_with_the_same_config_reuse_the_connection_pool
+      Connection.execute_query(site, "SELECT COUNT(*) FROM users")
+      pool = Connection.connection_pool
+
+      Connection.execute_query(site, "SELECT COUNT(*) FROM users")
+
+      assert_same pool, Connection.connection_pool
+    end
+
+    def test_draft_queries_do_not_change_the_search_path_of_later_queries
+      Connection.execute_query(site, "SELECT COUNT(*) FROM users", include_draft: true)
+      Connection.execute_query(site, "SELECT COUNT(*) FROM users")
+
+      refute_includes Connection.connection.select_value("SHOW search_path"), "draft"
+    end
+
+    def test_queries_after_a_failed_query_succeed
+      Connection.execute_query(site, "SELECT COUNT(*) FROM not_existing_table")
+      result = Connection.execute_query(site, "SELECT COUNT(*) AS test_count FROM users")
+
+      refute_kind_of Hash, result, result.to_s
+      assert_equal User.count, result.first["test_count"]
     end
   end
 end

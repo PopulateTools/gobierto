@@ -52,6 +52,9 @@ class ApplicationController < ActionController::Base
       response.headers["X-Frame-Options"] = "ALLOW-FROM #{current_site.configuration.configuration_variables["allowed_iframe_origin"]}"
       # Rest of modern browsers
       response.headers["Content-Security-Policy"] = "frame-ancestors #{current_site.configuration.configuration_variables["allowed_iframe_origin"]};"
+      # Rails sends no policy when the response already has one, so the report-only
+      # policy of config/initializers/content_security_policy.rb goes here too.
+      response.headers["Content-Security-Policy-Report-Only"] = request.content_security_policy.build(self)
     end
   end
 
@@ -67,8 +70,14 @@ class ApplicationController < ActionController::Base
 
   def set_locale
     if available_locales.include?(preferred_locale)
-      I18n.locale = cookies.permanent.signed[:locale] = preferred_locale.to_sym
+      I18n.locale = preferred_locale.to_sym
+      store_locale_cookie
     end
+  end
+
+  # Only the server reads the locale cookie, so scripts must not see it.
+  def store_locale_cookie
+    cookies.permanent.signed[:locale] = { value: I18n.locale, httponly: true }
   end
 
   def preferred_locale

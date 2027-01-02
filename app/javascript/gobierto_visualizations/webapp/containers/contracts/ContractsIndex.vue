@@ -1,5 +1,5 @@
 <template>
-  <Table
+  <SortableTable
     :data="items"
     :sort-column="'final_amount_no_taxes'"
     :sort-direction="'desc'"
@@ -12,7 +12,7 @@
 </template>
 
 <script>
-import { Table } from '../../../../lib/vue/components';
+import { Table as SortableTable } from '../../../../lib/vue/components';
 import { EventBus } from '../../lib/mixins/event_bus';
 import { getContractsColumns } from '../../lib/config/contracts.js';
 import { contractRoutingId } from '../../lib/utils';
@@ -20,7 +20,7 @@ import { contractRoutingId } from '../../lib/utils';
 export default {
   name: 'ContractsIndex',
   components: {
-    Table
+    SortableTable
   },
   data() {
     return {
@@ -39,12 +39,12 @@ export default {
     }
   },
   created() {
-    EventBus.$on('refresh-summary-data', () => {
+    EventBus.on('refresh-summary-data', () => {
       this.contractsData = this.$root.$data.contractsData
       this.items = this.contractsData
     });
 
-    EventBus.$on('filtered-items', (value) => this.updateFilteredItems(value))
+    EventBus.on('filtered-items', (value) => this.updateFilteredItems(value))
 
     // Keep the frozen rows as-is (no per-row href clone); the link is built
     // on demand via rowHref, so Object.freeze keeps working on the full dataset.
@@ -53,7 +53,7 @@ export default {
     this.showColumns = ['assignee', 'title', 'gobierto_start_date', 'final_amount_no_taxes']
   },
   beforeUnmount(){
-    EventBus.$off('refresh-summary-data');
+    EventBus.off('refresh-summary-data');
   },
   methods: {
     updateFilteredItems(value) {

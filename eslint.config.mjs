@@ -4,7 +4,7 @@ import pluginVue from 'eslint-plugin-vue'
 
 export default [
   js.configs.recommended,
-  ...pluginVue.configs['flat/vue2-recommended'], // as long as we use Vue2
+  ...pluginVue.configs['flat/recommended'],
   {
     languageOptions: {
       ecmaVersion: 2022,
@@ -13,11 +13,9 @@ export default [
         ...globals.browser,
         ...globals.node,
         ...globals.jquery,
-        ...globals.jest,
         ...globals.es2020,
         "Vue": true,
         "I18n": true,
-        "jest/globals": true,
         "GobiertoAdmin": true,
         "User": true,
         "GobiertoPeople": true,
@@ -31,7 +29,15 @@ export default [
       "keyword-spacing": ["error", { "after": true, "before": true }],
       "no-trailing-spaces": "error",
       "object-curly-spacing": ["error", "always"],
-      "no-console": "off"
+      "no-console": "off",
+      "vue/no-deprecated-router-link-tag-prop": "error",
+      "no-restricted-syntax": ["error", {
+        "selector": "CallExpression[callee.property.name=/^[$](on|off|once)$/]",
+        "message": "Vue 3 has no $on, $off or $once. Use an event bus created with mitt."
+      }, {
+        "selector": "CallExpression[callee.object.name='Vue'][callee.property.name=/^(set|delete)$/], CallExpression[callee.property.name=/^[$](set|delete)$/]",
+        "message": "Vue 3 has no Vue.set, Vue.delete, $set or $delete. Declare the property in data and assign it."
+      }]
     }
   }
 ]

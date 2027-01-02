@@ -1,12 +1,12 @@
 <template>
   <div class="gobierto-data-sets-nav--tab-container">
-    <Button
+    <IconButton
       :text="labelEdit"
       class="btn-sql-editor btn-sql-revert-query"
       :class="{ 'isDisabled': !isDirty }"
       icon="chart-area"
       background="#fff"
-      @click.native="handleClick"
+      @click="handleClick"
     />
     <div class="gobierto-data-visualization--aspect-ratio-16-9">
       <Visualizations
@@ -22,13 +22,13 @@
 </template>
 <script>
 import Visualizations from '../commons/Visualizations.vue';
-import Button from '../commons/Button.vue';
+import IconButton from '../commons/Button.vue';
 
 export default {
   name: "MapTab",
   components: {
     Visualizations,
-    Button
+    IconButton
   },
   props: {
     items: {

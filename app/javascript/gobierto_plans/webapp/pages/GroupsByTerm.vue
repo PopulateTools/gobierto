@@ -22,11 +22,13 @@
         </div>
       </div>
     </li>
-    <template v-for="{ key, level } in termsSorted">
+    <template
+      v-for="{ key, level } in termsSorted"
+      :key="key"
+    >
       <GroupsByTermTableRowRecursive
         v-if="level === 0"
         :id="key"
-        :key="key"
         :groups="groups"
       />
     </template>

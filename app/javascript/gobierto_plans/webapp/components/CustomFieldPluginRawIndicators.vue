@@ -1,8 +1,10 @@
 <template>
   <div class="tablerow">
-    <template v-for="indicator in indicators">
+    <template
+      v-for="indicator in indicators"
+      :key="indicator"
+    >
       <div
-        :key="indicator"
         class="tablerow__item"
       >
         <div class="tablerow__item-title">
@@ -16,7 +18,7 @@
                 :key="id"
               >
                 <template v-if="index !== 0">
-                  {{ name_translations | translate }}
+                  {{ translate(name_translations) }}
                 </template>
               </th>
             </thead>
@@ -45,9 +47,6 @@ import { groupBy } from '../lib/helpers';
 
 export default {
   name: "CustomFieldPluginRawIndicators",
-  filters: {
-    translate
-  },
   props: {
     attributes: {
       type: Object,
@@ -96,6 +95,9 @@ export default {
 
       this.table = data;
     }
+  },
+  methods: {
+    translate
   }
 };
 </script>

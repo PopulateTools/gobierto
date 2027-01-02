@@ -67,27 +67,26 @@ export default {
     isContractsShow() { return this.$route.name === 'contracts_show' },
     isAssigneesShow() { return this.$route.name === 'assignees_show' },
   },
+  watch: {
+    isSummary(isVisible) {
+      // The charts take their width from the page, which has none until it is shown
+      if (isVisible) this.$nextTick(() => EventBus.emit("moved-to-summary"));
+    }
+  },
   created(){
-    EventBus.$on('refresh-summary-data', () => {
+    EventBus.on('refresh-summary-data', () => {
       this.contractsData = this.$root.$data.contractsData;
     });
-    EventBus.$on("update-filters", () => this.updateFilters());
-    EventBus.$on("update-tab", () => this.updateTab());
+    EventBus.on("update-filters", () => this.updateFilters());
+    EventBus.on("update-tab", () => this.updateTab());
   },
   mounted() {
-    EventBus.$emit("mounted");
+    EventBus.emit("mounted");
   },
   methods: {
     setActiveTab(tabIndex) {
       this.activeTabIndex = tabIndex;
       store.addCurrentTab(tabIndex);
-
-      if (this.isSummaryPage(tabIndex)) {
-        EventBus.$emit("moved-to-summary");
-      }
-    },
-    isSummaryPage(tabIndex){
-      return tabIndex === 0
     },
     updateFilters() {
       const { name } = this.$route

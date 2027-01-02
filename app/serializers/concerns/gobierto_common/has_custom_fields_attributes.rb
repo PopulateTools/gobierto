@@ -62,7 +62,9 @@ module GobiertoCommon
     def cache_key(arg)
       super
 
-      @cache_key = [@cache_key, I18n.locale].join("/")
+      # The cached attributes include relations, and a relation stored by a version
+      # of Rails may not be readable by another one
+      @cache_key = [@cache_key, Rails.version, I18n.locale].join("/")
     end
   end
 end

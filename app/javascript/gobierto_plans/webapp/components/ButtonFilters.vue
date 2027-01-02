@@ -2,36 +2,44 @@
   <div class="planification-buttons">
     <router-link
       v-if="buttons.length"
-      :to="{ name: routes.PLAN, params: { ...$route.params } }"
-      class="planification-buttons__button"
-      :class="{ 'is-active': isActiveButton }"
-      tag="button"
+      v-slot="{ navigate }"
+      :to="{ name: routes.PLAN, params: planParams($route) }"
+      custom
     >
-      {{ labelViewBy }} <strong>{{ labelCategory }}</strong>
+      <button
+        class="planification-buttons__button"
+        :class="{ 'is-active': isActiveButton }"
+        @click="navigate"
+      >
+        {{ labelViewBy }} <strong>{{ labelCategory }}</strong>
+      </button>
     </router-link>
     <router-link
       v-for="{ id, name } in buttons"
       :key="id"
-      :to="{ name: routes.TABLE, params: { ...$route.params, id } }"
-      class="planification-buttons__button"
-      :class="{ 'is-active': id === currentId && !isActiveButton }"
-      tag="button"
+      v-slot="{ navigate }"
+      :to="{ name: routes.TABLE, params: { ...planParams($route), id } }"
+      custom
     >
-      {{ labelViewBy }} <strong>{{ name | translate }}</strong>
+      <button
+        class="planification-buttons__button"
+        :class="{ 'is-active': id === currentId && !isActiveButton }"
+        @click="navigate"
+      >
+        {{ labelViewBy }} <strong>{{ translate(name) }}</strong>
+      </button>
     </router-link>
   </div>
 </template>
 
 <script>
 import { translate } from '../../../lib/vue/filters';
+import { planParams } from '../lib/plan-params';
 import { routes } from '../lib/router';
 import { PlansStore } from '../lib/store';
 
 export default {
   name: "ButtonFilters",
-  filters: {
-    translate
-  },
   props: {
     options: {
       type: Object,
@@ -69,6 +77,10 @@ export default {
       }
       return acc
     }, [])
+  },
+  methods: {
+    planParams,
+    translate
   }
 }
 </script>

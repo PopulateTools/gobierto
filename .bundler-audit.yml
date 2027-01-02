@@ -1,0 +1,6 @@
+---
+# Advisories without a fix in the versions we can install today. Each block says
+# which step of https://github.com/PopulateTools/issues/issues/2178 removes it.
+ignore:
+  # simplecov 1.x is a major update of a test-only gem (step 10)
+  - GHSA-v34c-wjr3-v6v9

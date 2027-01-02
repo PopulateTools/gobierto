@@ -6,9 +6,9 @@ module GobiertoCalendars
     belongs_to :calendar_configuration
     validates :value, presence: true
 
-    enum field: { title: 0, description: 1 }, _suffix: true
-    enum condition: { contains: 0, not_contains: 1, starts_with: 2, ends_with: 3, not_starts_with: 4 }, _suffix: true
-    enum action: { ignore: 0, import_as_draft: 1, import: 2 }, _suffix: true
+    enum :field, { title: 0, description: 1 }, suffix: true
+    enum :condition, { contains: 0, not_contains: 1, starts_with: 2, ends_with: 3, not_starts_with: 4 }, suffix: true
+    enum :action, { ignore: 0, import_as_draft: 1, import: 2 }, suffix: true
 
     def apply(event_attributes)
       event_value = event_attributes.symbolize_keys[field.to_sym]

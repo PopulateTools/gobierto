@@ -47,13 +47,13 @@ module GobiertoAdmin
     scope :regular_on_site, ->(site) { regular.joins(:sites).where(admin_admin_sites: {site_id: site.id}) }
     scope :regular_or_disabled_on_site, ->(site) { where(authorization_level: [:regular, :disabled]).joins(:sites).where(admin_admin_sites: {site_id: site.id}) }
 
-    enum authorization_level: { regular: 0, manager: 1, disabled: 2 }
+    enum :authorization_level, { regular: 0, manager: 1, disabled: 2 }
 
     def self.preset
       god.first || god.new(
         email: APP_CONFIG[:admins][:preset_admin_email],
         name: APP_CONFIG[:admins][:preset_admin_name],
-        password: Rails.application.secrets.preset_admin_password
+        password: ENV["PRESET_ADMIN_PASSWORD"]
       )
     end
 

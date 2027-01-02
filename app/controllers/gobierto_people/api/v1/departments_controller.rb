@@ -5,9 +5,22 @@ module GobiertoPeople
     module V1
       class DepartmentsController < Api::V1::BaseController
 
+        CACHE_TTL = 1.hour
+        CACHE_KEY_PARAMS = [:interest_group_id, :person_id, :start_date, :end_date, :limit, :include_history].freeze
+
         before_action :check_active_submodules
 
         def index
+          render json: cache_service.fetch(["api/v1/departments", I18n.locale, cache_key_query], expires_in: CACHE_TTL) { departments_json }
+        end
+
+        private
+
+        def cache_key_query
+          params.permit(*CACHE_KEY_PARAMS).to_h.sort.to_h.to_query
+        end
+
+        def departments_json
           top_departments = DepartmentsQuery.new(
             relation: Department.where(site: current_site),
             conditions: permitted_conditions,
@@ -46,13 +59,15 @@ module GobiertoPeople
             ]
             result.sort! { |x, y| departments_order[x[:key]] <=> departments_order[y[:key]] }
 
-            render json: result
+            result.to_json
           else
-            render json: top_departments, each_serializer: DepartmentRowchartSerializer, date_range_query: date_range_params.to_query
+            ActiveModelSerializers::SerializableResource.new(
+              top_departments,
+              each_serializer: DepartmentRowchartSerializer,
+              date_range_query: date_range_params.to_query
+            ).to_json
           end
         end
-
-        private
 
         def parsed_parameters
           @parsed_parameters ||= begin
@@ -87,8 +102,8 @@ module GobiertoPeople
             properties: {
               url: gobierto_people_department_path(
                 record.slug,
-                start_date: year_month.to_date.to_s(:db),
-                end_date: (year_month.to_date + 1.month).to_s(:db)
+                start_date: year_month.to_date.to_fs(:db),
+                end_date: (year_month.to_date + 1.month).to_fs(:db)
               )
             }
           }

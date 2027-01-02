@@ -4,35 +4,34 @@
     "@appsignal/javascript": "^1.3.28",
     "@appsignal/plugin-window-events": "^1.0.20",
     "@appsignal/vue": "^1.1.5",
-    "@claviska/jquery-minicolors": "^2.3.2",
+    "@claviska/jquery-minicolors": "^2.3.6",
     "@fortawesome/fontawesome-free": "^5.15.4",
     "@fullcalendar/core": "^6.1.15",
     "@fullcalendar/daygrid": "^6.1.15",
     "@fullcalendar/timegrid": "^6.1.15",
     "@intrnl/esbuild-plugin-env": "^0.1.3",
+    "@maplibre/maplibre-gl-leaflet": "^0.1.4",
     "@rails/ujs": "^7.0.8-3",
     "accounting": "^0.4.1",
     "air-datepicker": "^2.2.3",
     "axe-core": "^4.2.1",
-    "axios": "^1.18.0",
-    "babel-jest": "^27.0.2",
+    "axios": "^1.20.0",
     "cleave.js": "^1.1.3",
     "codemirror": "^5.35.0",
     "cropperjs": "^1.6.1",
     "crossfilter2": "^1.4.5",
     "d3": "^7.9.0",
+    "d3-transition": "^3.0.1",
     "d3-voronoi": "^1.1.4",
     "devbridge-autocomplete": "^2.0.1",
     "esbuild": "^0.28.1",
-    "esbuild-plugin-alias": "^0.2.1",
     "esbuild-sass-plugin": "^3.3.1",
-    "esbuild-vue": "^1.2.2",
     "flightjs": "^1.5.2",
     "geocomplete": "^1.7.0",
     "gobierto-vizzs": "^3.4.0",
+    "grid-layout-plus": "^1.1.1",
     "html-to-image": "^1.9.0",
     "i18n-js": "^3.0.3",
-    "jest": "^27.0.3",
     "jqtree": "^1.4.5",
     "jquery": "^3.5.0",
     "jsgrid": "^1.5.3",
@@ -40,7 +39,8 @@
     "lodash": "^4.18.1",
     "magnific-popup": "^1.1.0",
     "mailcheck": "^1.1.1",
-    "mapbox-gl": "^1.4.1",
+    "maplibre-gl": "^5.24.2",
+    "mitt": "^3.0.1",
     "mustache": "^2.3.0",
     "normalize.css": "^8.0.1",
     "perspective-map": "^1.2.0",
@@ -52,27 +52,28 @@
     "sticky-kit": "^1.1.3",
     "tipsy-1a": "^1.0.0",
     "turbolinks": "^5.1.1",
+    "unplugin-vue": "^8.1.0",
     "velocity-animate": "^1.5.1",
     "velocity-ui-pack": "^1.2.2",
-    "vue": "^2.5.16",
-    "vue-axe": "^2.4.4",
-    "vue-grid-layout": "^2.3.11",
-    "vue-mapbox": "^0.4.1",
-    "vue-router": "^3.1.3",
-    "vue2-leaflet": "^2.2.1",
+    "vue": "^3.5.49",
+    "vue-router": "^4.6.5",
     "wicket": "^1.3.5"
   },
   "devDependencies": {
     "@eslint/js": "^9.5.0",
+    "@finos/perspective": "0.6.2",
+    "@finos/perspective-viewer-datagrid": "0.6.2",
     "eslint": "^9.5.0",
     "eslint-plugin-vue": "^9.26.0",
     "globals": "^15.6.0",
     "husky": "^9.0.11",
+    "jsdom": "^31.3.0",
     "lint-staged": "^15.2.7",
     "stylelint": "^16.6.1",
     "stylelint-config-recommended": "^14.0.1",
     "stylelint-config-standard-scss": "^13.1.0",
-    "vue-template-compiler": "^2.7.16"
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   },
   "scripts": {
     "build": "node esbuild.config.mjs",
@@ -80,13 +81,13 @@
     "eslint": "eslint 'app/javascript/**/*.{js,vue}'",
     "stylelint": "stylelint 'app/**/*.{css,scss}'",
     "check_i18n": "script/check_i18n.sh",
-    "test": "jest",
-    "test:watch": "jest --watch"
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "lint-staged": {
     "app/javascript/**/*.{js,vue}": [
       "eslint --fix",
-      "jest --bail --findRelatedTests"
+      "vitest related --run --bail=1"
     ],
     "app/**/*.{css,scss}": [
       "stylelint --fix"
@@ -96,9 +97,10 @@
     ]
   },
   "resolutions": {
-    "marked": "3.0.8"
+    "marked": "3.0.8",
+    "postcss": "^8.5.32"
   },
   "engines": {
-    "node": ">=18.18"
+    "node": ">=26"
   }
 }

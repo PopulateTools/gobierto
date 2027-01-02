@@ -5,6 +5,45 @@
     }
   }
 
+  // The text of the input is transparent, and the layer over it shows the same
+  // text. Both need the same box, or their texts would not match
+  .interval-input {
+    position: relative;
+    color: fieldtext;
+
+    input,
+    .interval-input-text {
+      height: 30px;
+      padding: 0 1em;
+      text-align: center;
+    }
+
+    input {
+      color: transparent;
+      caret-color: fieldtext;
+
+      // Light enough to read the layer, as browsers turn the selected text white
+      &::selection {
+        color: transparent;
+        background: $color_main_soft;
+      }
+    }
+  }
+
+  .interval-input-text {
+    position: absolute;
+    inset: 0 0 auto;
+    border: 1px solid transparent;
+    line-height: 28px;
+    white-space: pre;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .interval-input-separator {
+    color: $color_text;
+  }
+
   .jsgrid-cell {
     &.break {
       word-break: break-all;

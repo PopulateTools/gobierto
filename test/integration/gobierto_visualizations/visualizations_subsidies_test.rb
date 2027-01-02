@@ -49,12 +49,16 @@ class GobiertoVisualizations::VisualizationsSubsidiesTest < ActionDispatch::Inte
     }
   end
 
+  def fills_column?(svg)
+    svg.evaluate_script("Math.abs(this.getBoundingClientRect().width - this.parentElement.parentElement.getBoundingClientRect().width) < 1")
+  end
+
   def test_summary
     with(site: site, js: true) do
       visit @summary_path
 
       ## Active tab is Summary
-      assert find(".visualizations-home-nav--tab.is-active").text, 'RESUMEN'
+      assert has_css?(".visualizations-home-nav--tab.is-active", text: /Resumen/i)
 
       # Box
       metrics_box = find(".metric_box", match: :first)
@@ -83,6 +87,31 @@ class GobiertoVisualizations::VisualizationsSubsidiesTest < ActionDispatch::Inte
 
       assert first_beneficiary.has_content?('1')
       assert first_beneficiary.has_content?('146,00 €')
+
+      # Treemap, which is drawn again when the filters change
+      treemap = find("#gobierto-visualizations-treemap-categories")
+
+      assert treemap.has_css?(".treemap-item", text: "16 Subvenciones")
+
+      find(".gobierto-filter-checkbox--label", text: "CULTURA").click
+
+      assert find(".metric_box", match: :first).has_content?("2\nsubvenciones por importe de")
+      assert treemap.has_no_css?(".treemap-item", text: "16 Subvenciones")
+      assert treemap.has_css?(".treemap-item")
+    end
+  end
+
+  def test_charts_fill_their_column_when_the_summary_is_not_the_first_page
+    with(site: site, js: true) do
+      visit @subsidies_path
+
+      find("li.visualizations-home-nav--tab", match: :first).click
+
+      %w(category-bars amount-distribution-bars).each do |id|
+        assert(has_css?("##{id} svg") { |svg| fills_column?(svg) }, "#{id} does not fill its column")
+      end
+
+      assert has_css?("#gobierto-visualizations-treemap-categories .treemap-item")
     end
   end
 
@@ -97,7 +126,7 @@ class GobiertoVisualizations::VisualizationsSubsidiesTest < ActionDispatch::Inte
       assert page.has_content?('DATE')
 
       # Active tab is Subsidies
-      assert find(".visualizations-home-nav--tab.is-active").text, 'SUBSIDIES'
+      assert has_css?(".visualizations-home-nav--tab.is-active", text: /Subsidies/i)
       first_subsidy = find(".gobierto-table__tr", match: :first)
 
       # Beneficiary
@@ -114,7 +143,7 @@ class GobiertoVisualizations::VisualizationsSubsidiesTest < ActionDispatch::Inte
       first_subsidy.find(".gobierto-table__td", match: :first).find("a.gobierto-table__a").click
 
       # Active tab is still Subsidies
-      assert find(".visualizations-home-nav--tab.is-active").text, 'SUBSIDIES'
+      assert has_css?(".visualizations-home-nav--tab.is-active", text: /Subsidies/i)
 
       # Url is updated
       assert_equal current_path, "/visualizaciones/subvenciones/subvenciones/2016120195008"

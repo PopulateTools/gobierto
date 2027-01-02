@@ -53,7 +53,7 @@
 
 <script>
 export default {
-  name: "Autocomplete",
+  name: "AutocompleteInput",
   props: {
     label: {
       type: String,
@@ -76,6 +76,7 @@ export default {
       default: null
     }
   },
+  emits: ["input", "change"],
   data() {
     return {
       results: this.items,

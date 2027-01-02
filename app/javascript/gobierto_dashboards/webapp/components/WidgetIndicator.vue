@@ -27,9 +27,11 @@
         <label class="dashboards-maker--widget__form-title">{{
           typeLabel
         }}</label>
-        <template v-for="({ name }, key) in subtypes">
+        <template
+          v-for="({ name }, key) in subtypes"
+          :key="key"
+        >
           <label
-            :key="key"
             name="widget-indicator-input-radio"
             class="dashboards-maker--widget__form-label"
           >
@@ -46,9 +48,9 @@
         </template>
       </div>
       <div class="dashboards-maker--widget__form-submit">
-        <Button>
+        <DashboardButton>
           {{ saveLabel }}
-        </Button>
+        </DashboardButton>
       </div>
     </form>
   </div>
@@ -57,14 +59,15 @@
 <script>
 import { Autocomplete } from '../../../lib/vue/components';
 import { Widgets } from '../lib/widgets';
-import Button from './Button.vue';
+import DashboardButton from './Button.vue';
 
 export default {
   name: "WidgetIndicator",
   components: {
-    Button,
+    DashboardButton,
     Autocomplete
   },
+  inheritAttrs: false,
   props: {
     subtype: {
       type: String,
@@ -79,6 +82,7 @@ export default {
       default: () => []
     }
   },
+  emits: ["change"],
   data() {
     return {
       subtypes: Widgets.INDICATOR.subtypes,

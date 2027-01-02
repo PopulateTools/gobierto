@@ -11,12 +11,12 @@
       :items="items"
       :items-filter="itemsFilter"
       :year="year"
-      @change-table-handler="changeTableComponent"
     />
   </div>
 </template>
 
 <script>
+import { markRaw } from 'vue';
 // ESBuild does not work properly with dynamic components
 import TableFirstLevel from './TableFirstLevel.vue';
 import TableSecondLevel from './TableSecondLevel.vue';
@@ -26,7 +26,7 @@ const COMPONENTS_TABLE = [
   TableFirstLevel,
   TableSecondLevel,
   TableItem
-];
+].map(component => markRaw(component));
 
 // const COMPONENTS_TABLE = [
 //   () => import('./TableFirstLevel.vue'),
@@ -35,7 +35,7 @@ const COMPONENTS_TABLE = [
 // ];
 
 export default {
-  name: 'Table',
+  name: 'CostsTable',
   props: {
     items: {
       type: Array,
@@ -102,9 +102,6 @@ export default {
     }
   },
   methods: {
-    changeTableComponent(value) {
-      this.currentComponent = COMPONENTS_TABLE[value];
-    },
     changeTitleSecondLevel(id) {
       const filterItems = this.itemsFilter.filter(element => element.ordreagrup === id)
 

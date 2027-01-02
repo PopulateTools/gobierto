@@ -11,13 +11,31 @@ module GobiertoData
       information_schema.schemata
       pg_stat_activity
       pg_roles
-    )
+    ).freeze
+
+    BLACKLISTED_TABLE_PREFIXES = %w(pg_ information_schema scalegrid).freeze
 
     BLACKLISTED_FUNCTIONS = %w(
       version
       current_database
-    )
+      set_config
+    ).freeze
 
+    # The functions that end in "_to_" run the query or read the table they
+    # receive as text
+    BLACKLISTED_FUNCTION_PREFIXES = %w(
+      pg_
+      current_
+      inet_
+      get
+      query_to_
+      table_to_
+      cursor_to_
+      schema_to_
+      database_to_
+      dblink
+      lo_
+    ).freeze
 
     class << self
 
@@ -27,9 +45,7 @@ module GobiertoData
           raise ActiveRecord::StatementInvalid.new("Query not allowed")
         end
 
-        with_connection(db_config(site), fallback: null_query, connection_key: connection_key_from_options(write, include_draft)) do
-          connection_pool.connection.execute("SET search_path TO draft, public") if write || include_draft
-
+        with_site_database(db_config(site), fallback: null_query, connection_key: connection_key_from_options(write, include_draft), draft: write || include_draft) do
           event = nil
           if include_stats
             ActiveSupport::Notifications.subscribe("sql.active_record") do |name, start, finish, id, payload|
@@ -39,16 +55,18 @@ module GobiertoData
             end
           end
 
-          execution = connection_pool.connection.execute(query) || null_query
+          execution = connection_pool.lease_connection.execute(query) || null_query
 
-          return execution unless include_stats
-
-          {
-            result: execution,
-            duration: event&.duration,
-            rows: execution.ntuples,
-            status: execution.cmd_status
-          }
+          if include_stats
+            {
+              result: execution,
+              duration: event&.duration,
+              rows: execution.ntuples,
+              status: execution.cmd_status
+            }
+          else
+            execution
+          end
         end
       rescue ActiveRecord::StatementInvalid => e
         failed_query(e.message)
@@ -59,18 +77,16 @@ module GobiertoData
           raise ActiveRecord::StatementInvalid.new("Query not allowed")
         end
 
-        with_connection(db_config(site), fallback: null_query, connection_key: connection_key_from_options(false, include_draft)) do
-          connection_pool.connection.execute("SET search_path TO draft, public") if include_draft
-
+        with_site_database(db_config(site), fallback: null_query, connection_key: connection_key_from_options(false, include_draft), draft: include_draft) do
           csv  = []
           # Get the raw connection (in our case the pg connection object)
-          pg_connection = connection_pool.connection.raw_connection
+          pg_connection = connection_pool.lease_connection.raw_connection
           pg_connection.copy_data("COPY (#{query}) TO STDOUT WITH (FORMAT CSV, HEADER TRUE, DELIMITER '#{csv_options_params[:col_sep]}', FORCE_QUOTE *);") do
             while row = pg_connection.get_copy_data
               csv.push(row)
             end
           end
-          return csv.join('')
+          csv.join("")
         end
       rescue ActiveRecord::StatementInvalid, PG::Error => e
         failed_query(e.message)
@@ -92,7 +108,7 @@ module GobiertoData
         result.each_row do |row|
           row_index += 1
           row.each_with_index do |value, col_index|
-            sheet.add_cell(row_index, col_index, value)
+            sheet.add_cell(row_index, col_index, xlsx_value(value))
           end
         end
 
@@ -104,10 +120,10 @@ module GobiertoData
       def execute_write_query_from_file_using_stdin(site, query, file_path: nil, include_draft: false)
         return unless file_path.present?
 
-        with_connection(db_config(site), fallback: configuration_missing_error, connection_key: :write_db_config) do
-          connection_pool.connection.execute("CREATE SCHEMA IF NOT EXISTS draft") if include_draft
+        with_site_database(db_config(site), fallback: configuration_missing_error, connection_key: :write_db_config) do
+          connection_pool.lease_connection.execute("CREATE SCHEMA IF NOT EXISTS draft") if include_draft
 
-          raw_connection = connection_pool.connection.raw_connection
+          raw_connection = connection_pool.lease_connection.raw_connection
 
           execution = raw_connection.copy_data(query) do
             File.open(file_path, "r").each do |line|
@@ -123,9 +139,8 @@ module GobiertoData
       end
 
       def tables(site, include_draft: false)
-        with_connection(db_config(site), connection_key: connection_key_from_options(false, include_draft)) do
-          connection_pool.connection.execute("SET search_path TO draft, public") if include_draft
-          connection_pool.connection.tables
+        with_site_database(db_config(site), connection_key: connection_key_from_options(false, include_draft), draft: include_draft) do
+          connection_pool.lease_connection.tables
         end
       end
 
@@ -134,19 +149,34 @@ module GobiertoData
       end
 
       def test_connection_config(config, connection_key = :read_db_config)
-        with_connection(config&.with_indifferent_access, connection_key: connection_key) do
-          connection_pool.connection.present?
+        with_site_database(config&.with_indifferent_access, connection_key: connection_key) do
+          connection_pool.lease_connection.present?
         end
       end
 
       private
 
-      def with_connection(db_conf, fallback: nil, connection_key: :read_db_config)
+      def with_site_database(db_conf, fallback: nil, connection_key: :read_db_config, draft: false)
         return fallback if db_conf.nil?
 
         db_conf = db_conf[connection_key] if db_conf.has_key?(connection_key)
-        establish_connection(db_conf)
-        yield
+        # Establishing a connection replaces the pool, and replacing it waits
+        # until the connections checked out from the replaced pool are released
+        establish_connection(db_conf) unless connected_with?(db_conf)
+        # A savepoint inside an open transaction, so a failed query leaves the
+        # connection usable for the next call
+        connection_pool.lease_connection.transaction(requires_new: true) do
+          # The pool outlives each call, so every call sets its own search path
+          connection_pool.lease_connection.execute(draft ? "SET search_path TO draft, public" : "RESET search_path")
+          yield
+        end
+      end
+
+      def connected_with?(db_conf)
+        # There is no pool when the only configuration established was invalid
+        pool = connection_handler.retrieve_connection_pool(name)
+        # Active Record drops the url from the configuration when it is nil
+        pool.present? && pool.db_config.configuration_hash.compact == db_conf.symbolize_keys.compact
       end
 
       def connection_key_from_options(write, include_draft)
@@ -167,32 +197,48 @@ module GobiertoData
         failed_query(I18n.t("activerecord.errors.models.gobierto_data/connection.missing_configuration"))
       end
 
+      # Excel shows a date without a cell format as a number
+      def xlsx_value(value)
+        value.acts_like?(:date) || value.acts_like?(:time) ? value.to_fs(:db) : value
+      end
+
       def secure_query?(query)
         parsed_query = PgQuery.parse(query)
+        return false if parsed_query.tables.empty?
 
-        secure_tables_called?(parsed_query) &&
-          secure_functions_called?(parsed_query)
+        nodes = query_nodes(parsed_query.tree.to_h)
+
+        secure_tables_called?(nodes) && secure_functions_called?(nodes)
       rescue PgQuery::ParseError
         # Invalid queries are considered insecure
         false
       end
 
-      def secure_tables_called?(parsed_query)
-        return false if parsed_query.tables.empty?
-        return false if parsed_query.tables.any? { |t| BLACKLISTED_TABLES.include?(t) }
-        return false if parsed_query.tables.any? { |t| t.starts_with?("pg_") || t.starts_with?("information_schema") || t.starts_with?("scalegrid") }
-
-        true
+      # PgQuery#tables and PgQuery#functions skip some subqueries, such as those
+      # inside ROW(), so the whole tree of the query is checked
+      def query_nodes(tree)
+        case tree
+        when Hash then [tree] + tree.values.flat_map { |value| query_nodes(value) }
+        when Array then tree.flat_map { |value| query_nodes(value) }
+        else []
+        end
       end
 
-      def secure_functions_called?(parsed_query)
-        parsed_query.functions.none? do |f|
-          BLACKLISTED_FUNCTIONS.include?(f) ||
-            f.starts_with?("pg_") ||
-            f.starts_with?("current_") ||
-            f.starts_with?("inet_") ||
-            f.starts_with?("get")
+      def secure_tables_called?(nodes)
+        tables = nodes.select { |node| node.has_key?(:relname) }.map do |node|
+          [node[:schemaname], node[:relname]].compact_blank.join(".")
         end
+
+        tables.none? { |table| BLACKLISTED_TABLES.include?(table) || table.start_with?(*BLACKLISTED_TABLE_PREFIXES) }
+      end
+
+      def secure_functions_called?(nodes)
+        functions = nodes.select { |node| node.has_key?(:funcname) }.map do |node|
+          # The parser adds pg_catalog to EXTRACT, TRIM and other functions with their own syntax
+          node[:funcname].map { |name| name.dig(:string, :sval) }.join(".").delete_prefix("pg_catalog.")
+        end
+
+        functions.none? { |function| BLACKLISTED_FUNCTIONS.include?(function) || function.start_with?(*BLACKLISTED_FUNCTION_PREFIXES) }
       end
     end
   end

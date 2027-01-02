@@ -17,8 +17,7 @@
       </thead>
       <tbody>
         <tr
-          v-for="(item, index) in data"
-          v-if="item.ods_code !== 0"
+          v-for="(item, index) in itemsWithOds"
           :key="index"
           class="gobierto-visualizations-table-budgets-ods-tr"
         >
@@ -42,8 +41,8 @@
                 }"
               ></div>
               <div
-                v-for="i in 4"
-                v-if="item[`secondary_ods_${i}`] && item[`secondary_ods_${i}_amount`]"
+                v-for="i in secondaryOds(item)"
+                :key="i"
                 class="ods-segment"
                 :style="{
                   width: `${(item[`secondary_ods_${i}_amount`] / item.amount) * 100}%`,
@@ -98,9 +97,17 @@ export default {
       labelAmount: I18n.t("gobierto_visualizations.visualizations.odss.amount") || ""
     }
   },
+  computed: {
+    itemsWithOds() {
+      return this.data.filter(({ ods_code }) => ods_code !== 0)
+    }
+  },
   methods: {
+    secondaryOds(item) {
+      return [1, 2, 3, 4].filter(i => item[`secondary_ods_${i}`] && item[`secondary_ods_${i}_amount`])
+    },
     parseAmount(value) {
-      return !isNaN(value) ? this.$options.filters.money(value) : this.$options.filters.truncate(value)
+      return !isNaN(value) ? this.money(value) : this.truncate(value)
     },
 
     showTooltip(event, item) {
@@ -180,64 +187,3 @@ export default {
   }
 }
 </script>
-
-<style scoped>
-.gobierto-visualizations-table-budgets-ods th {
-  text-align: left;
-}
-
-.ods-bar-container {
-  display: flex;
-  width: 100%;
-  height: 24px;
-  border-radius: 4px;
-  overflow: hidden;
-  cursor: pointer;
-}
-
-.ods-segment {
-  height: 100%;
-}
-
-.ods-tooltip {
-  position: absolute;
-  z-index: 1000;
-  background-color: white;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  padding: 10px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-  min-width: 400px;
-  max-width: 500px;
-  font-size: 14px;
-}
-
-.ods-tooltip-content h4 {
-  margin-top: 0;
-  margin-bottom: 8px;
-  font-size: 14px;
-  border-bottom: 1px solid #eee;
-  padding-bottom: 4px;
-}
-
-.ods-tooltip-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.ods-tooltip-table th,
-.ods-tooltip-table td {
-  padding: 4px 8px;
-  text-align: left;
-  border-bottom: 1px solid #eee;
-}
-
-.ods-tooltip-table th {
-  font-weight: bold;
-  background-color: #f5f5f5;
-}
-
-.primary-ods {
-  font-weight: bold;
-}
-</style>

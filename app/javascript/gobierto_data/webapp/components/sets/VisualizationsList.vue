@@ -16,35 +16,43 @@
           </template>
           <template v-else>
             <template v-if="privateVisualizations.length">
-              <template v-for="{ config, items, name, privacy_status, id, user_id } in privateVisualizations">
+              <template
+                v-for="{ config, items, name, privacy_status, id, user_id } in privateVisualizations"
+                :key="id"
+              >
                 <div
-                  :key="id"
                   class="gobierto-data-visualization--container"
                 >
                   <router-link
+                    v-slot="{ href, navigate }"
                     :to="`/datos/${$route.params.id}/v/${id}`"
-                    class="gobierto-data-visualizations-name"
-                    @click.native="loadViz(name, user_id)"
+                    custom
                   >
-                    <CardVisualization>
-                      <template #title>
-                        {{ name }}
-                      </template>
-                      <template v-if="config.base64">
-                        <img
-                          class="gobierto-data-visualization--image"
-                          :src="config.base64"
-                        >
-                      </template>
-                      <template v-else>
-                        <Visualizations
-                          :items="items"
-                          :config="config"
-                          :object-columns="objectColumns"
-                          :config-map="configMap"
-                        />
-                      </template>
-                    </CardVisualization>
+                    <a
+                      :href="href"
+                      class="gobierto-data-visualizations-name"
+                      @click="navigate($event); loadViz(name, user_id)"
+                    >
+                      <CardVisualization>
+                        <template #title>
+                          {{ name }}
+                        </template>
+                        <template v-if="config.base64">
+                          <img
+                            class="gobierto-data-visualization--image"
+                            :src="config.base64"
+                          >
+                        </template>
+                        <template v-else>
+                          <Visualizations
+                            :items="items"
+                            :config="config"
+                            :object-columns="objectColumns"
+                            :config-map="configMap"
+                          />
+                        </template>
+                      </CardVisualization>
+                    </a>
                   </router-link>
                   <div class="gobierto-data-visualization--icons">
                     <PrivateIcon
@@ -80,32 +88,41 @@
       </template>
       <div class="gobierto-data-visualization--grid">
         <template v-if="publicVisualizations.length">
-          <template v-for="{ config, items, name, id, user_id } in publicVisualizations">
-            <div :key="id">
+          <template
+            v-for="{ config, items, name, id, user_id } in publicVisualizations"
+            :key="id"
+          >
+            <div>
               <router-link
+                v-slot="{ href, navigate }"
                 :to="`/datos/${$route.params.id}/v/${id}`"
-                class="gobierto-data-visualizations-name"
-                @click.native="loadViz(name, user_id)"
+                custom
               >
-                <CardVisualization>
-                  <template #title>
-                    {{ name }}
-                  </template>
-                  <template v-if="config.base64">
-                    <img
-                      class="gobierto-data-visualization--image"
-                      :src="config.base64"
-                    >
-                  </template>
-                  <template v-else>
-                    <Visualizations
-                      :items="items"
-                      :config="config"
-                      :object-columns="objectColumns"
-                      :config-map="configMap"
-                    />
-                  </template>
-                </CardVisualization>
+                <a
+                  :href="href"
+                  class="gobierto-data-visualizations-name"
+                  @click="navigate($event); loadViz(name, user_id)"
+                >
+                  <CardVisualization>
+                    <template #title>
+                      {{ name }}
+                    </template>
+                    <template v-if="config.base64">
+                      <img
+                        class="gobierto-data-visualization--image"
+                        :src="config.base64"
+                      >
+                    </template>
+                    <template v-else>
+                      <Visualizations
+                        :items="items"
+                        :config="config"
+                        :object-columns="objectColumns"
+                        :config-map="configMap"
+                      />
+                    </template>
+                  </CardVisualization>
+                </a>
               </router-link>
             </div>
           </template>
@@ -125,6 +142,7 @@ import Visualizations from '../commons/Visualizations.vue';
 import PrivateIcon from '../commons/PrivateIcon.vue';
 import { getUserId } from '../../../lib/helpers';
 import CardVisualization from '../../layouts/CardVisualization.vue';
+import { EventBus } from '../../../lib/event_bus';
 
 
 export default {
@@ -137,6 +155,7 @@ export default {
     Loading,
     CardVisualization
   },
+  inheritAttrs: false,
   props: {
     datasetId: {
       type: Number,
@@ -171,6 +190,7 @@ export default {
       default: () => {}
     },
   },
+  emits: ["change-viz", "emit-delete"],
   data() {
     return {
       labelVisEmpty: I18n.t("gobierto_data.projects.visEmpty") || "",
@@ -199,9 +219,9 @@ export default {
       document.getElementById('gobierto-datos-app').scrollIntoView();
       const userId = Number(getUserId())
       this.$emit('change-viz', 1)
-      this.$root.$emit('loadVizName', vizName)
+      EventBus.emit('loadVizName', vizName)
       if (userId !== 0 && userId !== user) {
-        this.$root.$emit('enabledForkVizButton', true)
+        EventBus.emit('enabledForkVizButton', true)
       }
     },
     emitDeleteHandlerVisualization(id) {

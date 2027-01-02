@@ -292,12 +292,14 @@ module GobiertoPeople
         end
 
         GobiertoCalendars::Event.person_events.destroy_all
-        visit @path
-        within '.filter_boxed' do
-          assert has_no_link? 'Government Team'
-          assert has_no_link? 'Opposition'
-          assert has_no_link? 'Executive'
-          assert has_link? 'All'
+        Timecop.travel(PersonEventsController::PRESENT_GROUPS_CACHE_TTL.from_now + 1.minute) do
+          visit @path
+          within ".filter_boxed" do
+            assert has_no_link? "Government Team"
+            assert has_no_link? "Opposition"
+            assert has_no_link? "Executive"
+            assert has_link? "All"
+          end
         end
       end
     end

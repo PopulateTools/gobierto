@@ -2,12 +2,12 @@ class User::Verification < ApplicationRecord
   belongs_to :user
   belongs_to :site
 
-  serialize :verification_data, Hash
+  serialize :verification_data, type: Hash, coder: YAML
 
   scope :sorted, -> { order(created_at: :desc) }
   scope :by_site, ->(site) { where(site: site) }
 
-  enum verification_type: { census: 0, id_number: 1 }
+  enum :verification_type, { census: 0, id_number: 1 }
 
   def self.current_by_site(site)
     by_site(site).sorted.first

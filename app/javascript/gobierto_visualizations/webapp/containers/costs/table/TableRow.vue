@@ -3,9 +3,11 @@
     class="gobierto-visualizations-table"
     :class="{'gobierto-visualizations-table--subheader': blueHeader }"
   >
-    <template v-for="{ nomact, codiact, costdirecte, costindirecte, costtotal, total, index, costperhabit, ingressos, actintermitja, agrupacio, ordreagrup, totalPerHabitant, any_ } in items">
+    <template
+      v-for="{ nomact, codiact, costdirecte, costindirecte, costtotal, total, costperhabit, ingressos, actintermitja, agrupacio, ordreagrup, totalPerHabitant, any_ } in items"
+      :key="nomact"
+    >
       <tr
-        :key="nomact"
         class="gobierto-visualizations-tablerow--header"
         :class="{'act-has-children': hasChildren(total), 'gobierto-visualizations-tablesecondlevel--header': blueHeader }"
       >
@@ -33,10 +35,8 @@
         <template v-else>
           <td class="gobierto-visualizations-table-header--nav">
             <router-link
-              :to="{ name: 'TableItem', params: { item: codiact, id: ordreagrup, section: agrupacio, year: any_, description: nomact } }"
+              :to="{ name: 'TableItem', params: { item: codiact, id: ordreagrup, year: any_ } }"
               class="gobierto-visualizations-table-header--link"
-              tag="a"
-              @click.native="loadTable(2)"
             >
               <span class="gobierto-visualizations-table-header--nav-text">{{ nomact }}</span>
             </router-link>
@@ -46,26 +46,26 @@
           :data-th="labelCostDirect"
           class="gobierto-visualizations-table-header--elements gobierto-visualizations-table-color-direct"
         >
-          <span>{{ costdirecte | money }}</span>
+          <span>{{ money(costdirecte) }}</span>
         </td>
         <td
           :data-th="labelCostIndirect"
           class="gobierto-visualizations-table-header--elements gobierto-visualizations-table-color-indirect"
         >
-          <span>{{ costindirecte | money }}</span>
+          <span>{{ money(costindirecte) }}</span>
         </td>
         <td
           :data-th="labelCostTotal"
           class="gobierto-visualizations-table-header--elements gobierto-visualizations-table-color-total"
         >
-          <span>{{ costtotal | money }}</span>
+          <span>{{ money(costtotal) }}</span>
         </td>
         <template v-if="total > 0">
           <td
             :data-th="labelCostInhabitant"
             class="gobierto-visualizations-table-header--elements gobierto-visualizations-table-color-inhabitant"
           >
-            <span>{{ totalPerHabitant | money }}</span>
+            <span>{{ money(totalPerHabitant) }}</span>
           </td>
         </template>
         <template v-else>
@@ -73,20 +73,20 @@
             :data-th="labelCostInhabitant"
             class="gobierto-visualizations-table-header--elements gobierto-visualizations-table-color-inhabitant"
           >
-            <span>{{ costperhabit | money }}</span>
+            <span>{{ money(costperhabit) }}</span>
           </td>
         </template>
         <td
           :data-th="labelIncome"
           class="gobierto-visualizations-table-header--elements gobierto-visualizations-table-color-income"
         >
-          <span>{{ ingressos | money }}</span>
+          <span>{{ money(ingressos) }}</span>
         </td>
         <td
           :data-th="labelCoverage"
           class="gobierto-visualizations-table-header--elements gobierto-visualizations-table-color-coverage"
         >
-          <span>{{ calculateCoverage(ingressos, costtotal) }}%</span>
+          <span>{{ calculateCoverage(ingressos, costtotal) }}</span>
         </td>
       </tr>
       <template v-if="showChildren && selectedToggle === actintermitja">
@@ -95,16 +95,14 @@
           class="gobierto-visualizations-table--secondlevel gobierto-visualizations-table--secondlevel-nested"
         >
           <tr
-            v-for="{ nomact, codiact, costdirecte, costindirecte, costtotal, total, index, costperhabit, ingressos, coverage, agrupacio, ordreagrup, any_ } in subItems"
+            v-for="{ nomact, codiact, costdirecte, costindirecte, costtotal, costperhabit, ingressos, ordreagrup, any_ } in subItems"
             :key="codiact"
             class="gobierto-visualizations-tablerow--header"
           >
             <td class="gobierto-visualizations-table--secondlevel-elements gobierto-visualizations-table-header--nav">
               <router-link
-                :to="{ name: 'TableItem', params: { item: codiact, id: ordreagrup, section: agrupacio, year: any_, description: nomact } }"
+                :to="{ name: 'TableItem', params: { item: codiact, id: ordreagrup, year: any_ } }"
                 class="gobierto-visualizations-table-header--link"
-                tag="a"
-                @click="loadTable(2)"
               >
                 <span class="gobierto-visualizations-table-header--nav-text">{{ nomact }}</span>
               </router-link>
@@ -113,37 +111,37 @@
               :data-th="labelCostDirect"
               class="gobierto-visualizations-table-header--elements gobierto-visualizations-table--secondlevel-elements gobierto-visualizations-table-color-direct"
             >
-              <span>{{ costdirecte | money }}</span>
+              <span>{{ money(costdirecte) }}</span>
             </td>
             <td
               :data-th="labelCostIndirect"
               class="gobierto-visualizations-table-header--elements gobierto-visualizations-table--secondlevel-elements gobierto-visualizations-table-color-indirect"
             >
-              <span>{{ costindirecte | money }}</span>
+              <span>{{ money(costindirecte) }}</span>
             </td>
             <td
               :data-th="labelCostTotal"
               class="gobierto-visualizations-table-header--elements gobierto-visualizations-table--secondlevel-elements gobierto-visualizations-table-color-total"
             >
-              <span>{{ costtotal | money }}</span>
+              <span>{{ money(costtotal) }}</span>
             </td>
             <td
               :data-th="labelCostInhabitant"
               class="gobierto-visualizations-table-header--elements gobierto-visualizations-table--secondlevel-elements gobierto-visualizations-table-color-inhabitant"
             >
-              <span>{{ costperhabit | money }}</span>
+              <span>{{ money(costperhabit) }}</span>
             </td>
             <td
               :data-th="labelIncome"
               class="gobierto-visualizations-table-header--elements gobierto-visualizations-table--secondlevel-elements gobierto-visualizations-table-color-income"
             >
-              <span>{{ ingressos | money }}</span>
+              <span>{{ money(ingressos) }}</span>
             </td>
             <td
               :data-th="labelCoverage"
               class="gobierto-visualizations-table-header--elements gobierto-visualizations-table--secondlevel-elements gobierto-visualizations-table-color-coverage"
             >
-              <span>{{ calculateCoverage(ingressos, costtotal) }}%</span>
+              <span>{{ calculateCoverage(ingressos, costtotal) }}</span>
             </td>
           </tr>
         </tbody>
@@ -153,6 +151,7 @@
 </template>
 <script>
 import { VueFiltersMixin } from '../../../../../lib/vue/filters'
+import { costCoverage } from '../../../lib/utils'
 
 export default {
   name: "TableRow",
@@ -179,6 +178,7 @@ export default {
       default: false
     }
   },
+  emits: ["filter-children"],
   data() {
     return {
       labelTotal: I18n.t("gobierto_visualizations.visualizations.costs.total") || "",
@@ -218,13 +218,12 @@ export default {
       this.valueActIntermedia = this.selectedToggle
       this.$emit('filter-children', this.selectedToggle)
     },
-    loadTable(value) {
-      this.$emit('load-table', value)
-    },
     calculateCoverage(income, cost) {
-      let coverage = ((income * 100) / cost).toFixed(2)
-      coverage = +coverage
-      return coverage === 0 ? coverage.toFixed(0) : coverage.toFixed(2)
+      const coverage = costCoverage(income, cost)
+      if (coverage === null) return "—"
+
+      const rounded = +coverage.toFixed(2)
+      return `${rounded === 0 ? rounded.toFixed(0) : rounded.toFixed(2)}%`
     }
   }
 }

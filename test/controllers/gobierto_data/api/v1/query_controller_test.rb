@@ -58,6 +58,22 @@ module GobiertoData
           end
         end
 
+        def test_index_is_sent_again_only_when_a_dataset_changes
+          with(site: site) do
+            path = gobierto_data_api_v1_root_path(sql: "SELECT COUNT(*) AS test_count FROM users", format: :json)
+            get path
+            headers = { "If-None-Match" => response.headers["ETag"], "If-Modified-Since" => response.headers["Last-Modified"] }
+
+            get path, headers: headers
+            assert_response :not_modified
+
+            site.datasets.first.touch
+
+            get path, headers: headers
+            assert_response :success
+          end
+        end
+
         def test_index_csv_format
           with(site: site) do
             get gobierto_data_api_v1_root_path(sql: "SELECT id, name FROM users", format: :csv), as: :csv

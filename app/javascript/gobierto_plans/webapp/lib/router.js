@@ -1,7 +1,4 @@
-import Vue from 'vue';
-import VueRouter from 'vue-router';
-
-Vue.use(VueRouter);
+import { createRouter as createVueRouter, createWebHistory } from 'vue-router';
 
 // ESBuild does not work properly with dynamic components
 import Main from '../Main.vue';
@@ -34,8 +31,8 @@ export const routes = {
 }
 
 // https://router.vuejs.org/guide/essentials/nested-routes.html
-export const createRouter = ({ dashboards = false }) => new VueRouter({
-  mode: "history",
+export const createRouter = ({ dashboards = false }) => createVueRouter({
+  history: createWebHistory(),
   routes: [
     {
       path: "/planes/:slug?/:year?",
@@ -78,7 +75,7 @@ export const createRouter = ({ dashboards = false }) => new VueRouter({
               component: Groups,
               children: [
                 {
-                  path: "/",
+                  path: "",
                   name: routes.TABLE,
                   component: GroupsByTerm,
                   meta: {
@@ -110,11 +107,9 @@ export const createRouter = ({ dashboards = false }) => new VueRouter({
     // Only do autoscroll on the plan
     if ([routes.PROJECTS, routes.CATEGORIES].includes(to.name)) {
       return {
-        selector: ".node-breadcrumb",
+        el: ".node-breadcrumb",
         behavior: "smooth",
-        offset: {
-          y: 16
-        }
+        top: 16
        }
     }
   },

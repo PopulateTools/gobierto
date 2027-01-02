@@ -24,7 +24,7 @@ module GobiertoAdmin
         :published_on
       )
 
-      delegate :persisted?, :cache_service, to: :page
+      delegate :persisted?, to: :page
 
       validates :site, :visibility_level, :collection_id, presence: true
       validate :confirm_presence_of_homepage
@@ -122,7 +122,6 @@ module GobiertoAdmin
           @page.save
 
           save_section_item(@page.id, section, parent)
-          cache_service.delete_including("gobierto_cms/pages/meta_welcome") if page == site.configuration.welcome_page
 
           @page
         else
@@ -135,7 +134,7 @@ module GobiertoAdmin
       def confirm_presence_of_homepage
         if site.try(:configuration)
           if page == GlobalID::Locator.locate(site.configuration.try(:home_page_item_id)) && visibility_level == "draft"
-            errors[:base] << I18n.t("errors.messages.page_as_homepage")
+            errors.add(:base, I18n.t("errors.messages.page_as_homepage"))
           end
         end
       end

@@ -37,10 +37,12 @@
           :class="{ 'is-clickable': hasPermalink }"
           class="gobierto-table__tr"
         >
-          <template v-for="[id, { type, cssClass }] in arrayColumnsFiltered">
+          <template
+            v-for="[id, { type, cssClass }] in arrayColumnsFiltered"
+            :key="id"
+          >
             <template v-if="type === 'money'">
               <td
-                :key="id"
                 :class="cssClass"
                 class="gobierto-table__td"
               >
@@ -50,19 +52,18 @@
                     class="gobierto-table__a"
                     @click.prevent="handleTableItem(item)"
                   >
-                    {{ item[id] | money }}
+                    {{ money(item[id]) }}
                   </a>
                 </template>
                 <template v-else>
                   <span>
-                    {{ item[id] | money }}
+                    {{ money(item[id]) }}
                   </span>
                 </template>
               </td>
             </template>
             <template v-else-if="type === 'date'">
               <td
-                :key="id"
                 :class="cssClass"
                 class="gobierto-table__td"
               >
@@ -72,19 +73,18 @@
                     class="gobierto-table__a"
                     @click.prevent="handleTableItem(item)"
                   >
-                    {{ item[id] | date }}
+                    {{ date(item[id]) }}
                   </a>
                 </template>
                 <template v-else>
                   <span>
-                    {{ item[id] | date }}
+                    {{ date(item[id]) }}
                   </span>
                 </template>
               </td>
             </template>
             <template v-else-if="type === 'truncate'">
               <td
-                :key="id"
                 class="gobierto-table__td"
               >
                 <template v-if="hasPermalink">
@@ -106,7 +106,6 @@
             </template>
             <template v-else>
               <td
-                :key="id"
                 :class="cssClass"
                 class="gobierto-table__td"
               >
@@ -163,7 +162,7 @@ import SortIcon from './SortIcon.vue'
 const collator = new Intl.Collator(I18n.locale)
 
 export default {
-  name: 'Table',
+  name: 'SortableTable',
   components: {
     SortIcon,
     TableColumnsSelector,
@@ -215,6 +214,7 @@ export default {
       default: null
     },
   },
+  emits: ["on-href-click"],
   data() {
     return {
       mapColumns: new Map(),

@@ -4,6 +4,7 @@ import 'jsgrid';
 import { filter as _filter, extend, groupBy, isEmpty, isEqual, map, max, mean, sum, sumBy, uniqBy } from 'lodash';
 import { d3locale } from '../../lib/shared';
 import { AmountDistributionBars } from '../../lib/visualizations';
+import { createIntervalInput, isInInterval, parseInterval } from './components/intervalInput.js';
 
 /**
  * NOTE: dc@4 has been imported via CDN due to d3 compatibility issues
@@ -607,7 +608,7 @@ window.GobiertoBudgets.InvoicesController = (function() {
                   .indexOf(filter.provider_id.toLowerCase()) > -1) &&
               (!filter.date || row.datel10n.indexOf(filter.date) > -1) &&
               (filter.paid === undefined || row.paid === filter.paid) &&
-              (!filter.value || row.value === filter.value) &&
+              (!filter.value || isInInterval(row.value, filter.value)) &&
               (!filter.subject.toLowerCase() ||
                 row.subject
                   .toLowerCase()
@@ -681,7 +682,9 @@ window.GobiertoBudgets.InvoicesController = (function() {
           name: "value",
           title: I18n.t("gobierto_budgets.invoices.show.table.fields.value"),
           type: "number",
-          width: 20,
+          width: 30,
+          filterTemplate: _intervalFilterTemplate,
+          filterValue: _intervalFilterValue,
           itemTemplate: function(value) {
             return value.toLocaleString(I18n.locale, {
               style: "currency",
@@ -729,6 +732,26 @@ window.GobiertoBudgets.InvoicesController = (function() {
         resetFilters = isEqual(_empty, $tableHTML.jsGrid("getFilter"));
       }.bind(this)
     );
+  }
+
+  // jsGrid calls the next two functions with the field as `this`
+  function _intervalFilterTemplate() {
+    const $intervalInput = createIntervalInput();
+
+    this.filterControl = $intervalInput.find("input")
+      .attr("aria-label", this.title)
+      .on("keypress", e => {
+        if (e.which === 13) {
+          this._grid.search();
+          e.preventDefault();
+        }
+      });
+
+    return $intervalInput;
+  }
+
+  function _intervalFilterValue() {
+    return parseInterval(this.filterControl.val());
   }
 
   function _abbrevLargeCurrency(num, props = {}, currency = "EUR") {

@@ -2,7 +2,7 @@
 
 Geocoder.configure(
   lookup: :google,
-  api_key: Rails.application.secrets.google_maps_geocoding_api_key || "",
+  api_key: ENV.fetch("GOOGLE_MAPS_GEOCODING_API_KEY", ""),
   timeout: 5,
   units: :km,
   cache: Geocoder::CacheStore::Generic.new(Rails.cache, {})

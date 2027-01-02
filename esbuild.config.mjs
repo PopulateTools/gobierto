@@ -1,7 +1,6 @@
 import * as esbuild from "esbuild"
 import { sassPlugin } from "esbuild-sass-plugin"
-import vue from "esbuild-vue"
-import alias from "esbuild-plugin-alias"
+import vue from "unplugin-vue/esbuild"
 import env from "@intrnl/esbuild-plugin-env"
 import fs from "fs"
 import path from "path"
@@ -23,7 +22,9 @@ fs.readdir(pathEntryPoints, async (_, files) => {
     bundle: true,
     sourcemap: true,
     metafile: true,
-    format: "esm",
+    // The pages load these files as classic scripts, where the variables of an
+    // ES module would be global and replace others of the browser, like Event
+    format: "iife",
     outdir: path.join(process.cwd(), "app/assets/builds"),
     preserveSymlinks: true,
     // splitting: true,
@@ -37,15 +38,24 @@ fs.readdir(pathEntryPoints, async (_, files) => {
       ".svg": "file",
       ".ttf": "file",
     },
+    alias: {
+      // The receipt, the indicators and the attachments have their templates in
+      // the views, so they need the build that includes the compiler
+      vue: "vue/dist/vue.esm-bundler.js",
+    },
     define: {
       global: "window",
+      __VUE_OPTIONS_API__: "true",
+      __VUE_PROD_DEVTOOLS__: "false",
+      __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: "false",
     },
     plugins: [
-      vue(),
-      alias({
-        // enforces Vue package to use the compiler-included build version
-        // https://v2.vuejs.org/v2/guide/installation.html#Runtime-Compiler-vs-Runtime-only
-        vue: path.resolve(process.cwd(), "node_modules/vue/dist/vue.esm.js"),
+      vue({
+        // Keep the spaces between tags, because the design counts on them
+        template: { compilerOptions: {
+          whitespace: "preserve",
+          isCustomElement: tag => tag === "perspective-viewer"
+        } }
       }),
       env({
         // Only inject environment variables from dotenv files
@@ -53,7 +63,10 @@ fs.readdir(pathEntryPoints, async (_, files) => {
       }),
       sassPlugin({
         loadPaths: [path.resolve(process.cwd(), "node_modules")],
-        quietDeps: true
+        quietDeps: true,
+        // Our stylesheets still use @import, global functions and if(), which
+        // Dart Sass 3 removes. They are hundreds of warnings in every build.
+        silenceDeprecations: ["import", "global-builtin", "color-functions", "if-function"]
       }),
     ]
   }

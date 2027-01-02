@@ -8,20 +8,18 @@
         </h2>
       </template>
       <div class="gobierto-data-description">
-        <template>
-          <div
-            v-for="{ column, type } in arrayOfObjectsColumns"
-            :key="column"
-          >
-            <i
-              :class="`fas gobierto-data-columns-icon gobierto-data-columns-icon-${type}`"
-              style="color: var(--color-base);"
-            />
-            <span class="gobierto-data-sidebar-datasets-links-columns-text">
-              {{ column }}
-            </span>
-          </div>
-        </template>
+        <div
+          v-for="{ column, type } in arrayOfObjectsColumns"
+          :key="column"
+        >
+          <i
+            :class="`fas gobierto-data-columns-icon gobierto-data-columns-icon-${type}`"
+            style="color: var(--color-base);"
+          />
+          <span class="gobierto-data-sidebar-datasets-links-columns-text">
+            {{ column }}
+          </span>
+        </div>
       </div>
     </Dropdown>
   </div>
@@ -31,7 +29,7 @@ import Caret from '../commons/Caret.vue';
 import { Dropdown } from '../../../../lib/vue/components';
 
 export default {
-  name: 'Description',
+  name: 'DatasetDescription',
   components: {
     Caret,
     Dropdown

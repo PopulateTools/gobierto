@@ -80,7 +80,7 @@ class Site < ApplicationRecord
   # GobiertoDashboards integration
   has_many :dashboards, dependent: :destroy, class_name: "GobiertoDashboards::Dashboard"
 
-  serialize :configuration_data
+  serialize :configuration_data, coder: YAML
 
   before_save :store_configuration
   after_create :initialize_admins, :create_collections
@@ -92,7 +92,7 @@ class Site < ApplicationRecord
 
   scope :sorted, -> { order(created_at: :desc) }
 
-  enum visibility_level: { draft: 0, active: 1 }
+  enum :visibility_level, { draft: 0, active: 1 }
 
   translates :name, :title
 
@@ -249,7 +249,7 @@ class Site < ApplicationRecord
   def organization_required
     if (self.configuration.modules & %W{ GobiertoBudgets GobiertoObservatory }).any?
       if organization_id.blank?
-        errors[:base] << I18n.t('errors.messages.blank_for_modules')
+        errors.add(:base, I18n.t("errors.messages.blank_for_modules"))
       end
     end
   end

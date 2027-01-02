@@ -7,6 +7,10 @@ module GobiertoAdmin
     module People
       class PeopleSortControllerTest < GobiertoControllerTest
 
+        def site
+          @site ||= sites(:madrid)
+        end
+
         def admin
           @admin ||= gobierto_admin_admins(:natasha)
         end
@@ -42,8 +46,10 @@ module GobiertoAdmin
           assert_equal 1, person1.position
           assert_equal 2, person2.position
 
-          post admin_people_people_sort_url, params: valid_sort_params
-          assert_response :no_content
+          with_current_site(site) do
+            post admin_people_people_sort_url, params: valid_sort_params
+            assert_response :no_content
+          end
 
           person1.reload
           person2.reload

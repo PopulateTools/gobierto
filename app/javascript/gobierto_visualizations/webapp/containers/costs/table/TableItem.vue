@@ -5,8 +5,6 @@
         <router-link
           :to="{ path:`/visualizaciones/costes/${$route.params.year}`}"
           class="gobierto-visualizations-table-header--link-top"
-          tag="a"
-          @click.native="loadTable(0)"
         >
           {{ labelHome }}
         </router-link>
@@ -14,8 +12,6 @@
         <router-link
           :to="{ path:`/visualizaciones/costes/${$route.params.year}/${$route.params.id}`}"
           class="gobierto-visualizations-table-header--link-top"
-          tag="a"
-          @click.native="loadTable(1)"
         >
           {{ agrupacioID }}
         </router-link>
@@ -63,8 +59,7 @@
           <span class="gobierto-visualizations-table-item-title">
             {{ labelObservation }}
           </span>
-          <!-- eslint-disable-next-line -->
-          <span class="gobierto-visualizations-table-item-text" v-html>
+          <span class="gobierto-visualizations-table-item-text">
             {{ observation }}
           </span>
         </div>
@@ -84,7 +79,7 @@
                   {{ labelPersonalCost }}
                 </span>
                 <span class="gobierto-visualizations-table-item-right-table-amount">
-                  {{ costPersonal | money }}
+                  {{ money(costPersonal) }}
                 </span>
               </div>
               <i
@@ -107,7 +102,7 @@
                   {{ labelGoodsServices }}
                 </span>
                 <span class="gobierto-visualizations-table-item-right-table-amount">
-                  {{ goodServices | money }}
+                  {{ money(goodServices) }}
                 </span>
               </div>
               <i
@@ -130,7 +125,7 @@
                   {{ labelExternalServices }}
                 </span>
                 <span class="gobierto-visualizations-table-item-right-table-amount">
-                  {{ externalServices | money }}
+                  {{ money(externalServices) }}
                 </span>
               </div>
               <i
@@ -153,7 +148,7 @@
                   {{ labelTransference }}
                 </span>
                 <span class="gobierto-visualizations-table-item-right-table-amount">
-                  {{ transferences | money }}
+                  {{ money(transferences) }}
                 </span>
               </div>
               <i
@@ -176,7 +171,7 @@
                   {{ labelEquipments }}
                 </span>
                 <span class="gobierto-visualizations-table-item-right-table-amount">
-                  {{ equiptments | money }}
+                  {{ money(equiptments) }}
                 </span>
               </div>
               <i
@@ -199,7 +194,7 @@
                   {{ labelCostIndirect }}
                 </span>
                 <span class="gobierto-visualizations-table-item-right-table-amount">
-                  {{ costIndirect | money }}
+                  {{ money(costIndirect) }}
                 </span>
               </div>
               <i
@@ -222,7 +217,7 @@
                   {{ labelTotal }}
                 </span>
                 <span class="gobierto-visualizations-table-item-right-table-amount">
-                  {{ costTotal | money }}
+                  {{ money(costTotal) }}
                 </span>
               </div>
             </div>
@@ -241,7 +236,7 @@
                   {{ labelPublicTax }}
                 </span>
                 <span class="gobierto-visualizations-table-item-right-table-amount">
-                  {{ calculateTax | money }}
+                  {{ money(calculateTax) }}
                 </span>
               </div>
               <i
@@ -264,7 +259,7 @@
                   {{ labelSubsidies }}
                 </span>
                 <span class="gobierto-visualizations-table-item-right-table-amount">
-                  {{ subsidies | money }}
+                  {{ money(subsidies) }}
                 </span>
               </div>
             </div>
@@ -274,7 +269,7 @@
                   {{ labelTotalIncome }}
                 </span>
                 <span class="gobierto-visualizations-table-item-right-table-amount">
-                  {{ income | money }}
+                  {{ money(income) }}
                 </span>
               </div>
               <i
@@ -306,7 +301,7 @@
                   {{ labelIncomeCost }}
                 </span>
                 <span class="gobierto-visualizations-table-item-right-table-amount">
-                  {{ incomeCost | money }}
+                  {{ money(incomeCost) }}
                 </span>
               </div>
               <i
@@ -329,7 +324,7 @@
                   % {{ labelCoverage }}
                 </span>
                 <span class="gobierto-visualizations-table-item-right-table-amount">
-                  {{ coverage.toFixed(0) }}%
+                  {{ coverageText }}
                 </span>
               </div>
               <i
@@ -356,6 +351,7 @@
 import TableHeader from './TableHeader.vue'
 import TableRow from './TableRow.vue'
 import { VueFiltersMixin } from '../../../../../lib/vue/filters'
+import { costCoverage } from '../../../lib/utils'
 
 export default {
   name: "TableItem",
@@ -414,6 +410,7 @@ export default {
       costIndirect: '',
       income: '',
       costTotal: '',
+      coverage: null,
       showTooltipItem: null,
       showTableHeader: true,
       tooltipTextStaffCost: I18n.t("gobierto_visualizations.visualizations.costs.tooltips_items.staff_cost") || "",
@@ -433,6 +430,9 @@ export default {
     */
     calculateTax() {
       return this.taxs === 0 && this.codiAct !== "44111001" ? this.income - this.subsidies : this.taxs
+    },
+    coverageText() {
+      return this.coverage === null ? "—" : `${this.coverage.toFixed(0)}%`
     }
   },
   created() {
@@ -487,11 +487,8 @@ export default {
       this.income = income || 0
       this.agrupacioID = agrupacio
       this.costTotal = costTotal
-      this.coverage = (income * 100) / costTotal
+      this.coverage = costCoverage(income, costTotal)
       this.codiAct = codiAct
-    },
-    loadTable(value) {
-      this.$emit('change-table-handler', value)
     }
   }
 }

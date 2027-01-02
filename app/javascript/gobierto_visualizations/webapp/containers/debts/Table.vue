@@ -7,9 +7,11 @@
           :key="index"
           class="gobierto-visualizations-table-debts-tr"
         >
-          <template v-for="(value, key) in item">
+          <template
+            v-for="(value, key) in item"
+            :key="key"
+          >
             <td
-              :key="key"
               class="gobierto-visualizations-table-debts-td"
             >
               {{ parseAmount(value) }}
@@ -24,7 +26,7 @@
 import { VueFiltersMixin } from '../../../../lib/vue/filters'
 
 export default {
-  name: "Table",
+  name: "DebtsTable",
   mixins: [VueFiltersMixin],
   props: {
     data: {
@@ -39,7 +41,7 @@ export default {
   },
   methods: {
     parseAmount(value) {
-      return !isNaN(value) ? this.$options.filters.money(value) : this.$options.filters.truncate(value)
+      return !isNaN(value) ? this.money(value) : this.truncate(value)
     },
   }
 }

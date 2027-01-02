@@ -6,7 +6,7 @@
           {{ labelProgress }}
         </div>
         <div class="mandatory-desc">
-          {{ progress | percent }}
+          {{ percent(progress) }}
         </div>
       </div>
       <div class="mandatory-progress">
@@ -19,8 +19,8 @@
           {{ labelStarts }} - {{ labelEnds }}
         </div>
         <div class="mandatory-desc">
-          {{ startsAt | date }} -
-          {{ endsAt | date }}
+          {{ date(startsAt) }} -
+          {{ date(endsAt) }}
         </div>
       </div>
     </div>
@@ -33,10 +33,6 @@ import { NamesMixin } from '../lib/mixins/names';
 
 export default {
   name: "ProjectNativeFields",
-  filters: {
-    date,
-    percent
-  },
   mixins: [NamesMixin],
   props: {
     model: {
@@ -68,6 +64,10 @@ export default {
     this.progress = progress;
     this.startsAt = starts_at;
     this.endsAt = ends_at;
+  },
+  methods: {
+    date,
+    percent
   }
 };
 </script>

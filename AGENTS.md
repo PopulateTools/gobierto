@@ -10,21 +10,21 @@ The codebase is modular by domain. Each major capability lives under its own nam
 
 ### Git
 
-The main branch is `master`. The repository lives at `PopulateTools/gobierto` on GitHub. CI runs on CircleCI.
+The main branch is `master`. The repository lives at `PopulateTools/gobierto` on GitHub. CI runs on GitHub Actions (`.github/workflows/ci.yml`).
 
 ### Key Technologies
 
-- **Backend**: Ruby on Rails 6.1.7.7, Ruby 3.3.4, PostgreSQL, Redis, Sidekiq.
-- **Frontend**: Vue 2.5, esbuild (`jsbundling-rails`), SASS, PureCSS, Turbolinks 5, jQuery, FullCalendar, Leaflet, Mapbox-GL, D3.
+- **Backend**: Ruby on Rails 8.1, Ruby 3.3.4, PostgreSQL, Redis, Sidekiq.
+- **Frontend**: Vue 3, esbuild (`jsbundling-rails`), SASS, PureCSS, Turbolinks 5, jQuery, FullCalendar, Leaflet, MapLibre, D3.
 - **Multi-tenancy**: every site is a `Site` record; everything is scoped through `current_site`. There is no global "organization" concept.
 - **Authentication**: custom, based on `bcrypt` and `Authentication::Authenticable`. The application controller applies `authenticate_user_in_site` before_action globally.
 - **Authorization**: hand-rolled policies under `app/policies/gobierto_admin/`, base class `GobiertoAdmin::BasePolicy`.
 - **Notifications**: in-app notifications via `User::Notification` model + `User::NotificationMailer` + `User::NotificationDigest` service. There is no `noticed` gem.
 - **Testing**: Minitest with `use_transactional_tests = true` (no DatabaseCleaner). Capybara + Selenium for integration tests, VCR for HTTP fixtures, Mocha + Spy for mocking, Timecop for time, WebMock for HTTP guards.
-- **JS testing**: Jest 27 + Babel.
+- **JS testing**: Vitest.
 - **Linting**: RuboCop, ESLint with `eslint-plugin-vue`, Stylelint with `stylelint-config-standard-scss`. Husky + lint-staged enforce checks on commit.
 - **Monitoring**: Appsignal (Ruby + JS).
-- **Deploy**: staging via `script/staging_deploy.sh` (webhook); production via `script/production_deploy.sh`.
+- **Deploy**: staging by pushing to the `staging` branch (see the `deploy-to-staging` skill); production via `script/production_deploy.sh`.
 
 ### Architecture Patterns
 
@@ -51,7 +51,7 @@ For detailed coding standards and best practices, consult the rules in `.agents/
 
 - `rails.mdc` — Ruby/Rails conventions, modular architecture, service objects.
 - `tests.mdc` — Minitest, transactional fixtures, Capybara, VCR, factories.
-- `javascript.mdc` — Vue 2 components, esbuild, ESLint.
+- `javascript.mdc` — Vue 3 components, esbuild, ESLint.
 - `views.mdc` — ERB partials, helpers, assets, Turbolinks-friendly markup.
 - `i18n.mdc` — internationalization with `i18n-tasks`.
 - `gems.mdc` — adding dependencies.
@@ -115,7 +115,7 @@ For detailed coding standards and best practices, consult the rules in `.agents/
 ### When Adding Environment Variables
 
 - Document the variable in `.env.example` with a brief comment.
-- If the variable is read in `config/application.yml` or `config/secrets.yml`, mention it in the PR description (the PR template asks about this).
+- If the variable is read in `config/application.yml`, mention it in the PR description (the PR template asks about this).
 - Ansible roles may need updates for production. Flag this in the PR.
 
 ### When Creating Pull Requests
@@ -123,7 +123,7 @@ For detailed coding standards and best practices, consult the rules in `.agents/
 - **Language**: write PR titles and descriptions in English. Capitalize the title.
 - **Template**: fill in `.github/PULL_REQUEST_TEMPLATE.md` — the "What does this PR do?", "How should this be manually tested?", and configuration-impact checkboxes.
 - **One-time scripts**: if the PR requires a one-off backfill or data migration, paste the exact command in the PR description rather than checking in a rake task.
-- **Manual testing**: include the path or staging URL where the change can be exercised. For UI-visible changes, deploy to staging first via `script/staging_deploy.sh` and link the resulting URL.
+- **Manual testing**: include the path or staging URL where the change can be exercised. For UI-visible changes, deploy to staging first with the `deploy-to-staging` skill and link the resulting URL.
 
 ### What to Avoid
 

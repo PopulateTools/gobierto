@@ -1,44 +1,26 @@
 <template>
   <div class="investments-home-main--map">
-    <l-map
+    <div
       ref="map"
-      :center="center"
-      :options="{
-        scrollWheelZoom: false
-      }"
+      style="height: 100%"
     >
-      <l-tile-layer
-        :url="url"
-        :options="tileOptions"
-        :detect-retina="true"
-      />
-      <l-feature-group
-        v-if="geojsons"
-        ref="features"
-      >
-        <l-geo-json
-          v-for="geojson in geojsons"
-          :key="geojson.index"
-          :geojson="geojson"
-          :options="geojsonOptions"
-        />
-      </l-feature-group>
       <button
         class="btn-tour-virtual"
         @click="goTourVirtual"
       >
         {{ titleTour }}
       </button>
-    </l-map>
+    </div>
   </div>
 </template>
 
 <script>
-import { LMap, LTileLayer, LFeatureGroup, LGeoJson } from 'vue2-leaflet';
 import Wkt from 'wicket';
-import Vue from 'vue';
+import { h, render } from 'vue';
 import GalleryItem from './GalleryItem.vue';
-import { Icon } from 'leaflet';
+import { Icon, featureGroup, geoJSON, map } from 'leaflet';
+import { maplibreGL } from '@maplibre/maplibre-gl-leaflet';
+import { MAP_ATTRIBUTION, MAP_STYLE } from '../conf/map.conf.js';
 import 'leaflet/dist/leaflet.css';
 
 // leaflet bug w/ webpack - https://github.com/PaulLeCam/react-leaflet/issues/255
@@ -50,13 +32,7 @@ Icon.Default.mergeOptions({
 });
 
 export default {
-  name: "Map",
-  components: {
-    LMap,
-    LTileLayer,
-    LFeatureGroup,
-    LGeoJson
-  },
+  name: "ProjectsMap",
   props: {
     items: {
       type: Array,
@@ -66,62 +42,38 @@ export default {
   popupClass: "investments-home-main--map-popup",
   data() {
     return {
-      url: "https://api.tiles.mapbox.com/styles/v1/{username}/{style_id}/tiles/{tilesize}/{z}/{x}/{y}?access_token={token}",
-      tileOptions: {
-        username: "gobierto",
-        style_id: "ck18y48jg11ip1cqeu3b9wpar",
-        tilesize: "256",
-        token: this.$root?.$data?.mapboxToken || "",
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        minZoom: 6,
-        maxZoom: 16
-      },
-      geojsons: [],
-      geojsonOptions: {},
-      item: null,
+      minZoom: 6,
+      maxZoom: 16,
       center: [40.199867, -4.0654947], // Spain center
       titleTour: I18n.t("gobierto_investments.projects.tour")
     };
   },
   watch: {
-    items(items) {
-      this.setGeoJSONs(items);
+    items() {
+      this.drawItems();
     }
   },
-  created() {
-    // https://github.com/KoRiGaN/Vue2Leaflet/blob/master/examples/src/components/GeoJSON2.vue
-    const onEachFeature = (feature, layer) => {
-      const PopupComponent = Vue.extend(GalleryItem);
-      const popup = new PopupComponent({
-        router: this.$router,
-        propsData: {
-          item: this.items.find(item => item.id === feature.id)
-        }
-      });
+  mounted() {
+    const {
+      center = this.center,
+      maxZoom = this.maxZoom,
+      minZoom = this.minZoom
+    } = this.items[0]?.locationOptions || {};
 
-      const { x } = this.$refs.map.mapObject.getSize();
+    this.center = center;
+    this.minZoom = minZoom;
 
-      layer.bindPopup(popup.$mount().$el, {
-        className: this.$options.popupClass,
-        closeButton: false,
-        maxWidth: x / 3,
-        minWidth: x / 3
-      });
-    };
+    // Leaflet objects stay out of data(), because Vue must not observe them
+    this.map = map(this.$refs.map, { scrollWheelZoom: false, maxZoom, minZoom }).setView(this.center, minZoom);
+    this.features = featureGroup().addTo(this.map);
 
-    this.geojsonOptions = { onEachFeature };
+    this.drawItems();
 
-    if (this.items.length) {
-      // Parse defaults
-      ({
-        center: this.center = this.center,
-        maxZoom: this.tileOptions.maxZoom = this.tileOptions.maxZoom,
-        minZoom: this.tileOptions.minZoom = this.tileOptions.minZoom
-      } = this.items[0].locationOptions || {});
-
-      // Draw elements
-      this.setGeoJSONs(this.items);
-    }
+    // At the end, because it fails in browsers without WebGL and they can still show the projects
+    maplibreGL({ style: MAP_STYLE, attributionControl: { customAttribution: MAP_ATTRIBUTION } }).addTo(this.map);
+  },
+  beforeUnmount() {
+    this.map.remove();
   },
   methods: {
     convertWKTtoGeoJSON(wktString) {
@@ -129,35 +81,40 @@ export default {
       wkt.read(wktString);
       return wkt.toJson();
     },
-    setGeoJSONs(items) {
-      this.geojsons = [];
+    createCard(item) {
+      const container = document.createElement("div");
+      const card = h(GalleryItem, { item });
+      // the card uses the router of the application
+      card.appContext = this.$.appContext;
+      render(card, container);
+      return container;
+    },
+    drawItem(item) {
+      const width = this.map.getSize().x / 3;
 
-      // get the Well-Known Text (WKT)
-      const markerWithLocation = items.reduce((acc, i) => {
-        if (i.location && i.location !== null) {
-          acc.push(i);
-        }
-        return acc;
-      }, []);
-
-      // convert all WKT objets to GeoJSON, and add them to a feature group
-      for (let index = 0; index < markerWithLocation.length; index++) {
-        const { id, location } = markerWithLocation[index];
-        this.geojsons.push({ ...this.convertWKTtoGeoJSON(location), id });
-      }
-
+      geoJSON(this.convertWKTtoGeoJSON(item.location), {
+        onEachFeature: (_, layer) => layer.bindPopup(this.createCard(item), {
+          className: this.$options.popupClass,
+          closeButton: false,
+          maxWidth: width,
+          minWidth: width
+        })
+      }).addTo(this.features);
+    },
+    drawItems() {
       this.$nextTick(() => {
         // force to map size recalculation, container size might have changed
-        this.$refs.map.mapObject.invalidateSize();
-        // center map on the selected
-        const bounds = this.$refs.features.mapObject.getBounds();
+        this.map.invalidateSize();
 
-        if (Object.keys(bounds).length) {
-          this.$refs.map.mapObject.fitBounds(bounds);
+        this.features.clearLayers();
+        this.items.filter(({ location }) => location).forEach(this.drawItem);
+
+        const bounds = this.features.getBounds();
+
+        if (bounds.isValid()) {
+          this.map.fitBounds(bounds);
         } else {
-          // If no features, fit the map to the minimal zoom
-          this.$refs.map.mapObject.panTo(this.center)
-          this.$refs.map.mapObject.fitBounds(this.$refs.map.mapObject.getBounds(), { maxZoom: this.tileOptions.minZoom });
+          this.map.setView(this.center, this.minZoom);
         }
       });
     },

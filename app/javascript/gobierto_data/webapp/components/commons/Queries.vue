@@ -12,7 +12,10 @@
             </template>
 
             <div>
-              <transition-group name="fade">
+              <transition-group
+                name="fade"
+                tag="span"
+              >
                 <div
                   v-for="{ id, attributes: { sql, name, privacy_status }} in privateQueries"
                   :key="id"
@@ -21,11 +24,17 @@
                   @mouseleave="removeSQLCode()"
                 >
                   <router-link
+                    v-slot="{ href, navigate }"
                     :to="`/datos/${$route.params.id}/q/${id}`"
-                    class="gobierto-data-summary-queries-container-name"
-                    @click.native="closeYourQueriesModal()"
+                    custom
                   >
-                    {{ name }}
+                    <a
+                      :href="href"
+                      class="gobierto-data-summary-queries-container-name"
+                      @click="navigate($event); closeYourQueriesModal()"
+                    >
+                      {{ name }}
+                    </a>
                   </router-link>
 
                   <div class="gobierto-data-summary-queries-container-icon">
@@ -65,11 +74,17 @@
               @mouseleave="removeSQLCode()"
             >
               <router-link
+                v-slot="{ href, navigate }"
                 :to="`/datos/${$route.params.id}/q/${id}`"
-                class="gobierto-data-summary-queries-container-name"
-                @click.native="closeYourQueriesModal()"
+                custom
               >
-                {{ name }}
+                <a
+                  :href="href"
+                  class="gobierto-data-summary-queries-container-name"
+                  @click="navigate($event); closeYourQueriesModal()"
+                >
+                  {{ name }}
+                </a>
               </router-link>
             </div>
           </div>
@@ -101,10 +116,11 @@ import { Dropdown } from '../../../../lib/vue/components';
 import Caret from './Caret.vue';
 import PrivateIcon from './PrivateIcon.vue';
 import CodeMirror from 'codemirror';
+import { EventBus } from '../../../lib/event_bus';
 import 'codemirror/mode/sql/sql.js';
 
 export default {
-  name: "Queries",
+  name: "DatasetQueries",
   components: {
     Caret,
     Dropdown,
@@ -124,6 +140,7 @@ export default {
       default: false
     }
   },
+  emits: ["close-queries-modal"],
   data() {
     return {
       labelYourQueries: I18n.t("gobierto_data.projects.yourQueries") || "",
@@ -159,15 +176,15 @@ export default {
   },
   methods: {
     closeYourQueriesModal() {
-      this.$root.$emit('runCurrentQuery')
+      EventBus.emit('runCurrentQuery')
       this.$emit('close-queries-modal')
-      this.$root.$emit('disabledStringSavedQuery')
-      this.$root.$emit('resetVizEvent')
+      EventBus.emit('disabledStringSavedQuery')
+      EventBus.emit('resetVizEvent')
     },
     clickDeleteQueryHandler(id) {
       const answerDelete = confirm(this.labelDeleteQuery);
       if (answerDelete) {
-        this.$root.$emit('deleteSavedQuery', id)
+        EventBus.emit('deleteSavedQuery', id)
       }
     },
     showSQLCode(code) {

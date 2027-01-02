@@ -14,12 +14,7 @@
           v-if="isFiltering"
           class="investments-home-nav--reset"
         >
-          <transition
-            name="fade"
-            mode="out-in"
-          >
-            <a @click="cleanFilters">{{ labelReset }}</a>
-          </transition>
+          <a @click="cleanFilters">{{ labelReset }}</a>
         </div>
       </div>
       <div class="pure-u-1 pure-u-lg-3-4">

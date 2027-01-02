@@ -1,8 +1,7 @@
-import Vue from 'vue';
-import VueRouter from 'vue-router';
-import { getRemoteData } from '../webapp/lib/utils';
+import { createApp, nextTick } from 'vue';
+import { createRouter, createWebHistory } from 'vue-router';
+import { costCoverage, getRemoteData } from '../webapp/lib/utils';
 import { EventBus } from '../webapp/lib/mixins/event_bus';
-import { checkAndReportAccessibility } from '../../lib/vue/accessibility';
 
 // ESBuild does not work properly with dynamic components
 import Home from '../webapp/containers/costs/Home.vue';
@@ -13,13 +12,6 @@ import TableItem from '../webapp/containers/costs/table/TableItem.vue';
 // const TableFirstLevel = () => import('../webapp/containers/costs/table/TableFirstLevel.vue');
 // const TableSecondLevel = () => import('../webapp/containers/costs/table/TableSecondLevel.vue');
 // const TableItem = () => import('../webapp/containers/costs/table/TableItem.vue');
-
-if (Vue.config.devtools) {
-  Vue.use(checkAndReportAccessibility)
-}
-
-Vue.use(VueRouter);
-Vue.config.productionTip = false;
 
 export class CostsController {
   constructor(options) {
@@ -47,12 +39,11 @@ export class CostsController {
       ]).then(([rawData, populationData]) => {
         this.setGlobalVariables(rawData, populationData);
 
-        const router = new VueRouter({
-          mode: "history",
+        const router = createRouter({
+          history: createWebHistory(),
           routes: [
             {
               path: "/visualizaciones/costes/",
-              name: "Home",
               component: Home,
               children: [
                 {
@@ -61,12 +52,12 @@ export class CostsController {
                   name: "TableFirstLevel",
                 },
                 {
-                  path: "/visualizaciones/costes/:year?/:id?",
+                  path: "/visualizaciones/costes/:year/:id",
                   component: TableSecondLevel,
                   name: "TableSecondLevel",
                 },
                 {
-                  path: "/visualizaciones/costes/:year?/:id?/:item?",
+                  path: "/visualizaciones/costes/:year/:id/:item",
                   component: TableItem,
                   name: "TableItem",
                 },
@@ -76,7 +67,7 @@ export class CostsController {
           scrollBehavior(to) {
             let element;
             //Get a different position scroll
-            if (to.name !== "TableFirstLevel") {
+            if (["TableSecondLevel", "TableItem"].includes(to.name)) {
               element = document.getElementById(
                 "gobierto-visualizations-title-detail"
               );
@@ -86,31 +77,18 @@ export class CostsController {
         });
 
         const baseTitle = document.title;
-        router.afterEach((to) => {
+        // Table.vue adds the name of the service or the activity
+        router.afterEach(() => {
           // Wait 2 ticks
-          Vue.nextTick(() =>
-            Vue.nextTick(() => {
-              let title = baseTitle;
-              if (to.name === "TableItem") {
-                const { description: itemTitle } = to.params;
-
-                if (itemTitle) {
-                  title = `${itemTitle} ${baseTitle}`;
-                }
-              } else if (to.name === "TableSecondLevel") {
-                const { description: itemTitle } = to.params;
-
-                if (itemTitle) {
-                  title = `${itemTitle} ${baseTitle}`;
-                }
-              }
-              document.title = title;
+          nextTick(() =>
+            nextTick(() => {
+              document.title = baseTitle;
             })
           );
         });
 
         // Events must listen BEFORE vue application to start (i.e. the trigger)
-        EventBus.$on("mounted", () => {
+        EventBus.on("mounted", () => {
           // Hide the external loader once the vueApp has been mounted in the DOM
           const loadingElement = document.querySelector(".js-loading");
           if (loadingElement) {
@@ -120,10 +98,9 @@ export class CostsController {
 
         const data = Object.assign(options, this.data);
 
-        this.vueApp = new Vue({
-          router,
-          data,
-        }).$mount(entryPoint);
+        this.vueApp = createApp({ data: () => data })
+          .use(router)
+          .mount(entryPoint);
       });
     }
   }
@@ -153,13 +130,20 @@ export class CostsController {
 
     let yearsCosts = [...new Set(rawData.map(item => item.any_))];
 
+    const populationByYear = populationData.data;
+    const populationForYear = (year) => {
+      const previousYears = populationByYear.filter(x => x.year <= year);
+      const { value } = previousYears[previousYears.length - 1] || populationByYear[0] || {};
+      return value;
+    };
+
     const data = rawData.map((item) => {
       for (let amounts of amountStrings) {
         item[amounts] = toNumber(item[amounts]);
       }
 
       return {
-        population: populationData.data.find(x => x.year === +item["any_"]).value,
+        population: populationForYear(+item["any_"]),
         ...item
       }
     })
@@ -198,7 +182,7 @@ export class CostsController {
             item.ingressos += o.ingressos;
             //New item with the sum of values of each agrupacio
             item.total += (o.total || 0) + 1;
-            item.coverage = (item.ingressos * 100) / item.costtotal;
+            item.coverage = costCoverage(item.ingressos, item.costtotal);
             item.totalPerHabitant = item.costtotal / o.population;
 
             return r.set(key, item);

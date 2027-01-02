@@ -1,24 +1,24 @@
 <template>
   <div class="gobierto-data-sql-editor-toolbar">
     <div class="gobierto-data-sql-editor-container">
-      <Button
+      <IconButton
         :title="labelResetQuery"
         class="btn-sql-editor"
         icon="home"
         background="#fff"
-        @click.native="resetQueryHandler"
+        @click="resetQueryHandler"
         @enabled-input="enabledInputQueries"
       />
     </div>
     <div class="gobierto-data-sql-editor-container">
-      <Button
+      <IconButton
         v-clickoutside="closeRecentModal"
         :class="{ 'remove-label' : removeLabelBtn }"
         :title="labelButtonRecentQueries"
         class="btn-sql-editor"
         icon="history"
         background="#fff"
-        @click.native="isRecentModalActive = !isRecentModalActive"
+        @click="isRecentModalActive = !isRecentModalActive"
       />
 
       <transition
@@ -77,7 +77,6 @@
       :is-fork-prompt-visible="isForkPromptVisible"
       :is-user-logged="isUserLogged"
       :enabled-fork-button="enabledForkButton"
-      :enabled-revert-button="enabledRevertButton"
       :is-query-saving-prompt-visible="isQuerySavingPromptVisible"
       :enabled-query-saved-button="enabledQuerySavedButton"
       :show-revert-query="showRevertQuery"
@@ -90,16 +89,16 @@
       @is-private-checked="isPrivateChecked"
     />
 
-    <Button
+    <IconButton
       :text="labelRunQuery"
       :title="labelButtonRunQuery"
       class="btn-sql-editor btn-sql-editor-run"
       icon="play"
       background="#fff"
-      @click.native="clickRunQueryHandler()"
+      @click="clickRunQueryHandler()"
     >
       <PulseSpinner v-if="isQueryRunning" />
-    </Button>
+    </IconButton>
   </div>
 </template>
 <script>
@@ -107,16 +106,17 @@ import { VueDirectivesMixin } from '../../../../../lib/vue/directives';
 import { closableMixin } from '../../../../lib/commons.js';
 import { tabs } from '../../../../lib/router';
 
-import Button from '../../commons/Button.vue';
+import IconButton from '../../commons/Button.vue';
 import Queries from '../../commons/Queries.vue';
 import PulseSpinner from '../../commons/PulseSpinner.vue';
 import RecentQueries from '../../commons/RecentQueries.vue';
 import SavingDialog from '../../commons/SavingDialog.vue';
+import { EventBus } from '../../../../lib/event_bus';
 
 export default {
   name: "SQLEditorHeader",
   components: {
-    Button,
+    IconButton,
     RecentQueries,
     Queries,
     PulseSpinner,
@@ -231,10 +231,13 @@ export default {
   },
   created() {
     // it has to be the same event (keydown) as SQLEditorCode
-    document.addEventListener("keydown", this.keyboardShortcutsListener);
+    this.addKeyboardListener()
+  },
+  activated() {
+    this.addKeyboardListener()
   },
   deactivated() {
-    this.$destroy()
+    this.removeKeyboardListener()
   },
   beforeUnmount() {
     this.removeKeyboardListener()
@@ -261,6 +264,9 @@ export default {
         this.clickRunQueryHandler();
       }
     },
+    addKeyboardListener() {
+      document.addEventListener("keydown", this.keyboardShortcutsListener);
+    },
     removeKeyboardListener() {
       document.removeEventListener("keydown", this.keyboardShortcutsListener);
     },
@@ -269,14 +275,14 @@ export default {
         name: queryName
       } = value;
       this.labelValue = queryName
-      this.$root.$emit('enableSavedButton')
+      EventBus.emit('enableSavedButton')
     },
     saveHandlerSavedQuery(opts) {
       // send the query to be stored
-      this.$root.$emit("storeCurrentQuery", opts);
+      EventBus.emit("storeCurrentQuery", opts);
     },
     clickRunQueryHandler() {
-      this.$root.$emit("runCurrentQuery");
+      EventBus.emit("runCurrentQuery");
     },
     openRecentModal() {
       this.isRecentModalActive = true;
@@ -291,7 +297,7 @@ export default {
       this.isQueriesModalActive = false;
     },
     resetQueryHandler() {
-      this.$root.$emit('resetQuery')
+      EventBus.emit('resetQuery')
       this.$router.push(
         `/datos/${this.$route.params.id}/${tabs[1]}`
       //Avoid errors when user goes to the same route
@@ -300,7 +306,7 @@ export default {
     },
     enabledInputQueries() {
       if (!this.enabledForkButton && this.isUserLogged) {
-        this.$root.$emit('eventToEnabledInputQueries')
+        EventBus.emit('eventToEnabledInputQueries')
         this.$nextTick(() => this.$refs.savingDialogQuery.inputFocus());
       }
     },
@@ -309,13 +315,13 @@ export default {
         this.$refs.savingDialogQuery.inputFocus()
         this.$refs.savingDialogQuery.inputSelect()
       });
-      this.$root.$emit('enableSavedButton')
-      this.$root.$emit('enabledForkPrompt')
-      this.$root.$emit('enabledRevertButton')
-      this.$root.$emit('disabledForkButton')
+      EventBus.emit('enableSavedButton')
+      EventBus.emit('enabledForkPrompt')
+      EventBus.emit('enabledRevertButton')
+      EventBus.emit('disabledForkButton')
     },
     isPrivateChecked() {
-      this.$root.$emit('eventIsQueryModified', true)
+      EventBus.emit('eventIsQueryModified', true)
     }
   },
 };

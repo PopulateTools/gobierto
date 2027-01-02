@@ -11,7 +11,7 @@ Write and publish a PR for the current branch as a **draft**, in **English**.
 
 - Run `bundle exec i18n-tasks normalize` if any locale file changed.
 - Run `bin/rails test` on the affected test files.
-- Run `bundle exec rubocop <changed_files>` and `npm run eslint` / `npm run stylelint` if Ruby or JS/CSS changed.
+- Run `bundle exec rubocop <changed_files>` and `yarn eslint` / `yarn stylelint` if Ruby or JS/CSS changed.
 - Re-read `@AGENTS.md` "Best Practices" sections to make sure the relevant conventions are honored (site scoping, modular layout, service patterns, strong params, tests).
 
 ## PR content
@@ -20,7 +20,7 @@ Write and publish a PR for the current branch as a **draft**, in **English**.
 - Title: capitalized, in English, under ~70 characters. Use the body for details.
 - "What does this PR do?": one short paragraph framed around user-visible outcome (or developer-visible outcome for refactors).
 - "How should this be manually tested?": concrete steps. If the change has UI, include the path to visit. If the branch has been deployed to staging (check with `git branch --contains HEAD staging`), include the staging URL — otherwise note that a staging deploy is needed first.
-- Tick the "Does this PR change any configuration file?" boxes if you added/changed env vars, `config/application.yml`, or `config/secrets.yml` — Ansible may need updates.
+- Tick the "Does this PR change any configuration file?" boxes if you added/changed env vars, or `config/application.yml` — Ansible may need updates.
 - Tick the "Does this PR require updating the documentation?" boxes if site config, templates, or modules changed.
 
 ## Publish

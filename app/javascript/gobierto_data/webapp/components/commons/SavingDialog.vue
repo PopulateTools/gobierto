@@ -44,68 +44,69 @@
     </template>
 
     <!-- show save button if there's no prompt but some name, otherwise, save button -->
-    <Button
+    <IconButton
       v-if="showSaveButton"
       :text="labelSave"
       icon="save"
       background="#fff"
       class="btn-sql-editor"
-      @click.native="onClickSaveHandler"
+      @click="onClickSaveHandler"
     />
 
-    <Button
+    <IconButton
       v-if="showForkButton"
       :text="labelFork"
       :title="labelButtonFork"
       icon="code-branch"
       background="#fff"
       class="btn-sql-editor"
-      @click.native="onClickForkHandler"
+      @click="onClickForkHandler"
     />
 
     <!-- only show revert button when loaded queries from others users -->
     <template v-if="showRevertButton">
-      <Button
+      <IconButton
         :text="labelRevert"
         icon="undo"
         class="btn-sql-editor btn-sql-editor-revert"
         background="#fff"
-        @click.native="revertQueryHandler"
+        @click="revertQueryHandler"
       />
     </template>
 
     <template v-if="showEditButton">
-      <Button
+      <IconButton
         :text="labelEdit"
         class="btn-sql-editor btn-sql-revert-query"
         icon="chart-area"
         background="#fff"
-        @click.native="showChart"
+        @click="showChart"
       />
     </template>
     <template v-if="isVizItemModified">
-      <Button
+      <IconButton
         :text="labelCancel"
         class="btn-sql-editor btn-sql-revert-query"
         icon="undo"
         background="#fff"
-        @click.native="revertViz"
+        @click="revertViz"
       />
     </template>
 
     <!-- only show if label name is set OR the prompt is visible -->
-    <template v-if="isQueryOrVizModified">
-      <transition
-        name="fade"
-        mode="out-in"
+    <transition
+      name="fade"
+      mode="out-in"
+    >
+      <div
+        v-if="isQueryOrVizModified"
+        class="gobierto-data-sql-editor-modified-label-container"
       >
-        <div class="gobierto-data-sql-editor-modified-label-container">
-          <span class="gobierto-data-sql-editor-modified-label">
-            {{ labelModified }}
-          </span>
-        </div>
-      </transition>
-    </template>
+        <span class="gobierto-data-sql-editor-modified-label">
+          {{ labelModified }}
+        </span>
+      </div>
+    </transition>
     <transition
       name="fade"
       mode="out-in"
@@ -121,13 +122,14 @@
   </div>
 </template>
 <script>
-import Button from './Button.vue';
+import IconButton from './Button.vue';
 import PrivateIcon from './PrivateIcon.vue';
+import { EventBus } from '../../../lib/event_bus';
 
 export default {
   name: 'SavingDialog',
   components: {
-    Button,
+    IconButton,
     PrivateIcon
   },
   props: {
@@ -228,6 +230,7 @@ export default {
       default: false
     }
   },
+  emits: ['save', 'key-down-input', 'is-private-checked', 'handler-fork', 'enabled-input', 'show-toggle-config', 'handler-revert-viz'],
   data() {
     return {
       isPrivate: false,
@@ -335,7 +338,7 @@ export default {
     },
     revertQueryHandler() {
       this.labelValue = this.value
-      this.$root.$emit('revertSavedQuery')
+      EventBus.emit('revertSavedQuery')
       this.disabledButton = true
     },
     onClickForkHandler() {

@@ -9,10 +9,10 @@
       </div>
     </template>
     <template v-else-if="column === 'progress'">
-      {{ value | percent }}
+      {{ percent(value) }}
     </template>
     <template v-else-if="column === 'starts_at' || column === 'ends_at'">
-      {{ value | date }}
+      {{ date(value) }}
     </template>
     <template v-else-if="vocabularyType">
       <CustomFieldVocabulary :attributes="attributes" />
@@ -53,10 +53,6 @@ export default {
     CustomFieldParagraph,
     CustomFieldPluginRawIndicators
   },
-  filters: {
-    percent,
-    date
-  },
   mixins: [FieldTypeMixin],
   props: {
     attributes: {
@@ -68,6 +64,7 @@ export default {
       default: null
     },
   },
+  emits: ['current-project'],
   data() {
     return {
       value: null,
@@ -79,6 +76,8 @@ export default {
     this.value = value
   },
   methods: {
+    percent,
+    date,
     setCurrentProject() {
       this.$emit('current-project', this.projectId)
     }

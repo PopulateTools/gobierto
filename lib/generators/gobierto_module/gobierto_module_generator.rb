@@ -53,7 +53,7 @@ class GobiertoModuleGenerator < Rails::Generators::NamedBase
   end
 
   def create_layout_and_views
-    template("views/layouts/_navigation.main.html.erb.tt", "app/views/#{module_name}/layouts/_navigation.main.html.erb")
+    template("views/layouts/_navigation_main.html.erb.tt", "app/views/#{module_name}/layouts/_navigation_main.html.erb")
     template("views/layouts/application.html.erb.tt", "app/views/#{module_name}/layouts/application.html.erb")
     template("views/welcome/index.html.erb.tt", "app/views/#{module_name}/welcome/index.html.erb")
   end

@@ -66,7 +66,7 @@
       <h3 class="mt1 graph-title">
         {{ labelMainBeneficiaries }}
       </h3>
-      <Table
+      <SortableTable
         :data="items"
         :sort-column="'name'"
         :columns="grantedColumns"
@@ -79,7 +79,7 @@
 
 <script>
 import { TreeMap } from 'gobierto-vizzs';
-import { Table } from '../../../../lib/vue/components';
+import { Table as SortableTable } from '../../../../lib/vue/components';
 import { money } from '../../../../lib/vue/filters';
 import MetricBox from '../../components/MetricBox.vue';
 import MetricBoxes from '../../components/MetricBoxes.vue';
@@ -89,9 +89,9 @@ import { getGrantedColumns, getSubsidiesFiltersConfig } from '../../lib/config/s
 import { SharedMixin } from '../../lib/mixins/shared';
 
 export default {
-  name: 'Summary',
+  name: 'SubsidiesSummary',
   components: {
-    Table,
+    SortableTable,
     MetricBoxes,
     MetricBox,
     Tips,
@@ -155,7 +155,8 @@ export default {
     },
     $route(to, from) {
       if (to.path !== from.path && !this.isGobiertoVizzsLoaded) {
-        this.initGobiertoVizzs()
+        // The treemap is only drawn when the page is already visible
+        this.$nextTick(() => this.initGobiertoVizzs())
       }
     }
   },

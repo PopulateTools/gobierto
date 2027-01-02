@@ -2,7 +2,7 @@
   <div class="gobierto-text-editable">
     <component
       :is="tag"
-      contenteditable
+      contenteditable="true"
       @input="handleInput"
       @focus="handleFocus"
       @keypress.enter.prevent="handleEnterKey"
@@ -29,6 +29,7 @@ export default {
       default: false
     }
   },
+  emits: ["input"],
   methods: {
     handleEnterKey() {
       document.activeElement.blur()

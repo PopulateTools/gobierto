@@ -16,7 +16,7 @@
 import { Datepicker } from '../../../../lib/shared';
 
 export default {
-  name: "Calendar",
+  name: "CalendarInput",
   props: {
     savedStartDate: {
       type: Date,
@@ -27,6 +27,7 @@ export default {
       default: null
     }
   },
+  emits: ["calendar-change"],
   data() {
     return {
       labelDate: I18n.t("gobierto_common.vue_components.calendar.date") || "",

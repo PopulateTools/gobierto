@@ -14,7 +14,7 @@ module FileUploader
     def file
       @file ||= Rack::Test::UploadedFile.new(
         File.join(
-          ActionDispatch::IntegrationTest.fixture_path,
+          ActionDispatch::IntegrationTest.fixture_paths.first,
           "files/gobierto_people/people/avatar.jpg"
         )
       )

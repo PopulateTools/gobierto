@@ -6,11 +6,11 @@ module GobiertoCommon
 
     before_create :set_name, :set_position
 
-    serialize :label, Hash
+    serialize :label, type: Hash, coder: YAML
 
     scope :sorted, -> { order(position: :asc) }
 
-    enum field_type: { text: 0, date: 1, currency: 2, url: 3 }
+    enum :field_type, { text: 0, date: 1, currency: 2, url: 3 }
 
     def label_components
       available_locales.map do |locale|

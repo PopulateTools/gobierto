@@ -4,7 +4,7 @@
       v-for="{ id, name } in selections"
       :key="id"
     >
-      {{ name | translate }}
+      {{ translate(name) }}
     </div>
   </div>
 </template>
@@ -14,9 +14,6 @@ import { translate } from '../../../lib/vue/filters';
 
 export default {
   name: "CustomFieldSelection",
-  filters: {
-    translate
-  },
   props: {
     attributes: {
       type: Object,
@@ -41,6 +38,9 @@ export default {
         return acc
       }, []).sort((a, b) => a.name > b.name)
     }
+  },
+  methods: {
+    translate
   }
 };
 </script>

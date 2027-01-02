@@ -42,4 +42,30 @@ class HttpHeadersTest < ActionDispatch::IntegrationTest
       assert_equal "private", page.response_headers["Cache-Control"]
     end
   end
+
+  def report_only_policy
+    page.response_headers["Content-Security-Policy-Report-Only"].to_s.split(";").map(&:strip)
+  end
+
+  # The policy only reports violations until it covers every script the sites load.
+  def test_content_security_policy_is_report_only
+    with_current_site(sites(:santander)) do
+      visit gobierto_people_root_path
+
+      assert_nil page.response_headers["Content-Security-Policy"]
+      assert_includes report_only_policy, "default-src 'self'"
+      assert_includes report_only_policy, "object-src 'none'"
+      assert_includes report_only_policy, "base-uri 'self'"
+      assert_includes report_only_policy, "frame-ancestors 'self'"
+    end
+  end
+
+  def test_content_security_policy_of_a_site_embedded_in_an_iframe
+    with_current_site(site) do
+      visit gobierto_people_root_path
+
+      assert_equal "frame-ancestors https://populate.tools;", page.response_headers["Content-Security-Policy"]
+      assert_includes report_only_policy, "default-src 'self'"
+    end
+  end
 end

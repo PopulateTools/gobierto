@@ -36,7 +36,7 @@
           <td v-else>
             {{ row.batch_number }}
           </td>
-          <td>{{ row.final_amount_no_taxes | money }}</td>
+          <td>{{ money(row.final_amount_no_taxes) }}</td>
           <td>
             <router-link
               id="assignee_show_link"

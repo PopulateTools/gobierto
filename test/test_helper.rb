@@ -22,6 +22,7 @@ require "support/asymmetric_encryptor_helpers"
 require "support/site_config_helpers"
 require "support/gobierto_people/submodules_helper"
 require "support/environment_helper"
+require "support/rack_attack_helpers"
 require "capybara/email"
 require "capybara/rails"
 require "capybara/minitest"
@@ -32,6 +33,9 @@ require "selenium/webdriver"
 require "simplecov"
 require "simplecov-cobertura"
 
+# The paths of the default locale have no prefix, so the routes have to load with
+# the default locale of the application.
+Rails.application.reload_routes_unless_loaded
 I18n.default_locale = :en
 Time.zone = "Madrid"
 
@@ -65,6 +69,7 @@ class ActiveSupport::TestCase
   include SiteSessionHelpers
   include ActiveJob::TestHelper
   include EnvironmentHelper
+  include RackAttackHelpers
 
   fixtures :all
 
@@ -74,6 +79,8 @@ class ActiveSupport::TestCase
 
   def setup
     I18n.locale = I18n.default_locale
+    # Thread-local: a test that sets it would leak its site into the next tests
+    ::GobiertoCore::CurrentScope.current_site = nil
     Rails.cache.clear
   end
 
@@ -109,9 +116,9 @@ class ActionDispatch::IntegrationTest
   self.use_transactional_tests = true
 
   def setup
+    super
     $redis.flushdb
     Capybara.current_driver = Capybara.default_driver
-    Rails.cache.clear
   end
 
   def teardown

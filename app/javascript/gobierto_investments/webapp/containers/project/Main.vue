@@ -34,36 +34,35 @@
         {{ labelTechs }}
       </h4>
 
-      <template v-for="({ id, type, field_type, name, icon, table, value }, i) in attributes">
+      <template
+        v-for="({ id, type, field_type, name, icon, table, value }, i) in attributes"
+        :key="`${id}-${i}`"
+      >
         <!-- Separator -->
         <div
           v-if="type === 'separator'"
-          :key="`${id}-${i}`"
           class="p_v_1"
         />
 
         <template v-else>
           <DictionaryItem
             v-if="field_type === 'money'"
-            :key="`${id}-${i}`"
             :name="name"
-            :value="value | money"
+            :value="money(value)"
             :type="type"
             :icon="icon"
             :table="table"
           />
           <DictionaryItem
             v-else-if="field_type === 'date'"
-            :key="`${id}-${i}`"
             :name="name"
-            :value="value | date"
+            :value="date(value)"
             :type="type"
             :icon="icon"
             :table="table"
           />
           <DictionaryItem
             v-else
-            :key="`${id}-${i}`"
             :name="name"
             :value="value"
             :type="type"
@@ -80,9 +79,10 @@
           {{ labelDesc }}
         </h4>
 
-        <ReadMore :round-chars="300">
-          {{ project.description }}
-        </ReadMore>
+        <ReadMore
+          :text="project.description"
+          :round-chars="300"
+        />
       </div>
     </section>
   </div>

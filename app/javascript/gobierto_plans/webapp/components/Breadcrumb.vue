@@ -1,12 +1,14 @@
 <template>
   <div class="node-breadcrumb mb2">
-    <router-link :to="{ name: routes.PLAN, params: { ...$route.params } }">
+    <router-link :to="{ name: routes.PLAN, params: planParams($route) }">
       {{ labelStarts }}
     </router-link>
 
-    <template v-for="{ id, attributes: { name } = {}} in parents">
+    <template
+      v-for="{ id, attributes: { name } = {}} in parents"
+      :key="id"
+    >
       <router-link
-        :key="id"
         :to="{ name: routes.CATEGORIES, params: { ...params, id } }"
       >
         <i class="fas fa-caret-right" />
@@ -17,15 +19,12 @@
 </template>
 
 <script>
-import { translate } from '../../../lib/vue/filters';
+import { planParams } from '../lib/plan-params';
 import { routes } from '../lib/router';
 import { PlansStore } from '../lib/store';
 
 export default {
-  name: "Breadcrumb",
-  filters: {
-    translate
-  },
+  name: "PlanBreadcrumb",
   props: {
     model: {
       type: Object,
@@ -68,6 +67,9 @@ export default {
     // filter the last category, since the view is shared with the next to last category.
     // then, reverse the items in order to show them from minor level to higher
     this.parents = parents.filter(({ attributes: { level } = {} }) => level !== max_category_level ).reverse()
+  },
+  methods: {
+    planParams
   }
 }
 </script>

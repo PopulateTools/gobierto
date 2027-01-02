@@ -10,7 +10,7 @@ module GobiertoCommon
     validates :name, presence: true
     validates :uid, uniqueness: { scope: [:site_id, :class_name, :instance] }
 
-    enum field_type: { localized_string: 0,
+    enum :field_type, { localized_string: 0,
                        string: 1,
                        localized_paragraph: 2,
                        paragraph: 3,

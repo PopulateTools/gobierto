@@ -17,7 +17,7 @@
           <div class="inner">
             <h3>{{ labelCostPerInhabitant }}</h3>
             <div class="metric">
-              {{ totalCostPerHabitant | money }}
+              {{ money(totalCostPerHabitant) }}
             </div>
           </div>
         </div>
@@ -61,7 +61,7 @@ import { VisBubble } from '../../../../lib/visualizations';
 import { VueFiltersMixin } from '../../../../lib/vue/filters';
 
 export default {
-  name: 'Distribution',
+  name: 'CostsDistribution',
   mixins: [VueFiltersMixin],
   props: {
     data: {
@@ -81,6 +81,7 @@ export default {
       default: false
     }
   },
+  emits: ['prevent-reload', 'update-year'],
   data() {
     return {
       labelDistribution: I18n.t("gobierto_visualizations.visualizations.costs.distribution") || "",

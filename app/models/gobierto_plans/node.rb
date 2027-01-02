@@ -134,7 +134,7 @@ module GobiertoPlans
 
     translates :name
 
-    enum visibility_level: { draft: 0, published: 1 }
+    enum :visibility_level, { draft: 0, published: 1 }
 
     alias owner author
 

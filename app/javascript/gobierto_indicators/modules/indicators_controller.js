@@ -1,7 +1,5 @@
-import Vue from 'vue'
+import { createApp } from 'vue'
 import { find, extend, map, isNumber, isNaN, isArray } from 'lodash';
-
-Vue.config.productionTip = false
 
 window.GobiertoIndicators.IndicatorsController = (function() {
 
@@ -13,8 +11,52 @@ window.GobiertoIndicators.IndicatorsController = (function() {
 
     function _loadIndicator() {
 
+      var element = document.getElementById("indicator-form");
+      var year = parseInt(document.getElementById("indicators-tree").dataset.year);
+
+      var app = createApp({
+        name: 'IndicatorsTree',
+        data: function() {
+          return {
+            json: {},
+            selected: null,
+            type: element.dataset.type,
+            year: year
+          }
+        },
+        created: function() {
+          this.getJson();
+        },
+        methods: {
+          getJson: function() {
+            $.getJSON(window.location.href, function(json) {
+                this.json = JSON.parse(json["indicator"]);
+
+                // Apply hash if exits
+                if (window.location.hash !== "") {
+                  // Strip '#' char
+                  var hash = window.location.hash.substr(1);
+                  // ancestors ids
+                  var _a = hash.split('&')[0].split('=')[1].split(',').map(function(x) { return parseInt(x) });
+                  // view id
+                  var _v = parseInt(hash.split('&')[1].split('=')[1]);
+                  // find the id in the tree
+                  var model = findById(parseInt(_v), this.json)[0];
+
+                  // Get the ancestors models from the refs
+                  var vm = this;
+                  this.$nextTick(function () {
+                    var ancestors = [vm.$refs.inode[_a[0]].model, vm.$refs.inode[_a[0]].$refs.inode[_a[1]].model]
+                    this.selected = extend(model, { ancestors: ancestors });
+                  })
+                }
+              }.bind(this));
+            }
+        }
+      });
+
       // define the item component
-      Vue.component('ItemTree', {
+      app.component('ItemTree', {
         props: ['model'],
         data: function() {
           return {
@@ -62,7 +104,7 @@ window.GobiertoIndicators.IndicatorsController = (function() {
       });
 
       // define the item view component
-      Vue.component('ItemView', {
+      app.component('ItemView', {
         props: ['model'],
         data: function() {
           return {
@@ -108,7 +150,7 @@ window.GobiertoIndicators.IndicatorsController = (function() {
       });
 
       // define the item view wrap component
-      Vue.component('ItemViewWrap', {
+      app.component('ItemViewWrap', {
         props: ['model'],
         data: function() {
           return {}
@@ -178,50 +220,9 @@ window.GobiertoIndicators.IndicatorsController = (function() {
         return result;
       }
 
-      var element = document.getElementById("indicator-form");
-      var year = parseInt(document.getElementById("indicators-tree").dataset.year);
-
-      new Vue({
-        el: '#indicators-tree',
-        name: 'IndicatorsTree',
-        data: function() {
-          return {
-            json: {},
-            selected: null,
-            type: element.dataset.type,
-            year: year
-          }
-        },
-        created: function() {
-          this.getJson();
-        },
-        methods: {
-          getJson: function() {
-            $.getJSON(window.location.href, function(json) {
-                this.json = JSON.parse(json["indicator"]);
-
-                // Apply hash if exits
-                if (window.location.hash !== "") {
-                  // Strip '#' char
-                  var hash = window.location.hash.substr(1);
-                  // ancestors ids
-                  var _a = hash.split('&')[0].split('=')[1].split(',').map(function(x) { return parseInt(x) });
-                  // view id
-                  var _v = parseInt(hash.split('&')[1].split('=')[1]);
-                  // find the id in the tree
-                  var model = findById(parseInt(_v), this.json)[0];
-
-                  // Get the ancestors models from the refs
-                  var vm = this;
-                  this.$nextTick(function () {
-                    var ancestors = [vm.$refs.inode[_a[0]].model, vm.$refs.inode[_a[0]].$refs.inode[_a[1]].model]
-                    this.selected = extend(model, { ancestors: ancestors });
-                  })
-                }
-              }.bind(this));
-            }
-        }
-      });
+      // Keep the spaces between tags, because the design counts on them
+      app.config.compilerOptions.whitespace = 'preserve';
+      app.mount('#indicators-tree');
     }
 
     return IndicatorsController;

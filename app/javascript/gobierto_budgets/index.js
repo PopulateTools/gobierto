@@ -11,9 +11,7 @@ import './modules/receipt_controller.js';
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  if (process.env.NODE_ENV === 'development') {
-    checkAndReportAccessibility()
-  }
+  checkAndReportAccessibility()
 
 });
 

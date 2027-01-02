@@ -38,6 +38,7 @@ import 'codemirror/addon/hint/show-hint.js';
 import 'codemirror/addon/hint/sql-hint.js';
 import 'codemirror/src/model/selection_updates.js';
 import { sqlKeywords } from '../../../../lib/commons.js';
+import { EventBus } from '../../../../lib/event_bus';
 
 export default {
   name: "SQLEditorCode",
@@ -147,17 +148,17 @@ export default {
 
       // Enabled saved and fork button while typping on editor
       if (!this.registrationDisabled || this.isUserLogged) {
-        this.$root.$emit('disabledStringSavedQuery', false)
-        this.$root.$emit('enableSavedButton')
-        this.$root.$emit('enabledForkPrompt')
-        this.$root.$emit('enabledRevertButton')
-        this.$root.$emit("isQuerySavingPromptVisible", true);
+        EventBus.emit('disabledStringSavedQuery', false)
+        EventBus.emit('enableSavedButton')
+        EventBus.emit('enabledForkPrompt')
+        EventBus.emit('enabledRevertButton')
+        EventBus.emit("isQuerySavingPromptVisible", true);
       }
     },
     onChange(editor) {
       this.mergeTables();
       const value = editor.getValue();
-      this.$root.$emit("setCurrentQuery", value);
+      EventBus.emit("setCurrentQuery", value);
     },
     onKeyDown(editor, e) {
       this.mergeTables();

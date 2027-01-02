@@ -34,13 +34,13 @@
               v-if="field_type === 'money'"
               class="investments-home-main--property__value"
             >
-              {{ value | money }}
+              {{ money(value) }}
             </div>
             <div
               v-else-if="field_type === 'date'"
               class="investments-home-main--property__value"
             >
-              {{ value | date }}
+              {{ date(value) }}
             </div>
             <div
               v-else

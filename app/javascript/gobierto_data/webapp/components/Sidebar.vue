@@ -40,6 +40,7 @@
 </template>
 
 <script>
+import { markRaw } from 'vue';
 // ESBuild does not work properly with dynamic components
 import SidebarCategories from './sidebar/SidebarCategories.vue';
 import SidebarDatasets from './sidebar/SidebarDatasets.vue';
@@ -49,7 +50,7 @@ const COMPONENTS = [
   SidebarCategories,
   SidebarDatasets,
   SidebarQueries
-];
+].map(component => markRaw(component));
 // define the components as dynamic
 // const COMPONENTS = [
 //   () => import('./sidebar/SidebarCategories.vue'),
@@ -58,7 +59,7 @@ const COMPONENTS = [
 // ];
 
 export default {
-  name: "Sidebar",
+  name: "DataSidebar",
   inheritAttrs: false,
   props: {
     activeTab: {
@@ -66,6 +67,7 @@ export default {
       default: 0
     },
   },
+  emits: ["active-tab", "update"],
   data() {
     return {
       labelSets: I18n.t("gobierto_data.projects.sets") || "",

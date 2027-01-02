@@ -2,8 +2,8 @@
   <div class="gobierto-data-sets-nav--tab-container">
     <InfoTab
       :description-dataset="description"
-      :category-dataset="category | translate"
-      :frequency-dataset="frequency | translate"
+      :category-dataset="translate(category)"
+      :frequency-dataset="translate(frequency)"
       :license-dataset="datasetLicenseObject"
       :source-dataset="datasetSourceObject"
       :date-updated="dateUpdated"
@@ -135,9 +135,6 @@ export default {
     VisualizationsTab,
     SkeletonSpinner,
     Visualizations
-  },
-  filters: {
-    translate
   },
   props: {
     datasetId: {
@@ -313,6 +310,9 @@ export default {
       text: translate(this.datasetLicense),
       url: translate(this.datasetLicenseUrl)
     }
+  },
+  methods: {
+    translate
   }
 };
 </script>

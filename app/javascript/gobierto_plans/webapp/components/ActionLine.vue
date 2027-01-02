@@ -12,9 +12,9 @@
     </NodeList>
 
     <transition name="slide">
-      <template v-if="showContent">
+      <div v-if="showContent">
         <slot />
-      </template>
+      </div>
     </transition>
   </li>
 </template>

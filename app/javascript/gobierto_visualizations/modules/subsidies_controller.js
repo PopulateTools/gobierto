@@ -1,12 +1,11 @@
 import crossfilter from 'crossfilter2';
 import * as d3 from 'd3';
-import Vue from 'vue';
-import VueRouter from 'vue-router';
+import { createApp, nextTick } from 'vue';
+import { createRouter, createWebHistory } from 'vue-router';
 import {
   AmountDistributionBars,
   GroupPctDistributionBars
 } from '../../lib/visualizations';
-import { checkAndReportAccessibility } from '../../lib/vue/accessibility';
 import { money } from '../../lib/vue/filters';
 import { EventBus } from '../webapp/lib/mixins/event_bus';
 import { calculateSumMeanMedian, getRemoteData, sortByField } from '../webapp/lib/utils';
@@ -21,13 +20,6 @@ import SubsidiesShow from '../webapp/containers/subsidies/SubsidiesShow.vue';
 // const Summary = () => import('../webapp/containers/subsidies/Summary.vue');
 // const SubsidiesIndex = () => import('../webapp/containers/subsidies/SubsidiesIndex.vue');
 // const SubsidiesShow = () => import('../webapp/containers/subsidies/SubsidiesShow.vue');
-
-if (Vue.config.devtools) {
-  Vue.use(checkAndReportAccessibility)
-}
-
-Vue.use(VueRouter);
-Vue.config.productionTip = false;
 
 export class SubsidiesController {
   constructor(options) {
@@ -46,8 +38,8 @@ export class SubsidiesController {
       Promise.all([getRemoteData(options.subsidiesEndpoint)]).then(rawData => {
         this.setGlobalVariables(rawData);
 
-        const router = new VueRouter({
-          mode: "history",
+        const router = createRouter({
+          history: createWebHistory(),
           routes: [
             {
               path: "/visualizaciones/subvenciones",
@@ -81,8 +73,8 @@ export class SubsidiesController {
         const baseTitle = document.title;
         router.afterEach(to => {
           // Wait 2 ticks
-          Vue.nextTick(() =>
-            Vue.nextTick(() => {
+          nextTick(() =>
+            nextTick(() => {
               let title = baseTitle;
 
               if (to.name === "subsidies_show") {
@@ -99,11 +91,11 @@ export class SubsidiesController {
         });
 
         // Events must listen BEFORE vue application to start (i.e. the trigger)
-        EventBus.$on("summary-ready", () => {
+        EventBus.on("summary-ready", () => {
           this._renderSummary();
         });
 
-        EventBus.$on("filter-changed", options => {
+        EventBus.on("filter-changed", options => {
           this._updateChartsFromFilter(options);
         });
 
@@ -112,11 +104,13 @@ export class SubsidiesController {
         // - dc charts sizes are calculated automatically, but if the page is not visible it won't calculate sizes properly
         // - Given all that: when we go from a page that is not summary to summary for the first time, the sizes must
         //   be calculated and the charts redrawn. This is why this event only needs to be listened once.
-        EventBus.$once("moved-to-summary", () => {
+        const redrawChartsOnce = () => {
+          EventBus.off("moved-to-summary", redrawChartsOnce);
           this._redrawCharts();
-        });
+        };
+        EventBus.on("moved-to-summary", redrawChartsOnce);
 
-        EventBus.$on("mounted", () => {
+        EventBus.on("mounted", () => {
           // Hide the external loader once the vueApp has been mounted in the DOM
           const loadingElement = document.querySelector(".js-loading");
           if (loadingElement) {
@@ -126,10 +120,9 @@ export class SubsidiesController {
 
         const data = Object.assign(options, this.data)
 
-        this.vueApp = new Vue({
-          router,
-          data,
-        }).$mount(entryPoint);
+        this.vueApp = createApp({ data: () => data })
+          .use(router)
+          .mount(entryPoint);
       });
     }
   }
@@ -186,7 +179,7 @@ export class SubsidiesController {
     this.reduced = { subsidiesData: reducedSubsidiesData };
 
     this.vueApp.subsidiesData = reducedSubsidiesData;
-    EventBus.$emit("refresh-summary-data");
+    EventBus.emit("refresh-summary-data");
 
     this._renderSubsidiesMetricsBox();
   }
@@ -333,7 +326,7 @@ export class SubsidiesController {
       dimension: dimension,
       onFilteredFunction: (chart, filter) => {
         this._refreshData(dimension.top(Infinity));
-        EventBus.$emit("dc-filter-selected", {
+        EventBus.emit("dc-filter-selected", {
           title: filter,
           id: "categories"
         });
@@ -351,7 +344,7 @@ export class SubsidiesController {
       dimension: dimension,
       onFilteredFunction: (chart, filter) => {
         this._refreshData(dimension.top(Infinity));
-        EventBus.$emit("dc-filter-selected", { title: filter, id: "dates" });
+        EventBus.emit("dc-filter-selected", { title: filter, id: "dates" });
       }
     };
 

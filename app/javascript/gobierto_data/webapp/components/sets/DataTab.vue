@@ -38,7 +38,6 @@
         :config-map="configMap"
         :enabled-viz-saved-button="enabledVizSavedButton"
         :is-viz-modified="isVizModified"
-        :is-query-saved="isQuerySaved"
         :is-viz-saved="isVizSaved"
         :is-viz-saving-prompt-visible="isVizSavingPromptVisible"
         :items="items"

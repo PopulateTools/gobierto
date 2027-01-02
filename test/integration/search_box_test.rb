@@ -36,6 +36,21 @@ class SearchBoxTest < ActionDispatch::IntegrationTest
     end
   end
 
+  def test_search_box_use_without_turbolinks
+    site.people.each(&:update_pg_search_document)
+    plan = gobierto_plans_plans(:strategic_plan)
+
+    with(site: site, js: true) do
+      visit gobierto_plans_plan_path(slug: plan.plan_type.slug, year: plan.year)
+
+      assert has_selector?("body[data-turbolinks='false']")
+
+      find("#gobierto_search").send_keys("ric")
+
+      assert has_content? "Richard Rider"
+    end
+  end
+
   def test_search_box_without_search_documents
     site.pg_search_documents.destroy_all
 

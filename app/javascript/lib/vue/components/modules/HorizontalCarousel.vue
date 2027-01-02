@@ -49,7 +49,7 @@ export default {
     })
   },
   beforeUnmount() {
-    this.horizontalCarousel.destroy();
+    this.horizontalCarousel?.destroy();
   }
 };
 </script>

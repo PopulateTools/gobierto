@@ -18,7 +18,9 @@
     >
       <!-- Filter type: calendar -->
       <template v-if="filter.type === 'date'">
-        <Dropdown @is-content-visible="filter.rotate = !filter.rotate">
+        <Dropdown
+          @is-content-visible="filter.rotate = !filter.rotate"
+        >
           <template #trigger>
             <BlockHeader
               :rotate="filter.rotate"
@@ -35,7 +37,9 @@
 
       <!-- Filter type: checkbox -->
       <template v-else-if="filter.type === 'vocabulary_options'">
-        <Dropdown @is-content-visible="filter.rotate = !filter.rotate">
+        <Dropdown
+          @is-content-visible="filter.rotate = !filter.rotate"
+        >
           <template #trigger>
             <BlockHeader
               :rotate="filter.rotate"
@@ -61,7 +65,9 @@
 
       <!-- Filter type: numeric range -->
       <template v-else-if="filter.type === 'numeric'">
-        <Dropdown @is-content-visible="filter.rotate = !filter.rotate">
+        <Dropdown
+          @is-content-visible="filter.rotate = !filter.rotate"
+        >
           <template #trigger>
             <BlockHeader
               :rotate="filter.rotate"
@@ -93,7 +99,7 @@ import { ItemsFilterMixin } from '../../../../lib/vue/mixins';
 import { Checkbox, BlockHeader, Calendar, RangeBars, Dropdown } from '../../../../lib/vue/components';
 
 export default {
-  name: "Filters",
+  name: "FilterList",
   components: {
     Checkbox,
     BlockHeader,
@@ -120,6 +126,7 @@ export default {
       default: () => {}
     }
   },
+  emits: ["update", "clear"],
   data() {
     return {
       labelClear: I18n.t("gobierto_common.vue_components.filters.clear") || "",

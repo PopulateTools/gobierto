@@ -73,6 +73,10 @@ class GobiertoVisualizations::VisualizationsContractsTest < ActionDispatch::Inte
     }
   end
 
+  def fills_column?(svg)
+    svg.evaluate_script("Math.abs(this.getBoundingClientRect().width - this.parentElement.parentElement.getBoundingClientRect().width) < 1")
+  end
+
   def test_summary
     with(site: site, js: true) do
       visit @contracts_path
@@ -81,7 +85,7 @@ class GobiertoVisualizations::VisualizationsContractsTest < ActionDispatch::Inte
 
 
       ## Active tab is Summary
-      assert find(".visualizations-home-nav--tab.is-active").text, 'SUMMARY'
+      assert has_css?(".visualizations-home-nav--tab.is-active", text: /Summary/i)
 
       # Box
       metrics_box = find(".metric_box", match: :first)
@@ -123,6 +127,18 @@ class GobiertoVisualizations::VisualizationsContractsTest < ActionDispatch::Inte
     end
   end
 
+  def test_charts_fill_their_column_when_the_summary_is_not_the_first_page
+    with(site: site, js: true) do
+      visit @contracts_path
+
+      find("li.visualizations-home-nav--tab", match: :first).click
+
+      %w(contract-type-bars process-type-bars amount-distribution-bars).each do |id|
+        assert(has_css?("##{id} svg") { |svg| fills_column?(svg) }, "#{id} does not fill its column")
+      end
+    end
+  end
+
   def test_contracts
     with(site: site, js: true) do
       # Contracts Index
@@ -134,7 +150,7 @@ class GobiertoVisualizations::VisualizationsContractsTest < ActionDispatch::Inte
       assert page.has_content?('AMOUNT')
 
       # Active tab is Contracts
-      assert find(".visualizations-home-nav--tab.is-active").text, 'CONTRACTS'
+      assert has_css?(".visualizations-home-nav--tab.is-active", text: /Contracts/i)
 
       sample_contract = all("tr.gobierto-table__tr")[4]
 
@@ -156,7 +172,7 @@ class GobiertoVisualizations::VisualizationsContractsTest < ActionDispatch::Inte
       sample_contract.click
 
       # Active tab is still Contracts
-      assert find(".visualizations-home-nav--tab.is-active").text, 'CONTRACTS'
+      assert has_css?(".visualizations-home-nav--tab.is-active", text: /Contracts/i)
 
       # Url is updated, keyed by contract_id: `id` no longer identifies a contract
       assert_equal current_path, "/visualizaciones/contratos/adjudicaciones/900193"
@@ -529,7 +545,7 @@ class GobiertoVisualizations::VisualizationsContractsTest < ActionDispatch::Inte
       assert page.has_no_content?("2017 (3)")
 
       table_rows = find_all(".gobierto-table tbody tr")
-      assert table_rows.size, 24
+      assert_equal 24, table_rows.size
 
       rows_years = table_rows.map{|tr| tr.find_all("td").last.text.split("/").last }.uniq
       assert_equal rows_years, ["2021"]

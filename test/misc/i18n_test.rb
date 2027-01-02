@@ -10,11 +10,11 @@ module Misc
     end
 
     def missing_keys
-      @missing_keys ||= i18n.missing_keys
+      @missing_keys ||= i18n.missing_locale_forest.to_siblings
     end
 
     def unused_keys
-      @unused_keys ||= i18n.unused_keys
+      @unused_keys ||= i18n.unused_locale_forest.to_siblings
     end
 
     def test_no_missing_keys

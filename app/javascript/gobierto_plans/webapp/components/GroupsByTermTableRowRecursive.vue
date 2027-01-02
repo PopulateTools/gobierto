@@ -13,11 +13,13 @@
     >
       <template v-if="currentGroupIdOpen === term.key">
         <ul class="planification-table planification-table--inner">
-          <template v-for="{ key, level } in nestedGroups">
+          <template
+            v-for="{ key, level } in nestedGroups"
+            :key="key"
+          >
             <GroupsByTermTableRowRecursive
               v-if="nextLevel === level"
               :id="key"
-              :key="key"
               :groups="groups"
             />
           </template>
@@ -28,16 +30,12 @@
 </template>
 
 <script>
-import { percent } from '../../../lib/vue/filters';
 import GroupsByTermTableRow from '../components/GroupsByTermTableRow.vue';
 
 export default {
   name: "GroupsByTermTableRowRecursive",
   components: {
     GroupsByTermTableRow
-  },
-  filters: {
-    percent
   },
   props: {
     id: {

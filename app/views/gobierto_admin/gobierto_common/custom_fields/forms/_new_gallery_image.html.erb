@@ -14,7 +14,7 @@
       </div>
     </div>
 
-    <%= f.file_field "[custom_records][#{record.uid}][add_item][value]", id: record.uid, class: "add_item" %>
+    <%= f.file_field record.uid, name: "#{ input_base_name }[#{ record.uid }][add_item][value]", id: record.uid, class: "add_item" %>
   </div>
 <% end %>
 

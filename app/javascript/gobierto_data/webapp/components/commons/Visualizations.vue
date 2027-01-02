@@ -5,11 +5,13 @@
   />
 </template>
 <script>
+/* global perspective */
+import { EventBus } from '../../../lib/event_bus';
 import 'perspective-map';
 import 'leaflet/dist/leaflet.css';
 
 export default {
-  name: "Visualizations",
+  name: "PerspectiveVisualization",
   props: {
     items: {
       type: String,
@@ -36,6 +38,7 @@ export default {
       default: false
     }
   },
+  emits: ["show-saving"],
   data() {
     return {
       prevConfig: this.config
@@ -47,8 +50,10 @@ export default {
     }
   },
   watch: {
-    items(newValue, oldValue) {
-      if (newValue !== oldValue) {
+    items: {
+      // the viewer is only in the page when there are items
+      flush: "post",
+      handler(newValue) {
         this.checkIfQueryResultIsEmpty(newValue)
       }
     },
@@ -57,17 +62,28 @@ export default {
     }
   },
   mounted() {
-    this.viewer = this.$refs["perspective-viewer"];
     this.checkIfQueryResultIsEmpty(this.items)
-    this.$root.$emit("showSavingDialogEventViz", false)
+    EventBus.emit("showSavingDialogEventViz", false)
+  },
+  activated() {
+    if (this.isWaitingForPage) {
+      this.isWaitingForPage = false
+      this.checkIfQueryResultIsEmpty(this.items)
+    }
   },
   beforeUnmount() {
-    document.removeEventListener("click", this.$emit("show-saving"));
-    this.$root.$emit("showSavingDialogEventViz", false)
+    EventBus.emit("showSavingDialogEventViz", false)
   },
   methods: {
     // You can run a query that gets an empty result, and this isn't an error. But if the result comes empty Perspective has no data to build the table, so console returns an error. We need to check if the result of the query is equal to the columns
     checkIfQueryResultIsEmpty(items) {
+      // The data can arrive when keep-alive has already taken the dataset out of the page, where the viewer fails
+      this.viewer = this.$refs["perspective-viewer"];
+      if (!this.viewer?.isConnected) {
+        this.isWaitingForPage = true
+        return
+      }
+
       // The result of the query, if returns empty only contains the columns.
       const data = items.trim()
       // Only the columns of the query.
@@ -124,7 +140,7 @@ export default {
     toggleConfigPerspective() {
       this.viewer.toggleConfig()
       if (this.registrationDisabledAndUserIsLogged) {
-        this.$root.$emit("showSavedVizString", false)
+        EventBus.emit("showSavedVizString", false)
         const shadowRootPerspective = document.querySelector("perspective-viewer").shadowRoot
         const selectVizPerspective = shadowRootPerspective.getElementById("app")
         const clickableElementsPerspective = ["row_pivots", "vis_selector", "active_columns"]
@@ -132,7 +148,7 @@ export default {
           const parent = e.target.parentElement?.id
           if (clickableElementsPerspective.includes(parent)) {
             this.$emit("show-saving")
-            this.$root.$emit("isVizModified", true)
+            EventBus.emit("isVizModified", true)
           }
         })
       }

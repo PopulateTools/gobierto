@@ -7,4 +7,6 @@ Rails.autoloaders.each do |autoloader|
   )
 
   autoloader.ignore(Rails.root.join("lib/generators/gobierto_module/gobierto_module_generator.rb"))
+  # config/initializers/liquid.rb requires these files: they extend classes of the liquid gems
+  autoloader.ignore(Rails.root.join("lib/liquid"))
 end

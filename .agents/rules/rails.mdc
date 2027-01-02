@@ -6,7 +6,7 @@ alwaysApply: false
 
 # Ruby on Rails
 
-You are working in a Rails 6.1 codebase running on Ruby 3.3. The app is multi-tenant (sites), modular by domain, and progressively enhanced with Vue 2 — not a SPA, not a Hotwire app.
+You are working in a Rails 8.1 codebase running on Ruby 3.3. The app is multi-tenant (sites), modular by domain, and progressively enhanced with Vue 3 — not a SPA, not a Hotwire app.
 
 ## Code style
 

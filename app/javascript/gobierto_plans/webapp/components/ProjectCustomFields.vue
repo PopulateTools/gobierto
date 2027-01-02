@@ -6,10 +6,21 @@
     <template v-if="pluginType">
       <template v-if="rawIndicatorsType">
         <div class="project-description__title">
-          {{ attributes.name_translations | translate }}
+          {{ translate(attributes.name_translations) }}
         </div>
 
         <CustomFieldPluginRawIndicators :attributes="attributes" />
+      </template>
+      <template v-else-if="pluginTableType">
+        <div class="project-description__list mb1">
+          <div class="project-description__title">
+            {{ translate(attributes.name_translations) }}
+          </div>
+
+          <div class="project-description__desc">
+            <CustomFieldPluginTable :attributes="attributes" />
+          </div>
+        </div>
       </template>
       <template v-else>
         <!-- incomplete markups: plugin types progress & budgets -->
@@ -19,7 +30,7 @@
     <template v-else>
       <div class="project-description__list mb1">
         <div class="project-description__title">
-          {{ attributes.name_translations | translate }}
+          {{ translate(attributes.name_translations) }}
         </div>
 
         <div class="project-description__desc">
@@ -44,7 +55,7 @@
               v-for="value in values"
               :key="value"
             >
-              {{ value | money }}
+              {{ money(value) }}
             </div>
           </template>
 
@@ -67,6 +78,7 @@ import { translate, money } from '../../../lib/vue/filters';
 import { FieldTypeMixin } from '../lib/mixins/field-type';
 import CustomFieldParagraph from './CustomFieldParagraph.vue';
 import CustomFieldPluginRawIndicators from './CustomFieldPluginRawIndicators.vue';
+import CustomFieldPluginTable from './CustomFieldPluginTable.vue';
 import CustomFieldVocabulary from './CustomFieldVocabulary.vue';
 import CustomFieldSelection from './CustomFieldSelection.vue';
 import CustomFieldImage from './CustomFieldImage.vue';
@@ -76,13 +88,10 @@ export default {
   components: {
     CustomFieldParagraph,
     CustomFieldPluginRawIndicators,
+    CustomFieldPluginTable,
     CustomFieldVocabulary,
     CustomFieldSelection,
     CustomFieldImage
-  },
-  filters: {
-    translate,
-    money
   },
   mixins: [FieldTypeMixin],
   props: {
@@ -102,6 +111,10 @@ export default {
     if (value) {
       this.values = Array.isArray(value) ? value : [value];
     }
+  },
+  methods: {
+    translate,
+    money
   }
 };
 </script>

@@ -8,7 +8,7 @@
           <%= render partial: "gobierto_cms/layouts/navigation", locals: { section: section_item.item } %>
         <% end %>
       <% else %>
-        <%= render_if_exists "#{current_module}/layouts/navigation.main", { show_active: false } %>
+        <%= render_if_exists "#{current_module}/layouts/navigation_main", { show_active: false } %>
       <% end %>
     </div>
   </div>
@@ -30,7 +30,7 @@
       <div class="submenu-dropdown-container">
         <div class="submenu-dropdown js-slider">
           <div class="column dropdown-items">
-            <%= render_if_exists "#{current_module}/layouts/navigation.sub" %>
+            <%= render_if_exists "#{current_module}/layouts/navigation_sub" %>
             <div class="dropdown-button js-submenu-toggle">
               <i class="fas fa-times"></i>
             </div>

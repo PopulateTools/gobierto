@@ -18,12 +18,12 @@
     </div>
     <template v-if="isStatus">
       <div class="planification-table__td">
-        {{ percentOutOfTotal | percent }}
+        {{ percent(percentOutOfTotal) }}
       </div>
     </template>
     <template v-else>
       <div class="planification-table__td">
-        {{ progress | percent }}
+        {{ percent(progress) }}
       </div>
     </template>
     <div class="planification-table__td">
@@ -38,9 +38,6 @@ import { routes } from '../lib/router';
 
 export default {
   name: "GroupsByTermTableRow",
-  filters: {
-    percent
-  },
   props: {
     isOpen: {
       type: Boolean,
@@ -48,9 +45,10 @@ export default {
     },
     term: {
       type: Object,
-      default: () => []
+      default: () => ({})
     },
   },
+  emits: ['show-nested-groups'],
   data() {
     return {
       name: '',
@@ -89,6 +87,7 @@ export default {
     this.percentOutOfTotal = percentOutOfTotal
   },
   methods: {
+    percent,
     showNestedGroups() {
       this.$emit('show-nested-groups', this.key)
     }

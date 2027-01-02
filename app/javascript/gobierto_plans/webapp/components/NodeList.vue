@@ -18,7 +18,7 @@
       <slot />
     </div>
     <div class="flex-basis-10">
-      {{ progress | percent }}
+      {{ percent(progress) }}
     </div>
   </div>
 </template>
@@ -30,9 +30,6 @@ import { routes } from '../lib/router';
 
 export default {
   name: "NodeList",
-  filters: {
-    percent
-  },
   mixins: [PlansFactoryMixin],
   props: {
     model: {
@@ -44,6 +41,7 @@ export default {
       default: 0
     }
   },
+  emits: ["toggle"],
   data() {
     return {
       isOpen: false,
@@ -58,6 +56,7 @@ export default {
     this.title = name;
   },
   methods: {
+    percent,
     setActive() {
       const { id, level } = this.model;
 

@@ -6,9 +6,7 @@ import { checkAndReportAccessibility } from '../lib/shared'
 function init() {
   new PersonEventsController()
 
-  if (process.env.NODE_ENV === 'development') {
-    checkAndReportAccessibility()
-  }
+  checkAndReportAccessibility()
 }
 
 // since turbolinks still activated in gobierto_people for links,

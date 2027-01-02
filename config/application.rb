@@ -25,9 +25,20 @@ Bundler.require(*Rails.groups)
 module Gobierto
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults "6.0"
+    config.load_defaults "8.1"
+
+    # SHA256 would sign out every user and break the signed ids already sent.
+    config.active_support.key_generator_hash_digest_class = OpenSSL::Digest::SHA1
+
+    # The HTML5 sanitizer keeps the code of the styles and scripts, and the
+    # &nbsp; entities, in the excerpts and in the texts of the search.
+    config.action_view.sanitizer_vendor = Rails::HTML4::Sanitizer
 
     config.active_record.schema_format = :sql
+
+    # GobiertoData::Cache names its folders after the cache_key of the datasets
+    # of a site, so that key has to change when a dataset does.
+    config.active_record.collection_cache_versioning = false
 
     config.i18n.load_path += Dir[Rails.root.join("config", "locales", "**", "*.{rb,yml}").to_s]
 
@@ -107,6 +118,9 @@ module Gobierto
     end
 
     # Psych safe loading
-    config.active_record.yaml_column_permitted_classes = [ActiveSupport::HashWithIndifferentAccess, Date, Matrix, OpenStruct, Symbol, GlobalID, URI::GID]
+    config.active_record.yaml_column_permitted_classes = [
+      ActiveSupport::HashWithIndifferentAccess, ActiveSupport::TimeWithZone, ActiveSupport::TimeZone,
+      BigDecimal, Date, GlobalID, Matrix, OpenStruct, Symbol, Time, URI::GID
+    ]
   end
 end

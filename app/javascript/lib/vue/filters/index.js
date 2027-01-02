@@ -44,12 +44,5 @@ export const VueFiltersMixin = {
     date,
     truncate,
     percent
-  },
-  filters: {
-    translate,
-    money,
-    date,
-    truncate,
-    percent
   }
 };

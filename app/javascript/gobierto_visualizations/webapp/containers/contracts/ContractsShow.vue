@@ -69,21 +69,21 @@
         >
           <div class="pure-u-1 pure-u-lg-1-1 visualizations-contracts-show__body__group">
             <span class="visualizations-contracts-show__text__header">{{ labelTender }}</span>
-            <span class="visualizations-contracts-show__text">{{ open_proposals_date | formatDate }}</span>
+            <span class="visualizations-contracts-show__text">{{ formatDate(open_proposals_date) }}</span>
             <i
               v-show="showArrowDate"
               class="fas fa-arrow-right"
             />
-            <span class="visualizations-contracts-show__text">{{ submission_date | formatDate }}</span>
+            <span class="visualizations-contracts-show__text">{{ formatDate(submission_date) }}</span>
           </div>
           <ContractsShowLabelGroup
             :label="labelBidDescription"
-            :value="initial_amount_no_taxes | money"
+            :value="money(initial_amount_no_taxes)"
           />
           <template v-if="showEstimatedValue">
             <ContractsShowLabelGroup
               :label="labelEstimatedValue"
-              :value="estimated_value | money"
+              :value="money(estimated_value)"
             />
           </template>
           <ContractsShowLabelGroup
@@ -101,14 +101,14 @@
           <ContractsShowLabelGroup
             v-if="!isTenderDetail"
             :label="labelAwarding"
-            :value="gobierto_start_date | formatDate"
+            :value="formatDate(gobierto_start_date)"
           />
           <!-- On a tender the total is the sum of independent contracts, so it
                carries a label of its own: it is nobody's award amount. -->
           <ContractsShowLabelGroup
             v-if="showAmount"
             :label="isTenderDetail ? labelDerivedContractsAmount : labelContractAmount"
-            :value="calculateFinalAmount | money"
+            :value="money(calculateFinalAmount)"
           />
           <template v-if="showSiblingsTable">
             <ContractsShowTable
@@ -158,11 +158,6 @@ export default {
     ContractsShowLabelGroup,
     ContractsShowTable,
     ContractsShowTableFooter
-  },
-  filters: {
-    formatDate(value) {
-      return date(value, { year: 'numeric', month: 'short', day: 'numeric' })
-    }
   },
   mixins: [VueFiltersMixin],
   data() {
@@ -323,7 +318,7 @@ export default {
     // the tender stays in the shadow. Residual case, not addressed here.
     const contract = this.contractsData.find(row => contractRoutingId(row) === itemId)
 
-    EventBus.$emit("refresh-active-tab");
+    EventBus.emit("refresh-active-tab");
 
     if (contract) {
       this.setupContractDetail(contract)
@@ -337,6 +332,9 @@ export default {
     }
   },
   methods: {
+    formatDate(value) {
+      return date(value, { year: 'numeric', month: 'short', day: 'numeric' })
+    },
     setupContractDetail(contract) {
       this.contract = contract
 

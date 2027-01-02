@@ -3,9 +3,9 @@
     class="gobierto-data-container-btn-download-data"
     :class="cssClass"
   >
-    <transition
+    <transition-group
       name="fade"
-      mode="out-in"
+      tag="span"
     >
       <template v-if="!editor">
         <a
@@ -31,7 +31,7 @@
           {{ labelDownloadData }}
         </a>
       </template>
-    </transition>
+    </transition-group>
   </div>
 </template>
 <script>

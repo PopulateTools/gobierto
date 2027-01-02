@@ -48,6 +48,7 @@ export default {
       default: () => new Map()
     }
   },
+  emits: ['visible-columns'],
   data() {
     return {
       showColumnsModal: false,

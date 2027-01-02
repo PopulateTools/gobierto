@@ -1,6 +1,6 @@
 <template>
   <div>
-    {{ length }} {{ label | translate }}
+    {{ length }} {{ translate(label) }}
   </div>
 </template>
 
@@ -10,9 +10,6 @@ import { NamesMixin } from '../lib/mixins/names';
 
 export default {
   name: "NumberLabel",
-  filters: {
-    translate
-  },
   mixins: [NamesMixin],
   props: {
     length: {
@@ -28,6 +25,9 @@ export default {
     label() {
       return this.getLabel(this.level, this.length)
     }
+  },
+  methods: {
+    translate
   }
 };
 </script>

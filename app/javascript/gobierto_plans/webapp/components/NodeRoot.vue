@@ -22,7 +22,7 @@
           >
             {{ title }}
           </h3>
-          <span>{{ progress | percent }}</span>
+          <span>{{ percent(progress) }}</span>
         </div>
       </div>
     </a>
@@ -35,9 +35,6 @@ import { routes } from '../lib/router';
 
 export default {
   name: "NodeRoot",
-  filters: {
-    percent
-  },
   props: {
     model: {
       type: Object,
@@ -52,6 +49,7 @@ export default {
       default: () => {}
     },
   },
+  emits: ["open-menu-mobile"],
   data() {
     return {
       image: null,
@@ -74,6 +72,7 @@ export default {
     this.hideCounter = hideCounter
   },
   methods: {
+    percent,
     open() {
       this.$emit("open-menu-mobile");
       this.$router.push({ name: routes.CATEGORIES, params: { ...this.$route.params, id: this.model.id } })

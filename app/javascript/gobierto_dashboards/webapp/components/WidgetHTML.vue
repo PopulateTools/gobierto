@@ -16,6 +16,7 @@
 <script>
 export default {
   name: "WidgetHTML",
+  inheritAttrs: false,
   props: {
     raw: {
       type: String,
@@ -26,6 +27,7 @@ export default {
       default: false
     }
   },
+  emits: ["change"],
   data() {
     return {
       text: this.raw

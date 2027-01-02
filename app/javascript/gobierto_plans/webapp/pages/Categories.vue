@@ -7,10 +7,12 @@
     />
 
     <!-- avoid last level, as they're projects -->
-    <template v-for="i in lastLevel - 1">
+    <template
+      v-for="i in lastLevel - 1"
+      :key="i"
+    >
       <section
         v-if="isOpen(i)"
-        :key="i"
         :class="[`level_${i}`, 'category']"
         :style="`--category: var(--category-${color})`"
       >
@@ -52,15 +54,11 @@ import ActionLineHeader from '../components/ActionLineHeader.vue';
 import ActionLines from '../components/ActionLines.vue';
 import RecursiveHeader from '../components/RecursiveHeader.vue';
 import RecursiveLines from '../components/RecursiveLines.vue';
-import { translate } from '../../../lib/vue/filters';
 import { ActiveNodeMixin } from '../lib/mixins/active-node';
 import { PlansStore } from '../lib/store';
 
 export default {
-  name: "Categories",
-  filters: {
-    translate
-  },
+  name: "PlanCategories",
   components: {
     SectionZero,
     Breadcrumb,

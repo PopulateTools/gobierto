@@ -13,10 +13,12 @@
         <ul class="planification-table">
           <li class="planification-table__li">
             <div class="planification-table__li--content">
-              <template v-for="[id, { name, visibility }] in selectedColumns">
+              <template
+                v-for="[id, { name, visibility }] in selectedColumns"
+                :key="id"
+              >
                 <div
                   v-if="visibility"
-                  :key="id"
                   class="planification-table__th"
                   @click="handleTableHeaderClick(id)"
                 >
@@ -67,7 +69,6 @@
             :key="currentId"
             v-clickoutside="hideProject"
             :model="activeNode"
-            :options="options"
           >
             <div
               class="planification-floating-project__times"
@@ -93,14 +94,10 @@ import ProjectsByTermTableRow from '../components/ProjectsByTermTableRow.vue';
 import TableBreadcrumb from '../components/TableBreadcrumb.vue';
 import TableColumnsSelector from '../components/TableColumnsSelector.vue';
 import TableCellTemplates from '../components/TableCellTemplates.vue';
-import { percent } from '../../../lib/vue/filters'
 import { clickoutside } from '../../../lib/vue/directives'
 
 export default {
   name: "ProjectsByTerm",
-  filters: {
-    percent
-  },
   components: {
     NumberLabel,
     SortIcon,

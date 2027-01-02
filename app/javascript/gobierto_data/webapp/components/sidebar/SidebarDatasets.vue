@@ -13,20 +13,28 @@
         />
 
         <router-link
+          v-slot="{ href, navigate }"
           :to="`/datos/${slug}`"
-          class="gobierto-data-sidebar-datasets-name"
-          @click.native="selectCurrentDataset(slug)"
+          custom
         >
-          {{ name }}
+          <a
+            :href="href"
+            class="gobierto-data-sidebar-datasets-name"
+            @click="navigate($event); selectCurrentDataset(slug)"
+          >
+            {{ name }}
+          </a>
         </router-link>
 
         <div
           v-if="currentDatasetSlug === slug"
           class="gobierto-data-sidebar-datasets-container-columns"
         >
-          <template v-for="(type, column) in activeDatasetVisibleColumns">
+          <template
+            v-for="(type, column) in activeDatasetVisibleColumns"
+            :key="`${column}-${type}`"
+          >
             <div
-              :key="`${column}-${type}`"
               class="gobierto-data-sidebar-datasets-links-columns"
               :title="`${type}`"
             >
@@ -110,7 +118,7 @@ export default {
   },
   created() {
     // TODO Datasets should be order in filter mixin
-    this.sortedItems = this.items.sort(({ attributes: { name: a } = {} }, { attributes: { name: b } = {} }) => a.localeCompare(b));
+    this.sortedItems = [...this.items].sort(({ attributes: { name: a } = {} }, { attributes: { name: b } = {} }) => a.localeCompare(b));
 
     let { id } = this.$route.params
     this.selectCurrentDataset(id)

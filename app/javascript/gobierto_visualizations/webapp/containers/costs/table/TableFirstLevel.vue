@@ -4,15 +4,14 @@
     <table class="gobierto-visualizations-table gobierto-visualizations-table-first-level">
       <tbody>
         <tr
-          v-for="{ agrupacio, costdirecte, costindirecte, costtotal, costperhabit, ingressos, coverage, ordreagrup, totalPerHabitant, any_ } in itemsFilter"
+          v-for="{ agrupacio, costdirecte, costindirecte, costtotal, ingressos, coverage, ordreagrup, totalPerHabitant, any_ } in itemsFilter"
           :key="agrupacio"
           class="gobierto-visualizations-tablerow--header"
         >
           <td class="gobierto-visualizations-table-header--nav">
             <router-link
-              :to="{ name: 'TableSecondLevel', params: { id: ordreagrup, year: any_, description: agrupacio } }"
+              :to="{ name: 'TableSecondLevel', params: { id: ordreagrup, year: any_ } }"
               class="gobierto-visualizations-table-header--link"
-              @click.native="loadTable"
             >
               {{ agrupacio }}
             </router-link>
@@ -21,37 +20,37 @@
             :data-th="labelCostDirect"
             class="gobierto-visualizations-table-header--elements gobierto-visualizations-table-color-direct"
           >
-            <span>{{ costdirecte | money }}</span>
+            <span>{{ money(costdirecte) }}</span>
           </td>
           <td
             :data-th="labelCostIndirect"
             class="gobierto-visualizations-table-header--elements gobierto-visualizations-table-color-indirect"
           >
-            <span>{{ costindirecte | money }}</span>
+            <span>{{ money(costindirecte) }}</span>
           </td>
           <td
             :data-th="labelCostTotal"
             class="gobierto-visualizations-table-header--elements gobierto-visualizations-table-color-total"
           >
-            <span>{{ costtotal | money }}</span>
+            <span>{{ money(costtotal) }}</span>
           </td>
           <td
             :data-th="labelCostInhabitant"
             class="gobierto-visualizations-table-header--elements gobierto-visualizations-table-color-inhabitant"
           >
-            <span>{{ totalPerHabitant | money }}</span>
+            <span>{{ money(totalPerHabitant) }}</span>
           </td>
           <td
             :data-th="labelCostIncome"
             class="gobierto-visualizations-table-header--elements gobierto-visualizations-table-color-income"
           >
-            <span>{{ ingressos | money }}</span>
+            <span>{{ money(ingressos) }}</span>
           </td>
           <td
             :data-th="labelCostCoverage"
             class="gobierto-visualizations-table-header--elements gobierto-visualizations-table-color-coverage"
           >
-            <span>{{ coverageDecimals(coverage) }} %</span>
+            <span>{{ coverageDecimals(coverage) }}</span>
           </td>
         </tr>
       </tbody>
@@ -89,11 +88,10 @@ export default {
     }
   },
   methods: {
-    loadTable() {
-      this.$emit('change-table-handler', 1)
-    },
     coverageDecimals(value) {
-      return value === 0 ? value.toFixed(0) : value.toFixed(2)
+      if (value === null) return "—"
+
+      return `${value === 0 ? value.toFixed(0) : value.toFixed(2)} %`
     }
   }
 }

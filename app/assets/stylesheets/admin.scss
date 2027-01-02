@@ -474,11 +474,13 @@ body.gobierto_admin {
   }
 }
 
-.fas {
+.fas,
+.far {
   margin: 0 0.25em 0 0;
 }
 
-.fas:hover {
+.fas:hover,
+.far:hover {
   opacity: 0.75;
 }
 

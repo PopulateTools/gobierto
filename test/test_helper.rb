@@ -10,6 +10,7 @@ require "minitest/mock"
 require "minitest/reporters"
 require "spy/integration"
 require "webmock/minitest"
+require "support/clean_run"
 require "support/common_helpers"
 require "support/contexts"
 require "support/drivers"
@@ -39,15 +40,22 @@ Rails.application.reload_routes_unless_loaded
 I18n.default_locale = :en
 Time.zone = "Madrid"
 
-Minitest::Retry.use! if ENV["RETRY_FAILING_TEST"]
-Minitest::Retry.on_failure do |klass, test_name|
-  Capybara.reset_session!
-end
-
+# The reporters alias Minitest::Test#run, so they go before the modules prepended
+# to it: an alias of a prepended method would call itself forever.
 Minitest::Reporters.use! [
   Minitest::Reporters::DefaultReporter.new(color: true),
   Minitest::Reporters::MeanTimeReporter.new(color: true)
 ]
+
+# Writes the JUnit reports that script/ci/collect_timings reads. It goes after the
+# reporters above, which replace the ones registered before them.
+Minitest.load :ci
+
+Minitest::Test.prepend(CleanRun)
+Minitest::Retry.use! if ENV["RETRY_FAILING_TEST"]
+Minitest::Retry.on_failure do |klass, test_name|
+  Capybara.reset_session!
+end
 
 WebMock.disable_net_connect!(
   allow_localhost: true,

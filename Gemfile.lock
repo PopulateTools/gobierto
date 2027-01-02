@@ -392,9 +392,12 @@ GEM
     mime-types-data (3.2026.1229)
     mini_mime (1.1.5)
     mini_portile2 (2.8.9)
-    minitest (5.27.0)
+    minitest (6.1.0)
+      drb (~> 2.0)
+      prism (>= 1.5, < 3)
     minitest-ci (3.4.0)
       minitest (>= 5.0.6)
+    minitest-mock (5.27.0)
     minitest-reporters (1.8.0)
       ansi
       builder
@@ -707,8 +710,9 @@ DEPENDENCIES
   matrix
   mechanize
   meta-tags
-  minitest (~> 5.27)
+  minitest (~> 6.1)
   minitest-ci
+  minitest-mock
   minitest-reporters
   minitest-retry
   minitest-stub-const

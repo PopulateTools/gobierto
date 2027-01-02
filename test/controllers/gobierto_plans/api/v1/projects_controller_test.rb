@@ -157,10 +157,8 @@ module GobiertoPlans
 
             attributes = public_attributes_data(published_project)
 
-            attributes.each do |attribute, value|
-              assert resource_data["attributes"].has_key? attribute.to_s
-              assert_equal value, resource_data["attributes"][attribute.to_s]
-            end
+            expected_attributes = attributes.stringify_keys
+            assert_equal expected_attributes, resource_data["attributes"].slice(*expected_attributes.keys)
           end
         end
 
@@ -190,10 +188,8 @@ module GobiertoPlans
 
             attributes = admin_attributes_data(plan.nodes.new(visibility_level: "published"))
 
-            attributes.each do |attribute, value|
-              assert resource_data["attributes"].has_key? attribute.to_s
-              assert_equal value, resource_data["attributes"][attribute.to_s]
-            end
+            expected_attributes = attributes.stringify_keys
+            assert_equal expected_attributes, resource_data["attributes"].slice(*expected_attributes.keys)
           end
         end
 
@@ -230,10 +226,8 @@ module GobiertoPlans
 
               # attributes
               attributes = attributes_data(new_project)
-              attributes.each do |attribute, value|
-                assert resource_data["attributes"].has_key? attribute.to_s
-                assert_equal value, resource_data["attributes"][attribute.to_s]
-              end
+              expected_attributes = attributes.stringify_keys
+              assert_equal expected_attributes, resource_data["attributes"].slice(*expected_attributes.keys)
             end
           end
         end
@@ -279,10 +273,8 @@ module GobiertoPlans
 
               # attributes
               attributes = attributes_data(published_project)
-              attributes.each do |attribute, value|
-                assert resource_data["attributes"].has_key? attribute.to_s
-                assert_equal value, resource_data["attributes"][attribute.to_s]
-              end
+              expected_attributes = attributes.stringify_keys
+              assert_equal expected_attributes, resource_data["attributes"].slice(*expected_attributes.keys)
             end
           end
         end

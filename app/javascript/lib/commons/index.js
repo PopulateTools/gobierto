@@ -12,7 +12,7 @@ import './modules/module-site_header';
 import './modules/magnific-popup';
 import './modules/globals.js';
 import './modules/tabs';
-import './modules/velocity_settings';
+import './modules/tooltip';
 import './modules/shareContent';
 import './modules/separate-tabs';
 import './modules/check-start-turbolinks';

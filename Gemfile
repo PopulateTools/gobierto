@@ -29,7 +29,7 @@ gem "truncate_html"
 gem "rake", "~> 13.0"
 
 # Frontend
-gem "i18n-js", ">= 3.0.0.rc11" # required to i18n-tasks
+gem "i18n-js", "~> 4.2"
 
 # Bundlers
 gem "jsbundling-rails"

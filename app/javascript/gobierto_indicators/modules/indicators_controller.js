@@ -133,11 +133,7 @@ window.GobiertoIndicators.IndicatorsController = (function() {
           }
         },
         mounted: function () {
-          $('#indicators-tree').velocity('scroll', {
-            duration: 500,
-            offset: -40,
-            easing: 'ease-in-out'
-          });
+          window.scrollTo({ top: $('#indicators-tree').offset().top - 40, behavior: 'smooth' });
         },
         methods: {
           getLevelClass: function(lvl) {

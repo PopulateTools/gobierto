@@ -1,5 +1,3 @@
-import 'velocity-animate'
-
 document.addEventListener("DOMContentLoaded", function() {
   menuResponsive()
 })
@@ -8,11 +6,7 @@ function menuResponsive() {
   $('.nav_control, .close').click(function(e) {
     e.preventDefault();
 
-    $('body').velocity('scroll', {
-      duration: 500,
-      offset: -40,
-      easing: 'ease-in-out'
-    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 
     // Style itself
     var $selector;
@@ -32,33 +26,17 @@ function menuResponsive() {
 
   $('.site_header_logo .search_icon').click(function(e) {
     e.preventDefault();
-    $('.search_control').velocity("fadeIn", {
-      complete: function (element) {
-        $(element[0]).find('input').removeClass('hidden').focus();
-      }
+    $('.search_control').fadeIn(function() {
+      $(this).find('input').removeClass('hidden').focus();
     });
   });
 
   $('.site_header_logo .search_control input').on('focusout', function() {
-    $('.search_control').velocity("fadeOut");
-  });
-
-  $('.follow_process').on('click', function() {
-    $(this)
-      .toggleClass('checked')
-      .find('.fa')
-      .toggleClass('fa-rss fa-star')
-      .velocity({ translateY: -5 }, { duration: 100, loop: 2 })
-      .next('span')
-      .toggleText('Sigue este proceso', '¡Proceso seguido!');
+    $('.search_control').fadeOut();
   });
 
   $('.scroll-up').on('click', function() {
-    $('body').velocity('scroll', {
-      duration: 500,
-      offset: -40,
-      easing: 'ease-in-out'
-    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
   $('.js-submenu-toggle').on('click', function() {

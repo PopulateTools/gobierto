@@ -1,27 +1,18 @@
-import * as flight from 'flightjs'
-import { dataWidget } from './dataWidget.js'
-import { featuredBudgetLineLoadMore } from './featuredBudgetLineLoadMore.js'
+// A budget line chosen at random, and the link to see another one
+function loadFeaturedBudgetLine() {
+  const $featured = $("[data-featured-budget-line]");
+  if (!$featured.length) return;
 
-var featuredBudgetLine = flight.component(function(){
-  this.after('initialize', function() {
-    this.loadFeaturedBudgetLine();
-    this.on(document, "loadFeaturedBudgetLine", this.loadFeaturedBudgetLine);
-  });
-
-  this.loadFeaturedBudgetLine = function(){
-    var url = this.$node.data('featured-budget-line');
-    $.ajax({
-      url: url,
-      dataType: 'html',
-      success: function(response) {
-        $('[data-featured-budget-line]').html(response);
-        dataWidget.attachTo('[data-widget-type]');
-        featuredBudgetLineLoadMore.attachTo('[data-featured-budget-line-load-more]');
-      }
+  $.get($featured.data("featured-budget-line"), html => {
+    $featured.html(html).find("[data-budget-value-url]").each(function() {
+      $.getJSON($(this).data("budget-value-url"), ({ value }) => $(this).text(value));
     });
-  };
-});
+  }, "html");
+}
 
-$(document).on('turbolinks:load', function() {
-  featuredBudgetLine.attachTo('[data-featured-budget-line]');
+$(document).on("turbolinks:load", loadFeaturedBudgetLine);
+
+$(document).on("click", "[data-featured-budget-line-load-more]", function(e) {
+  e.preventDefault();
+  loadFeaturedBudgetLine();
 });

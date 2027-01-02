@@ -1,6 +1,7 @@
 /* global dc */
 import crossfilter from 'crossfilter2';
 import * as d3 from 'd3';
+import './components/jsgrid.js';
 import 'jsgrid';
 import { filter as _filter, extend, groupBy, isEmpty, isEqual, map, max, mean, sum, sumBy, uniqBy } from 'lodash';
 import { d3locale } from '../../lib/shared';

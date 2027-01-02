@@ -41,12 +41,12 @@
   $('.show_login_box').click(function(e) {
     e.preventDefault();
     $('.password_recovery_box').addClass("hidden");
-    $('.login_box').removeClass('hidden').velocity("transition.slideLeftIn");
+    $('.login_box').removeClass('hidden').hide().fadeIn();
   });
 
   $('.show_password_recovery_box').click(function(e) {
     e.preventDefault();
     $('.login_box').addClass("hidden");
-    $('.password_recovery_box').removeClass('hidden').velocity("transition.slideLeftIn");
+    $('.password_recovery_box').removeClass('hidden').hide().fadeIn();
   });
 </script>

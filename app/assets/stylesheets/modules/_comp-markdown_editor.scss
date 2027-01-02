@@ -1,14 +1,44 @@
 /*
- * SimpleMDE Editor Overwrites
+ * Markdown editor (EasyMDE) overwrites
  *
  */
 .form_item {
   .editor-toolbar {
     padding: 25px 10px 0 6px;
     position: relative;
+    opacity: 0.6;
+
+    &:hover {
+      opacity: 1;
+    }
+
+    &::before,
+    &::after {
+      content: " ";
+      display: block;
+      height: 1px;
+    }
+
+    &::before {
+      margin-bottom: 8px;
+    }
+
+    &::after {
+      margin-top: 8px;
+    }
+
+    button {
+      color: #2c3e50;
+      padding: 0;
+    }
+
+    .guide {
+      bottom: 0.5rem;
+      position: absolute;
+      right: 0.5rem;
+    }
 
     &.is-sticky {
-      position: sticky;
       position: sticky;
       z-index: 100;
       opacity: initial;
@@ -28,7 +58,7 @@
         content: none;
       }
 
-      .fa-question-circle {
+      .guide {
         top: 0;
         bottom: 0;
       }
@@ -39,8 +69,7 @@
     }
 
     .fa-question-circle {
-      bottom: 0.5rem;
-      right: 0.5rem;
+      position: static;
     }
 
     &.fullscreen {
@@ -49,8 +78,21 @@
       z-index: 100;
       position: fixed;
 
-      .fa-question-circle {
+      .guide {
         top: 1.5em;
+      }
+    }
+  }
+
+  .CodeMirror {
+    font-family: monospace;
+  }
+
+  .cm-s-easymde {
+    @each $level, $size in (1: 2, 2: 1.6, 3: 1.25, 4: 1.1, 5: 1, 6: 1) {
+      .cm-header-#{$level} {
+        font-size: #{$size}em;
+        line-height: $size;
       }
     }
   }

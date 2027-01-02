@@ -16,13 +16,6 @@
   dependencies:
     "@appsignal/javascript" "=1.6.1"
 
-"@appsignal/vue@^1.1.5":
-  version "1.1.7"
-  resolved "https://registry.yarnpkg.com/@appsignal/vue/-/vue-1.1.7.tgz#be74b32b9f662e7d4b6f91830a4b892c81a088d3"
-  integrity sha512-YLmLkJ0Df/IAdCKwHTb+3n8CLICQfO2UOD7JNvtaA+0x96/BB+XABdMV5SSdnFOK+/JFCPYjibVtTgOGDnle9Q==
-  dependencies:
-    "@appsignal/javascript" "=1.6.1"
-
 "@babel/code-frame@^7.0.0":
   version "7.10.4"
   resolved "https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.10.4.tgz"

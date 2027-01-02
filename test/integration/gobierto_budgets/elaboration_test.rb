@@ -65,11 +65,14 @@ class GobiertoBudgets::ElaborationTest < ActionDispatch::IntegrationTest
     with(site: placed_site, js: true) do
       visit @path
 
+      assert has_css?("#treemap .treemap_node")
+
       within(:css, "#data-block") do
         click_link "Income"
       end
 
       assert has_css?(".metric_box h3", text: "Total income")
+      assert has_css?("#treemap .treemap_node")
     end
   end
 end

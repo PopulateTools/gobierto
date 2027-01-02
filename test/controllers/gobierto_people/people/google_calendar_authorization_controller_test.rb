@@ -26,8 +26,7 @@ class GobiertoPeople::People::GoogleCalendar::AuthorizationControllerTest < Acti
 
       client_secrets.stubs(to_authorization: auth_client)
       auth_client.stubs(update!: true, fetch_access_token!: true, to_json: "json")
-      auth_client.stubs(:code=, true)
-      auth_client.stubs(:client_secret=, true)
+      auth_client.stubs("code=": true, "client_secret=": true)
       Google::APIClient::ClientSecrets.stubs(:load).returns(client_secrets)
 
       get :new, params: { code: "foo" }, session: { google_calendar_person_id: person.id }

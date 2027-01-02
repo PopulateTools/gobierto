@@ -18,40 +18,29 @@
   </div>
 
   <% if @population %>
-    <div class="pure-u-1 pure-u-md-1-6" data-widget-template="#widget-template"
-                                        data-widget-type="per_person"
-                                        data-widget-data-url="<%= gobierto_budgets_api_data_budget_per_inhabitant_path(url_params.merge(year: @year)) %>"
-                                        title="<%= t('.per_person') %>">
+    <div class="pure-u-1 pure-u-md-1-6">
+      <div class="ic">
+        <label><%= t('.per_person') %></label>
+        <span class="highlight"><strong data-budget-value-url="<%= gobierto_budgets_api_data_budget_per_inhabitant_path(url_params.merge(year: @year)) %>"></strong></span>
+      </div>
     </div>
   <% end %>
 
-  <div class="pure-u-1 pure-u-md-1-6" data-widget-template="#widget-template"
-                             data-widget-type="budget"
-                             data-widget-data-url="<%= gobierto_budgets_api_data_budget_path(url_params.merge(year: @year)) %>"
-                             title="<%= t('.total') %>">
+  <div class="pure-u-1 pure-u-md-1-6">
+    <div class="ic">
+      <label><%= t('.total') %></label>
+      <span class="highlight"><strong data-budget-value-url="<%= gobierto_budgets_api_data_budget_path(url_params.merge(year: @year)) %>"></strong></span>
+    </div>
   </div>
 
-  <div class="pure-u-1 pure-u-md-1-6" data-widget-template="#widget-template-small"
-                             data-widget-type="budget"
-                             data-widget-data-url="<%= gobierto_budgets_api_data_budget_path(url_params.merge(year: @year - 1)) %>"
-                             title="<%= t('.last_year') %>">
+  <div class="pure-u-1 pure-u-md-1-6">
+    <div class="ic">
+      <label><small><%= t('.last_year') %></small></label>
+      <span class="highlight"><strong data-budget-value-url="<%= gobierto_budgets_api_data_budget_path(url_params.merge(year: @year - 1)) %>"></strong></span>
+    </div>
   </div>
 </div>
 
 <div class="show_me_another">
   <%= link_to %Q{<i class="fas fa-sync-alt"></i> #{t('.show_me_another')}}.html_safe, '#', class: 'show_me_another', data: { 'featured-budget-line-load-more' => true }, role: "button" %>
 </div>
-
-<script type="text/html" id="widget-template">
-  <div class="ic">
-    <label>{{title}}</label>
-    <span class="highlight"><strong>{{value}}</strong></span>
-  </div>
-</script>
-
-<script type="text/html" id="widget-template-small">
-  <div class="ic">
-    <label><small>{{title}}</small></label>
-    <span class="highlight"><strong>{{value}}</strong></span>
-  </div>
-</script>

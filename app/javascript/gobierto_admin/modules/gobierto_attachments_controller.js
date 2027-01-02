@@ -365,7 +365,7 @@ return {
             }
 
             var editor = element.data("editor");
-            var doc = (doc = editor.codemirror.getDoc());
+            var doc = editor.codemirror.getDoc();
             var cursor = doc.getCursor();
             doc.replaceRange(html, cursor);
           }

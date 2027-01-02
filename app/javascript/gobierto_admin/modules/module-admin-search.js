@@ -46,7 +46,7 @@ $(document).on('turbolinks:load', function() {
   function formattedResult(d){
     return '<div class="activity_item">' +
              `<h2><a class="tipsit" href="${["/admin/cms/pages/", d['searchable_id'], "/edit?collection_id=", itemCollectionId(d)].join('')}"` +
-             ` original-title="${I18n.t("layouts.search.drag_drop_instructions")}"` +
+             ` title="${I18n.t("layouts.search.drag_drop_instructions")}"` +
              ` data-title="${d['title']}"` +
              ` data-id=${d['searchable_id']}>` +
              d['title'] +

@@ -1,6 +1,12 @@
 class GobiertoBudgets::BudgetsElaborationController < GobiertoBudgets::ApplicationController
   before_action :check_setting_enabled, :load_year
 
+  caches_action(
+    :index,
+    cache_path: -> { cache_service.prefixed(cache_path) },
+    unless: -> { user_signed_in? }
+  )
+
   def index
     @site_stats = GobiertoBudgets::SiteStats.new(site: current_site, year: @year)
     @top_income_budget_lines = GobiertoBudgets::TopBudgetLine.limit(5).where(site: current_site, year: @year, kind: GobiertoBudgets::BudgetLine::INCOME).all
@@ -26,12 +32,16 @@ class GobiertoBudgets::BudgetsElaborationController < GobiertoBudgets::Applicati
 
   private
 
+  def cache_path
+    "#{super}/#{@year}/#{params[:kind]}/#{params[:area_name]}"
+  end
+
   def check_setting_enabled
     render_404 unless budgets_elaboration_active?
   end
 
   def load_year
-    @year = GobiertoBudgetsData::GobiertoBudgets::SearchEngineConfiguration::Year.last_year_with_data
+    @year = last_year_with_data
   end
 
 end

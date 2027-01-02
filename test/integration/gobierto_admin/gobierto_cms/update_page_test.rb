@@ -75,6 +75,47 @@ module GobiertoAdmin
         end
       end
 
+      def test_update_page_body
+        markdown = "## Section\n\nRead the [law](https://example.com/law) **now**\nand the [news](/news)\n\n* One\n* Two"
+        html = <<~HTML
+          <h2 id="section">Section</h2>
+          <p>Read the <a href="https://example.com/law">law</a> <strong>now</strong>
+          and the <a href="/news">news</a></p>
+          <ul>
+          <li>One</li>
+          <li>Two</li>
+          </ul>
+        HTML
+
+        with(site: site, js: true, admin: admin) do
+          visit edit_admin_cms_page_path(cms_page, collection_id: collection.id)
+
+          editor = find(".CodeMirror", match: :first)
+          editor.execute_script("this.CodeMirror.setValue(arguments[0])", markdown)
+
+          find(".editor-toolbar .preview", match: :first).click
+          within(".editor-preview", match: :first) { assert has_link?("law", href: "https://example.com/law") }
+
+          click_button "Update"
+
+          assert has_message?("Page updated successfully")
+          assert_equal html, cms_page.reload.body_translations["en"].delete("\r")
+        end
+      end
+
+      def test_editor_toolbar_stays_visible_when_scrolling
+        with(site: site, js: true, admin: admin, window_size: :short) do
+          visit edit_admin_cms_page_path(cms_page, collection_id: collection.id)
+          assert has_css?(".editor-toolbar")
+
+          page.execute_script("window.scrollTo(0, document.body.scrollHeight)")
+          assert has_css?(".editor-toolbar.is-sticky")
+
+          page.execute_script("window.scrollTo(0, 0)")
+          assert has_no_css?(".editor-toolbar.is-sticky")
+        end
+      end
+
       def test_update_page_and_switch_locale
         with_signed_in_admin(admin) do
           with_current_site(site) do

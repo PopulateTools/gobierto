@@ -56,13 +56,6 @@ class GobiertoBudgets::BudgetsController < GobiertoBudgets::ApplicationControlle
     end
   end
 
-  # Cached in the module cache, which the budgets import clears
-  def last_year_with_data
-    cache_service.fetch("last_year_with_data") do
-      GobiertoBudgetsData::GobiertoBudgets::SearchEngineConfiguration::Year.last_year_with_data
-    end
-  end
-
   def load_site_stats
     @site_stats = GobiertoBudgets::SiteStats.new(budget_query_params)
   end

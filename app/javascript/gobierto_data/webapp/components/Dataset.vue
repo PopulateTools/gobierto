@@ -882,7 +882,7 @@ export default {
         attributes
       };
 
-      let status = null;
+      let status;
       let newViz;
 
       if (vizID === vizIdFromRoute && user === userId) {

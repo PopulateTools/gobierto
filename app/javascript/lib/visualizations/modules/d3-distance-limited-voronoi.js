@@ -190,7 +190,6 @@ export function distanceLimitedVoronoi() {
         // special case: no segment intersects the maxDistance circle
         // cell perimeter is entirely outside the maxDistance circle
         // path is the maxDistance circle
-        pathNotYetStarted = false;
         context.moveTo(seed[0] + r, seed[1]);
         context.arc(seed[0], seed[1], r, 0, 2 * Math.PI, false);
       } else {

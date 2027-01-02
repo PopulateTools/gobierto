@@ -27,13 +27,13 @@ const updateQueryStringParam = (key, value, url) => {
 
 export const URLParams = function(args) {
 
-  let params = ""
+  let params
 
   // Break if no endpoint
   if (!args.endpoint) throw "No endpoint provided"
 
   // Force param object to be present
-  if (!args.hasOwnProperty("params")) {
+  if (!Object.hasOwn(args, "params")) {
     args.params = {}
   }
 
@@ -41,7 +41,7 @@ export const URLParams = function(args) {
     params = new URLSearchParams()
 
     for (var param in args.params) {
-      if (args.params.hasOwnProperty(param)) {
+      if (Object.hasOwn(args.params, param)) {
         params.set(param, args.params[param])
       }
     }
@@ -49,7 +49,7 @@ export const URLParams = function(args) {
     params = ""
     // IE 10+
     for (var ieParam in args.params) {
-      if (args.params.hasOwnProperty(ieParam)) {
+      if (Object.hasOwn(args.params, ieParam)) {
         params = updateQueryStringParam(ieParam, args.params[ieParam], params)
       }
     }

@@ -1,13 +1,16 @@
+@use "sass:color";
 @import "normalize.css";
 @import "purecss/build/pure-nr";
 @import "purecss/build/grids-responsive";
-@import "@fortawesome/fontawesome-free/css/all.css";
+@import "modules/icons";
 @import "modules/css-conf";
 
 /* Override front fonts (defined in css-conf) */
+/* stylelint-disable scss/dollar-variable-pattern -- The names come from css-conf */
 $font_headings: 'Libre Franklin', 'Helvetica Neue', 'Arial', 'sans-serif';
 $font_text: 'Libre Franklin', 'Helvetica Neue', 'Arial', 'sans-serif';
 $font_serif: 'Georgia, serif';
+/* stylelint-enable scss/dollar-variable-pattern */
 
 @import "modules/populities";
 @import "modules/mixins";
@@ -29,8 +32,8 @@ $font_serif: 'Georgia, serif';
 @import "magnific-popup/dist/magnific-popup.css";
 @import "modules/comp-magnific-popup-animations";
 @import "cropperjs/dist/cropper.css";
-@import "modules/comp-simplemde_editor";
-@import "simplemde/src/css/simplemde.css";
+@import "modules/comp-markdown_editor";
+@import "easymde/src/css/easymde.css";
 @import "jqtree/jqtree.css";
 @import "select2/dist/css/select2.css";
 @import "codemirror/lib/codemirror.css";
@@ -43,16 +46,16 @@ $font_serif: 'Georgia, serif';
 /* colors */
 header.main,
 menu.main {
-  background: lighten($color_logo_yellow, 30%);
+  background: color.adjust($color_logo_yellow, $lightness: 30%);
 
   a {
-    color: darken($color_logo_yellow, 20%);
+    color: color.adjust($color_logo_yellow, $lightness: -20%);
   }
 
   a:hover,
   a.pure-menu-link:hover,
   input.pure-menu-link:hover {
-    background: lighten($color_logo_yellow, 35%);
+    background: color.adjust($color_logo_yellow, $lightness: 35%);
   }
 }
 
@@ -188,7 +191,7 @@ menu.main {
 
   a:hover {
     text-decoration: none;
-    background: transparentize($color_logo_yellow, 0.7);
+    background: color.adjust($color_logo_yellow, $alpha: -0.7);
   }
 
   .fas {
@@ -387,8 +390,9 @@ body.gobierto_admin {
   }
 }
 
-.stick_in_parent.is_stuck {
-  margin-top: 60px;
+.stick_in_parent {
+  position: sticky;
+  top: 60px;
 }
 
 /* Widget Save v2 */
@@ -417,16 +421,8 @@ body.gobierto_admin {
   }
 }
 
-.widget_save_v2.is_stuck {
-  margin-top: 60px;
-}
-
 .admin_side_actions {
   margin-top: 20px;
-}
-
-.admin_side_actions.is_stuck {
-  margin-top: 220px;
 }
 
 .sep_top_bot {
@@ -607,7 +603,7 @@ pre {
 
   @include border-radius(6px);
 
-  border: 1px solid lighten($color_separator, 5%);
+  border: 1px solid color.adjust($color_separator, $lightness: 5%);
   padding: 1.5em 2em 1em;
 
   .field_item {
@@ -701,7 +697,7 @@ pre {
 }
 
 .nav_back {
-  background: lighten($color_logo_yellow, 40%);
+  background: color.adjust($color_logo_yellow, $lightness: 40%);
   padding: 0.5em 1em;
 
   @include border-radius(5px);
@@ -1015,7 +1011,7 @@ table {
       background: rgba(var(--color-base-string), 0.05);
 
       .v_el:hover {
-        background: transparentize(#fff, 0.5);
+        background: color.adjust(#fff, $alpha: -0.5);
       }
     }
 

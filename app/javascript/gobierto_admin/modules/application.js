@@ -1,14 +1,12 @@
 import 'air-datepicker'
 import 'devbridge-autocomplete'
 import 'magnific-popup'
-import SimpleMDE from 'simplemde'
-import 'sticky-kit/dist/sticky-kit.js'
+import EasyMDE from 'easymde'
+import { marked } from 'marked'
 import Turbolinks from 'turbolinks'
 import { AUTOCOMPLETE_DEFAULTS } from '../../lib/shared'
 
 $(document).on('turbolinks:load', function() {
-  $(".stick_in_parent").stick_in_parent();
-
   addDatepickerBehaviors();
   initializeDatepickersWithoutBehavior();
 
@@ -37,14 +35,15 @@ $(document).on('turbolinks:load', function() {
   $('[data-wysiwyg]').each(function(){
     var $el = $(this);
     var isDisabled = $el.prop('disabled');
-    var simplemde = new SimpleMDE({
+    var easymde = new EasyMDE({
       element: $el[0],
       autofocus: false,
       forceSync: true,
       spellChecker: false,
-      renderingConfig: {
-        singleLineBreaks: false
-      },
+      // The layout already loads Font Awesome
+      autoDownloadFontAwesome: false,
+      // EasyMDE's own converter opens the links in another tab and adds <head> and <body>
+      previewRender: text => marked.parse(text),
       toolbar: isDisabled ? false : [
         "bold",
         "italic",
@@ -73,20 +72,20 @@ $(document).on('turbolinks:load', function() {
       status: false
     });
 
-    $el.data({ editor: simplemde });
+    $el.data({ editor: easymde });
 
     // Disable editor if textarea is disabled
     if (isDisabled) {
-      simplemde.codemirror.setOption('readOnly', 'nocursor');
+      easymde.codemirror.setOption('readOnly', 'nocursor');
       // Add disabled class to CodeMirror wrapper for styling
-      $(simplemde.codemirror.getWrapperElement()).addClass('CodeMirror-disabled');
+      $(easymde.codemirror.getWrapperElement()).addClass('CodeMirror-disabled');
       // Add disabled class to parent form_item for label styling
       $el.closest('.form_item').addClass('wysiwyg-disabled');
     }
 
-    simplemde.codemirror.on("change", function(){
+    easymde.codemirror.on("change", function(){
       var id = "#" + $el.attr('id').replace('_source', '');
-      $(id).val(simplemde.markdown(simplemde.value()))
+      $(id).val(marked.parse(easymde.value()))
     });
 
     // Add event once it's rendered
@@ -188,8 +187,6 @@ function addDatepickerBehaviors() {
           }
         });
       }
-
-      index++;
     });
   }
 }
@@ -284,10 +281,10 @@ function toggleStickyToolbar(wysiwyg) {
   // Header height
   const headerHeight = $("header").height()
   // Toolbar from the element itself
-  const toolbar = wysiwyg.siblings(".editor-toolbar")
+  const toolbar = wysiwyg.siblings(".EasyMDEContainer").find(".editor-toolbar")
 
   // Group who gathers the same form element toolbars, but different locales
-  const localeToolbarGroup = wysiwyg.parent().parent().find(`[id^=${id}]`).siblings(".editor-toolbar")
+  const localeToolbarGroup = wysiwyg.parent().parent().find(`[id^=${id}]`).siblings(".EasyMDEContainer").find(".editor-toolbar")
   // If element is visible, get its offset, otherwise, get the visible offset height from its locale group
   const toolbarOffsetTop = toolbar.is(":visible")
     ? toolbar.offset().top - headerHeight

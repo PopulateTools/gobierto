@@ -68,6 +68,19 @@ module GobiertoAdmin
         end
       end
 
+      def test_sort_handler_tooltip
+        with(js: true, site: site, admin: manager_admin) do
+          visit @path
+
+          first(".sort-handler").hover
+          assert has_css?(".tipsy", text: "Drag to sort")
+
+          find("h1").hover
+          assert has_no_css?(".tipsy")
+          assert_equal "Drag to sort", first(".sort-handler")["title"]
+        end
+      end
+
       def test_people_index_without_manage_all_permissions
         with_signed_in_admin(regular_admin) do
           with_current_site(site) do

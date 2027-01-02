@@ -178,7 +178,7 @@ window.GobiertoAdmin.GobiertoCommonCustomFieldRecordsController = (function() {
     $("[data-behavior=tags]").select2({
       tags: true,
       createTag: function(params) {
-        var term = $.trim(params.term);
+        var term = (params.term || "").trim();
 
         if (term === '') {
           return null;

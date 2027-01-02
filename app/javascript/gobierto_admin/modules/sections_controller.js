@@ -1,4 +1,5 @@
 import 'jqtree';
+import { hideTooltip } from '../../lib/commons/modules/tooltip';
 
 window.GobiertoAdmin.SectionsController = (function() {
   function SectionsController() {}
@@ -36,7 +37,7 @@ window.GobiertoAdmin.SectionsController = (function() {
             }
 
             $li.find('.jqtree-element').append(
-              '<a remote=true href="#node-' + node.id + '" class="delete tipsit" title="' + I18n.t('gobierto_admin.gobierto_cms.sections.show.delete_element') + '"><i class="fas fa-trash-o" data-node-id="' +
+              '<a remote=true href="#node-' + node.id + '" class="delete tipsit" title="' + I18n.t('gobierto_admin.gobierto_cms.sections.show.delete_element') + '"><i class="far fa-trash-alt" data-node-id="' +
               node.id + '"></i></a>'
             );
 
@@ -74,7 +75,7 @@ window.GobiertoAdmin.SectionsController = (function() {
         if (node) {
           // Display the node name
           $tree.tree('removeNode', node);
-          $(".tipsy").remove()
+          hideTooltip()
         }
 
         $.ajax({

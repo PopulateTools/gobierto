@@ -20,6 +20,8 @@ ensure
   Capybara.ignore_hidden_elements = true
 end
 
+WINDOW_SIZES = { xl: [2000, 2000], short: [1200, 500] }.freeze
+
 def with(params = {})
   factory = params[:factory]
   factories = params[:factories] || []
@@ -31,10 +33,10 @@ def with(params = {})
     Capybara.current_driver = Capybara.javascript_driver
     clear_browser_cookies
 
-    if params[:window_size] == :xl
+    if params[:window_size]
       window_handle = page.driver.window_handles.first
       default_size = page.driver.window_size(window_handle)
-      page.driver.resize_window_to(window_handle, 2000, 2000)
+      page.driver.resize_window_to(window_handle, *WINDOW_SIZES.fetch(params[:window_size]))
     end
   end
 

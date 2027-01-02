@@ -50,7 +50,6 @@ module Gobierto
     end
 
     # Middlewares
-    config.middleware.use I18n::JS::Middleware
     config.middleware.use ::OverrideWelcomeAction
 
     config.action_dispatch.default_headers.merge!("Access-Control-Allow-Origin" => "*",

@@ -71,8 +71,7 @@ window.GobiertoIndicators.IndicatorsController = (function() {
               this.model.children.length
           },
           value: function (i) {
-            var p = 0;
-            p = (find(i.model.attributes.values, function (o) {
+            var p = (find(i.model.attributes.values, function (o) {
               return o[this.year]
             }.bind(this)) || {})[this.year] || 0
             return parseValue(p);
@@ -114,8 +113,7 @@ window.GobiertoIndicators.IndicatorsController = (function() {
         },
         computed: {
           value: function (i) {
-            var p = 0;
-            p = (find(i.model.attributes.values, function (o) {
+            var p = (find(i.model.attributes.values, function (o) {
               return o[this.year]
             }.bind(this)) || {})[this.year] || 0
             return parseValue(p);
@@ -135,11 +133,7 @@ window.GobiertoIndicators.IndicatorsController = (function() {
           }
         },
         mounted: function () {
-          $('#indicators-tree').velocity('scroll', {
-            duration: 500,
-            offset: -40,
-            easing: 'ease-in-out'
-          });
+          window.scrollTo({ top: $('#indicators-tree').offset().top - 40, behavior: 'smooth' });
         },
         methods: {
           getLevelClass: function(lvl) {

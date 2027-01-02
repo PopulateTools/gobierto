@@ -67,7 +67,7 @@ module GobiertoAttachments
       { "doc": "word", "docx": "word",
         "xls": "excel", "xlsx": "excel",
         "ppt": "powerpoint", "pptx": "powerpoint",
-        "zip": "zip", "gzip": "zip", "tar": "zip",
+        "zip": "archive", "gzip": "archive", "tar": "archive",
         "pdf": "pdf",
         "jpg": "image", "gif": "image", "bmp": "image", "jpeg": "image", "png": "image",
         "avi": "video", "mp4": "video", "wmv": "video", "mpg": "video", "mov": "video" }

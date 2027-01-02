@@ -1,7 +1,5 @@
 import 'devbridge-autocomplete';
 import { debounce } from 'lodash';
-import 'sticky-kit/dist/sticky-kit.js';
-import 'tipsy-1a';
 import Turbolinks from 'turbolinks';
 import { AUTOCOMPLETE_DEFAULTS } from '../../lib/shared';
 import {
@@ -11,9 +9,9 @@ import {
   VisTreemap
 } from '../../lib/visualizations';
 import { getBudgetLevelData } from './classes/getBudgetLevelData.js';
-// flight components
 import './components/budgetLineBreadcrumb.js';
 import './components/featuredBudgetLine.js';
+import './components/stickyBreadcrumb.js';
 import './components/visLine.js';
 
 $(document).on("turbolinks:load ajax:complete ajaxSuccess", function() {
@@ -116,39 +114,22 @@ $(document).on("turbolinks:load", function() {
     $.extend({}, AUTOCOMPLETE_DEFAULTS, searchOptions)
   );
 
-  $(".stick_ip")
-    .stick_in_parent()
-    .on("sticky_kit:stick", function() {
-      if ($(".bread_links span").length) return;
-      var title = $("h1").text();
-      var breadLinksHtml = $(".bread_links").html();
-      $(".bread_links").html(breadLinksHtml + " <span>" + title + "</span>");
-    })
-    .on("sticky_kit:unstick", function() {
-      var sep = " » ";
-      var breadLinksHtml = $(".bread_links").html();
-      var arr = breadLinksHtml.split(sep);
-      arr.pop();
-      $(".bread_links").html(arr.join(sep) + sep);
-    });
-
-
   //Show the selector of budgets with hover in desktop and with click in mobile/table
   if ($(window).width() > 768) {
     $(".bread_hover").hover(
       function() {
         $(".bread_links a").attr("aria-expanded", true);
-        $(".line_browser").velocity("fadeIn", { duration: 50 });
+        $(".line_browser").stop(true, true).fadeIn(50);
       },
       function() {
         $(".bread_links a").attr("aria-expanded", false);
-        $(".line_browser").velocity("fadeOut", { duration: 50 });
+        $(".line_browser").stop(true, true).fadeOut(50);
       }
     );
     $(".bread_links a").focus(function() {
       $(this).attr("aria-expanded", true);
       $(".bread_links").addClass("hasFocus");
-      $(".line_browser").velocity("fadeIn", { duration: 50 });
+      $(".line_browser").stop(true, true).fadeIn(50);
     });
   } else {
     $(".bread_hover").click(function (event) {
@@ -156,7 +137,7 @@ $(document).on("turbolinks:load", function() {
         event.preventDefault();
       }
       $(".bread_links a").attr("aria-expanded", true);
-      $(".line_browser").velocity("fadeIn", { duration: 50 });
+      $(".line_browser").stop(true, true).fadeIn(50);
     });
   }
 
@@ -183,7 +164,7 @@ $(document).on("turbolinks:load", function() {
         !$(".bread_links").hasClass("hasFocus")
       ) {
         $(".bread_links a").attr("aria-expanded", false);
-        $(".line_browser").velocity("fadeOut", { duration: 50 });
+        $(".line_browser").stop(true, true).fadeOut(50);
       }
     });
   });
@@ -191,37 +172,20 @@ $(document).on("turbolinks:load", function() {
   $(".open_line_browser").click(function(e) {
     e.preventDefault();
     e.stopPropagation();
-    $(".line_browser").velocity("fadeIn", { duration: 250 });
+    $(".line_browser").stop(true, true).fadeIn(250);
   });
 
   $(".close_line_browser").click(function(e) {
     e.preventDefault();
     e.stopPropagation();
-    $(".line_browser").velocity("fadeOut", { duration: 150 });
+    $(".line_browser").stop(true, true).fadeOut(150);
   });
 
   $(window).click(function(e) {
     //Close the selector of budgets when the user clickOutSide or select a year
     if (!$(".bread_hover").has(e.target).length > 0 || e.target.nodeName === 'A' && !e.target.classList.contains("selected-year")){
-      $(".line_browser").velocity("fadeOut", { duration: 150 });
+      $(".line_browser").stop(true, true).fadeOut(150);
     }
-  });
-
-  $(".tooltiped-budget-lines").tipsy({
-    gravity: "se",
-    trigger: "manual",
-    html: true,
-    className: "tipsy-lines"
-  });
-
-  $(".tooltiped-budget-lines").on("click", function() {
-    $(this).tipsy("show");
-  });
-
-  $(".tooltiped").tipsy({
-    gravity: "s",
-    trigger: "hover",
-    html: true
   });
 
   $(".table-breakdown-element-caret").click(function() {

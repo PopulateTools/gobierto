@@ -4,28 +4,30 @@
   <header role="banner" class="meta">
 
     <div class="slim_nav_bar">
-      <div class="column pure-g">
+      <div class="column">
         <div class="desktop_only">
+          <div class="pure-g">
 
-          <div class="pure-u-1-2 pure-u-md-1-2">
-            <% if @site.configuration.links_markup.present? %>
-              <%== @site.configuration.links_markup %>
-            <% end %>
-          </div>
+            <div class="pure-u-1-2 pure-u-md-1-2">
+              <% if @site.configuration.links_markup.present? %>
+                <%== @site.configuration.links_markup %>
+              <% end %>
+            </div>
 
-          <div class="pure-u-1-2 pure-u-md-1-2 right">
-            <%= render "layouts/user_links" %>
+            <div class="pure-u-1-2 pure-u-md-1-2 right">
+              <%= render "layouts/user_links" %>
 
-            <span id="subscribable_button">
-              <%= yield(:subscribable_button) %>
-            </span>
+              <span id="subscribable_button">
+                <%= yield(:subscribable_button) %>
+              </span>
 
-            <div class="language_selector">
-              <%= render "layouts/locale_selector" %>
+              <div class="language_selector">
+                <%= render "layouts/locale_selector" %>
+              </div>
+
             </div>
 
           </div>
-
         </div>
       </div>
     </div>

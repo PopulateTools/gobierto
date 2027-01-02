@@ -1,9 +1,8 @@
-/* stylelint-disable color-function-notation -- --color-base-string is a list with commas, which the modern notation does not accept */
 @use "sass:color";
 @import "normalize.css";
 @import "purecss/build/pure-nr";
 @import "purecss/build/grids-responsive";
-@import "@fortawesome/fontawesome-free/css/all.css";
+@import "modules/icons";
 @import "https://fonts.googleapis.com/css?family=Work+Sans:200,400,700,600|Source+Sans+Pro:200,400,700,600";
 @import "modules/css-conf";
 @import "modules/populities";

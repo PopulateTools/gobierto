@@ -32,6 +32,17 @@ module GobiertoAdmin
       @about_site ||= gobierto_cms_pages(:about_site)
     end
 
+    def test_save_box_stays_visible_when_scrolling
+      with(site: site, js: true, admin: admin, window_size: :short) do
+        visit @path
+        assert has_css?(".widget_save")
+
+        page.execute_script("window.scrollTo(0, 1000)")
+
+        assert_equal 60, page.evaluate_script("document.querySelector('.widget_save').getBoundingClientRect().top").round
+      end
+    end
+
     def test_site_update
       with_auth_modules_for_domains(nil) do
         with_signed_in_admin(admin) do

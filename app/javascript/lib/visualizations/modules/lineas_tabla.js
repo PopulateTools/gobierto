@@ -237,14 +237,14 @@ export class VisLineasJ {
         d3.max(this.dataChart.map(d => d3.max(d.values.map(v => v.value))))
       ];
 
-      var min = 0;
+      var min;
       if (this.dataDomain[0] > 100000) {
         min = Math.floor((this.dataDomain[0] * 0.1) / 10000.0) * 10000;
       } else {
         min = Math.floor((this.dataDomain[0] * 0.1) / 100.0) * 100;
       }
 
-      var max = 0;
+      var max;
       if (this.dataDomain[1] > 100000) {
         max = Math.floor((this.dataDomain[1] * 1.2) / 10000.0) * 10000;
       } else {

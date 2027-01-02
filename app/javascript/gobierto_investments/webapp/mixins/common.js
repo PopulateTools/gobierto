@@ -53,13 +53,12 @@ export const CommonsMixin = {
         // pattern matches:  :PARAM   :PARAM-NAME
         const paramsPattern = new RegExp(/:(\w+[-\w+]*)/, "gi");
         const paramsReplaced = template.replace(paramsPattern, (match, ...args) => {
-          let replaceStr = match
           // get the matching group
           const [group] = args;
           // get the value from parameters (that will be the field_name)
           const { value = "", pattern } = params.find(({ key }) => key === group);
 
-          replaceStr = attributes[value]
+          let replaceStr = attributes[value]
 
           // If the param has a pattern, then, extract such part from the field
           // If there's no replaceStr, ignore this step

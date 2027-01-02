@@ -6,3 +6,16 @@ rules:
   no-descending-specificity: null
   selector-type-no-unknown: null
   selector-class-pattern: null
+  # The SCSS config turns it off because it reads nested selectors as plain CSS.
+  # It reports nothing wrong here, and it finds repeated blocks
+  no-duplicate-selectors: true
+  # The stylesheets write the colors with transparency as rgba()
+  color-function-alias-notation: null
+  # Keywords whose replacement can change how the page looks
+  declaration-property-value-keyword-no-deprecated:
+    - true
+    - ignoreKeywords: ["break-word", "menulist"]
+  # Aliases that browsers keep, and clip, which has no direct replacement
+  property-no-deprecated:
+    - true
+    - ignoreProperties: ["clip", "grid-gap", "word-wrap"]

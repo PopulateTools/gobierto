@@ -50,6 +50,7 @@ dashboard_project:
   categories: dashboards_plan_term
   visibility_level: <%= GobiertoPlans::Node.visibility_levels["published"] %>
   external_id: 4
+  position: 0
 
 dashboard_alternative_project:
   name_translations: <%= {
@@ -63,6 +64,7 @@ dashboard_alternative_project:
   categories: dashboards_plan_term
   visibility_level: <%= GobiertoPlans::Node.visibility_levels["published"] %>
   external_id: 5
+  position: 1
 
 multiple_indicators_plan_statistical_project:
   name_translations: <%= {
@@ -76,6 +78,7 @@ multiple_indicators_plan_statistical_project:
   categories: multiple_indicators_plan_vocabulary_stadistical_term
   visibility_level: <%= GobiertoPlans::Node.visibility_levels["published"] %>
   external_id: 6
+  position: 0
 
 multiple_indicators_plan_opinion_project:
   name_translations: <%= {
@@ -89,3 +92,4 @@ multiple_indicators_plan_opinion_project:
   categories: multiple_indicators_plan_vocabulary_opinion_term
   visibility_level: <%= GobiertoPlans::Node.visibility_levels["published"] %>
   external_id: 7
+  position: 1

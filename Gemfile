@@ -8,7 +8,6 @@ gem "actionpack-action_caching"
 gem "active_model_serializers"
 gem "bcrypt", "~> 3.1.22"
 gem "cookies_eu"
-gem "dalli"
 gem "hashie"
 gem "ine-places"
 gem "jbuilder", "~> 2.15"
@@ -68,8 +67,7 @@ gem "json_translate"
 gem "route_translator"
 
 # Liquid
-gem "liquid", "~> 4.0"
-gem "liquid-rails", git: "https://github.com/maierru/liquid-rails.git"
+gem "liquid", "~> 5.14"
 
 # Google API
 gem "geocoder", ">= 1.8.2"
@@ -107,7 +105,7 @@ gem 'rack-rewrite'
 gem "lograge"
 
 # Gobierto Data query analyzer
-gem "pg_query", "~> 6.2"
+gem "pg_query", "~> 18.1"
 
 # Gems required by Ruby 3
 gem 'rexml'
@@ -146,14 +144,15 @@ group :test do
   gem "capybara"
   gem "capybara-email"
   gem "simplecov"
-  gem "simplecov-cobertura", "~> 3.2"
+  gem "simplecov-cobertura", "~> 4.0"
   gem "launchy"
-  gem "minitest", "~> 5.27"
+  gem "minitest", "~> 6.1"
   gem "minitest-reporters"
   gem "minitest-retry"
   gem "minitest-stub_any_instance"
   gem "minitest-stub-const"
   gem "minitest-ci"
+  gem "minitest-mock"
   gem "mocha"
   gem "selenium-webdriver"
   gem "spy"

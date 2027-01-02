@@ -159,10 +159,8 @@ module GobiertoCommon
 
             attributes = attributes_data(term)
 
-            %w(name_translations description_translations slug position level term_id parent_external_id external_id).each do |attribute|
-              assert resource_data["attributes"].has_key? attribute
-              assert_equal attributes[attribute], resource_data["attributes"][attribute]
-            end
+            attribute_names = %w(name_translations description_translations slug position level term_id parent_external_id external_id)
+            assert_equal attributes.slice(*attribute_names), resource_data["attributes"].slice(*attribute_names)
           end
         end
 
@@ -191,10 +189,8 @@ module GobiertoCommon
 
             attributes = attributes_data(vocabulary.terms.new)
 
-            %w(name_translations description_translations position level term_id parent_external_id external_id).each do |attribute|
-              assert resource_data["attributes"].has_key? attribute
-              assert_equal attributes[attribute], resource_data["attributes"][attribute]
-            end
+            attribute_names = %w(name_translations description_translations position level term_id parent_external_id external_id)
+            assert_equal attributes.slice(*attribute_names), resource_data["attributes"].slice(*attribute_names)
             assert_nil resource_data["attributes"]["slug"]
           end
         end
@@ -231,10 +227,8 @@ module GobiertoCommon
 
               # attributes
               attributes = attributes_data(new_term)
-              %w(name_translations slug position level term_id parent_external_id external_id).each do |attribute|
-                assert resource_data["attributes"].has_key? attribute
-                assert_equal attributes[attribute], resource_data["attributes"][attribute]
-              end
+              attribute_names = %w(name_translations slug position level term_id parent_external_id external_id)
+              assert_equal attributes.slice(*attribute_names), resource_data["attributes"].slice(*attribute_names)
               assert_nil resource_data["attributes"]["description_translations"]
             end
           end
@@ -280,10 +274,8 @@ module GobiertoCommon
 
               # attributes
               attributes = attributes_data(term)
-              %w(name_translations description_translations slug position level term_id parent_external_id external_id).each do |attribute|
-                assert resource_data["attributes"].has_key? attribute
-                assert_equal attributes[attribute], resource_data["attributes"][attribute]
-              end
+              attribute_names = %w(name_translations description_translations slug position level term_id parent_external_id external_id)
+              assert_equal attributes.slice(*attribute_names), resource_data["attributes"].slice(*attribute_names)
             end
           end
         end

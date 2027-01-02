@@ -31,7 +31,10 @@ module GobiertoAdmin
 
             assert has_css?(".vgl-item", count: widgets) { |widget| widget.rect.width > 200 }
 
-            drag_to_grid find(".dashboards-maker--small-card", text: "HTML")
+            card = find(".dashboards-maker--small-card", text: "HTML")
+            assert_equal "true", card["draggable"]
+
+            drag_to_grid card
             assert has_css?(".vgl-item", count: widgets + 1)
 
             click_button "Save"

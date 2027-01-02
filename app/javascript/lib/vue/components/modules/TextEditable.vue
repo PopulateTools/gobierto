@@ -2,7 +2,7 @@
   <div class="gobierto-text-editable">
     <component
       :is="tag"
-      contenteditable
+      contenteditable="true"
       @input="handleInput"
       @focus="handleFocus"
       @keypress.enter.prevent="handleEnterKey"

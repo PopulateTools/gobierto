@@ -6,6 +6,7 @@
 import { configureCompat } from '@vue/compat/dist/vue.esm-bundler.js';
 
 configureCompat({
+  ATTR_ENUMERATED_COERCION: false,
   ATTR_FALSE_VALUE: false,
   INSTANCE_LISTENERS: false,
   TRANSITION_GROUP_ROOT: false,

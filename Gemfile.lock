@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/PopulateTools/gobierto_budgets_data.git
-  revision: 0add0d19278778d218e2dcab89fb90dc894dcce4
+  revision: 924db4a31aac61da9f306561f0804740a3cbe3d7
   specs:
     gobierto_budgets_data (0.1.0)
       actionpack

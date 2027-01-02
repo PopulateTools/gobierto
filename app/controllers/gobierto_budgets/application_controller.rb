@@ -25,4 +25,11 @@ class GobiertoBudgets::ApplicationController < ApplicationController
   def cache_path
     "#{current_site.cache_key_with_version}/#{current_module}/#{self.controller_name}/#{self.action_name}/#{I18n.locale}"
   end
+
+  # Cached in the module cache, which the budgets import clears
+  def last_year_with_data
+    cache_service.fetch("last_year_with_data") do
+      GobiertoBudgetsData::GobiertoBudgets::SearchEngineConfiguration::Year.last_year_with_data
+    end
+  end
 end

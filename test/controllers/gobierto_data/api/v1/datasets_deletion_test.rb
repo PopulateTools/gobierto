@@ -27,7 +27,12 @@ module GobiertoData
           @dataset = gobierto_data_datasets(:dataset_to_delete)
           @query = gobierto_data_queries(:dataset_to_delete_query_to_delete)
           @visualization = gobierto_data_visualizations(:dataset_to_delete_visualization_to_delete)
-          ::GobiertoData::Connection.execute_query(site, "CREATE TABLE IF NOT EXISTS #{dataset.table_name}()")
+          ::GobiertoData::Connection.execute_query(site, "CREATE TABLE IF NOT EXISTS #{dataset.table_name}()", write: true)
+        end
+
+        def teardown
+          ::GobiertoData::Connection.execute_query(site, "DROP TABLE IF EXISTS #{dataset.table_name}", write: true)
+          super
         end
 
         def exists_table_for_dataset?
@@ -35,7 +40,7 @@ module GobiertoData
         end
 
         # DELETE /api/v1/data/datasets/:dataset-slug
-        def test_delete_dataset_remove_also_visualizations_favourites_queries_gobierto_data_table
+        def test_delete_dataset_removes_also_its_visualizations_favorites_and_queries_and_keeps_its_table
           with(site: site) do
             assert_equal 1, ::GobiertoData::Dataset.where(slug: dataset.slug).count
             assert_equal 1, ::GobiertoData::Query.where(dataset: dataset.id).count
@@ -55,7 +60,7 @@ module GobiertoData
             assert_equal 0, ::GobiertoData::Visualization.where(query_id: query.id).count
             assert_equal 0, ::GobiertoData::Favorite.where(favorited_type: "GobiertoData::Visualization",favorited_id: visualization.id).count
             assert_equal 0, ::GobiertoData::Favorite.where(favorited_type: "GobiertoData::Query",favorited_id: query.id).count
-            refute exists_table_for_dataset?
+            assert exists_table_for_dataset?
           end
         end
 

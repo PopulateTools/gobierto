@@ -106,7 +106,7 @@ gem 'rack-rewrite'
 gem "lograge"
 
 # Gobierto Data query analyzer
-gem "pg_query", "~> 6.2"
+gem "pg_query", "~> 18.1"
 
 # Gems required by Ruby 3
 gem 'rexml'

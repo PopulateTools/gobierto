@@ -449,7 +449,7 @@ GEM
       ast (~> 2.4.1)
       racc
     pg (1.7.1)
-    pg_query (6.2.5)
+    pg_query (18.1.0)
       google-protobuf (>= 4.34.0)
     pg_search (2.4.0)
       activerecord (>= 8.0)
@@ -720,7 +720,7 @@ DEPENDENCIES
   paper_trail (~> 17.1.0)
   paranoia
   pg (~> 1.1)
-  pg_query (~> 6.2)
+  pg_query (~> 18.1)
   pg_search
   prime
   pry

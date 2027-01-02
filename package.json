@@ -41,7 +41,7 @@
     "mitt": "^3.0.1",
     "normalize.css": "^8.0.1",
     "perspective-map": "^1.2.0",
-    "purecss": "^2.2.0",
+    "purecss": "^3",
     "select2": "4.2.0",
     "slickgrid": "^5.9.2",
     "sortablejs": "^1.8.4",

@@ -2577,10 +2577,10 @@ punycode@^2.3.1:
   resolved "https://registry.yarnpkg.com/punycode/-/punycode-2.3.1.tgz#027422e2faec0b25e1549c3e1bd8309b9133b6e5"
   integrity sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==
 
-purecss@^2.2.0:
-  version "2.2.0"
-  resolved "https://registry.yarnpkg.com/purecss/-/purecss-2.2.0.tgz#71249802e1babd562b236cf5d0b75b16f158a421"
-  integrity sha512-jEPrAALLgE+InDARWdPDt0AkZ1Bi0yXxHj4BOwWImq06sGIDe5CagPyS6Z9WGyEgMuZonrrhinInJ80nAHTIUA==
+purecss@^3:
+  version "3.2.0"
+  resolved "https://registry.yarnpkg.com/purecss/-/purecss-3.2.0.tgz#1fd891aab0ac784e9866c4dcb0140ee3b54295c8"
+  integrity sha512-Vx70Toq7U8VGQrF/5O6BjPvgBdw9f7xzo7jwxbeJm1ncJqNFmULmR/eFG0fv/XpZB1Sg6RSZs8k37rPPIuD0Bg==
 
 qified@^0.13.2:
   version "0.13.4"

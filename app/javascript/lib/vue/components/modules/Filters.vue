@@ -11,9 +11,10 @@
       >{{ labelClear }}</span>
     </transition>
 
-    <template
+    <div
       v-for="filter in filters"
       :key="filter.key"
+      :class="{ 'gobierto-filter--hide-dropdown': filter.hideDropdown }"
     >
       <!-- Filter type: calendar -->
       <template v-if="filter.type === 'date'">
@@ -89,7 +90,7 @@
           />
         </Dropdown>
       </template>
-    </template>
+    </div>
   </div>
 </template>
 

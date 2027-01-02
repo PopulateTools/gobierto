@@ -27,14 +27,15 @@ module GobiertoCommon
 
       if has_localized_value?
         localized_value
+      # Before has_vocabulary?, as the columns of a table can have vocabularies
+      elsif table?
+        table_value
       elsif has_vocabulary?
         vocabulary_value
       elsif has_options?
         options_value
       elsif image?
         image_value
-      elsif table?
-        table_value
       else
         plain_text_value
       end

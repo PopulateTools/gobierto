@@ -97,6 +97,13 @@ module GobiertoCommon
       assert_equal expected_rows, decorated_value(table_field, rows)
     end
 
+    def test_table_with_configured_vocabularies_imports_the_rows
+      table_field.options["configuration"]["plugin_configuration"]["vocabulary_ids"] = [animals.id]
+      rows = [{ "date" => "13/11/2023", "name" => "First sub-action" }]
+
+      assert_equal [{ "date" => "2023-11-13", "name" => "First sub-action" }], decorated_value(table_field, rows)
+    end
+
     def test_table_with_invalid_date_raises
       error = assert_raises(PlainCustomFieldValueDecorator::InvalidValue) do
         decorated_value(table_field, [{ "date" => "not a date", "name" => "Sub-action" }])

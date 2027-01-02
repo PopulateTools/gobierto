@@ -7,7 +7,7 @@
       :count="phase.count"
       :budget="money(phase.budget)"
       :projects="phase.items"
-      :is-negative="i > 2"
+      :is-negative="i > 3"
     />
   </div>
 </template>

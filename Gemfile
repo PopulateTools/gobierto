@@ -145,7 +145,7 @@ group :test do
   gem "capybara"
   gem "capybara-email"
   gem "simplecov"
-  gem "simplecov-cobertura", "~> 3.2"
+  gem "simplecov-cobertura", "~> 4.0"
   gem "launchy"
   gem "minitest", "~> 6.1"
   gem "minitest-reporters"

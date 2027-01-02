@@ -4,6 +4,10 @@ ENV["RAILS_ENV"] = "test"
 ENV["DISABLE_DATABASE_ENVIRONMENT_CHECK"] = "1"
 ENV["HOST"] = "www.example.com"
 
+# Before the environment, to measure the files that it loads
+require "simplecov"
+SimpleCov.start if ENV["CI"]
+
 require File.expand_path("../../config/environment", __FILE__)
 require "rails/test_help"
 require "minitest/mock"
@@ -31,8 +35,6 @@ require "minitest/retry"
 require "vcr"
 require "mocha/minitest"
 require "selenium/webdriver"
-require "simplecov"
-require "simplecov-cobertura"
 
 # The paths of the default locale have no prefix, so the routes have to load with
 # the default locale of the application.

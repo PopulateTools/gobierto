@@ -182,7 +182,6 @@ GEM
     declarative (0.0.20)
     declarative-option (0.1.0)
     diff-lcs (2.1.0)
-    docile (1.4.1)
     domain_name (0.7.20261223)
     drb (2.3.2)
     elasticsearch (7.17.11)
@@ -611,15 +610,11 @@ GEM
       actionview (>= 6.1)
       activesupport (>= 6.1)
       railties (>= 6.1)
-    simplecov (0.22.0)
-      docile (~> 1.1)
-      simplecov-html (~> 0.11)
-      simplecov_json_formatter (~> 0.1)
-    simplecov-cobertura (3.2.0)
+    simplecov (1.4.0)
+      prism (>= 1.5, < 3)
+    simplecov-cobertura (4.0.0)
       rexml
-      simplecov (~> 0.19)
-    simplecov-html (0.13.2)
-    simplecov_json_formatter (0.1.4)
+      simplecov (~> 1.0)
     singleton (0.3.0)
     sprockets (4.2.1)
       concurrent-ruby (~> 1.0)
@@ -750,7 +745,7 @@ DEPENDENCIES
   sidekiq (~> 8.1)
   simple_calendar (~> 3.2)
   simplecov
-  simplecov-cobertura (~> 3.2)
+  simplecov-cobertura (~> 4.0)
   sprockets-rails
   spy
   timecop

@@ -14,8 +14,8 @@
       </template>
       <Sidebar
         v-else
-        :active-tab="activeSidebarTab"
         v-bind="attrs"
+        :active-tab="activeSidebarTab"
         @active-tab="activeSidebarTab = $event"
         @update="handleUpdate"
       />

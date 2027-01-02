@@ -24,40 +24,38 @@
         </button>
       </div>
     </div>
-    <template>
+    <div
+      ref="map"
+      class="map-flyto-map"
+    />
+    <div class="container-card">
       <div
-        ref="map"
-        class="map-flyto-map"
-      />
-      <div class="container-card">
-        <div
-          class="container-card-element"
-          @click.stop.prevent="navTo(item)"
-        >
-          <div class="investments-home-main--photo">
-            <img
-              v-if="photoCard"
-              :src="photoCard"
-            >
-          </div>
-          <div class="investments-home-main--data">
-            <a
-              href
-              class="investments-home-main--link"
-              @click.stop.prevent="navTo(item)"
-            >{{ titleCard }}
-            </a>
-          </div>
+        class="container-card-element"
+        @click.stop.prevent="navTo(item)"
+      >
+        <div class="investments-home-main--photo">
+          <img
+            v-if="photoCard"
+            :src="photoCard"
+          >
+        </div>
+        <div class="investments-home-main--data">
+          <a
+            href
+            class="investments-home-main--link"
+            @click.stop.prevent="navTo(item)"
+          >{{ titleCard }}
+          </a>
         </div>
       </div>
-      <div class="container-counter-elements">
-        <div class="container-counter-elements-circle">
-          <span class="counter-elements-text">
-            {{ activeCardId }}
-          </span>
-        </div>
+    </div>
+    <div class="container-counter-elements">
+      <div class="container-counter-elements-circle">
+        <span class="counter-elements-text">
+          {{ activeCardId }}
+        </span>
       </div>
-    </template>
+    </div>
   </div>
 </template>
 <script>

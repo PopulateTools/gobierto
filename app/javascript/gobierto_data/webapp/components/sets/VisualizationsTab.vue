@@ -55,6 +55,7 @@
   </div>
 </template>
 <script>
+import { markRaw } from 'vue';
 import { SkeletonSpinner } from '../../../../lib/vue/components';
 import { VisualizationFactoryMixin } from '../../../lib/factories/visualizations';
 
@@ -66,7 +67,7 @@ import { EventBus } from '../../../lib/event_bus';
 const COMPONENTS = [
   VisualizationsList,
   VisualizationsItem
-];
+].map(component => markRaw(component));
 // const COMPONENTS = [
 //   () => import('./VisualizationsList.vue'),
 //   () => import('./VisualizationsItem.vue')

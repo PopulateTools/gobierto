@@ -16,6 +16,7 @@
 </template>
 
 <script>
+import { markRaw } from 'vue';
 // ESBuild does not work properly with dynamic components
 import TableFirstLevel from './TableFirstLevel.vue';
 import TableSecondLevel from './TableSecondLevel.vue';
@@ -25,7 +26,7 @@ const COMPONENTS_TABLE = [
   TableFirstLevel,
   TableSecondLevel,
   TableItem
-];
+].map(component => markRaw(component));
 
 // const COMPONENTS_TABLE = [
 //   () => import('./TableFirstLevel.vue'),

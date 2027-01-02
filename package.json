@@ -60,12 +60,12 @@
     "wicket": "^1.3.5"
   },
   "devDependencies": {
-    "@eslint/js": "^9.5.0",
+    "@eslint/js": "^10.0.1",
     "@finos/perspective": "0.6.2",
     "@finos/perspective-viewer-datagrid": "0.6.2",
-    "eslint": "^9.5.0",
-    "eslint-plugin-vue": "^9.26.0",
-    "globals": "^15.6.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.14.0",
+    "globals": "^17.15.1",
     "husky": "^9.0.11",
     "jsdom": "^31.3.0",
     "lint-staged": "^17.7.1",
@@ -73,7 +73,8 @@
     "stylelint-config-recommended": "^19.1.0",
     "stylelint-config-standard-scss": "^18.0.0",
     "vite": "^8.4.6",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "vue-eslint-parser": "^10.5.1"
   },
   "scripts": {
     "build": "node esbuild.config.mjs",

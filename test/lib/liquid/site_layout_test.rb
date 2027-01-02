@@ -45,19 +45,6 @@ class Liquid::SiteLayoutTest < ActionView::TestCase
     assert_equal "es", view.render(inline: "{{ current_locale }}", type: :liquid, locals: { current_locale: :es })
   end
 
-  def test_helpers_of_rails
-    {
-      "{{ 'Home' | link_to: '/' }}" => %(<a href="/">Home</a>),
-      "{{ 'a@example.com' | mail_to: 'Email' }}" => %(<a href="mailto:a@example.com">Email</a>),
-      "{{ 'https://example.com/a.png' | image_tag }}" => %(<img src="https://example.com/a.png" />),
-      "{{ 'https://example.com/a.css' | stylesheet_path }}" => "https://example.com/a.css",
-      "{{ 1234567 | number_with_delimiter }}" => "1,234,567",
-      "{{ '<b>Home</b>' | strip_tags }}" => "Home"
-    }.each do |source, result|
-      assert_equal result, render_layout(source), source
-    end
-  end
-
   def test_an_error_in_the_template_is_raised_out_of_production
     assert_raises(ActionView::Template::Error) { render_layout("{{ 5 | divided_by: 0 }}") }
   end

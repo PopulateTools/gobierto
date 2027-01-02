@@ -29,7 +29,6 @@ export default {
   props: {
     resourcesList: {
       type: Array,
-      required: true,
       default: () => []
     }
   },

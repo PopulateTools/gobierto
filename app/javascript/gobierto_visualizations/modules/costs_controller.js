@@ -159,7 +159,7 @@ export class CostsController {
     function groupDataByYear(data, year) {
       //Filter groupData by "sumadatos": https://github.com/PopulateTools/issues/issues/1097
       let dataFilterSum = data.filter(({ sumadatos }) => sumadatos === "");
-      let groupData = [
+      const groupData = [
         ...dataFilterSum
           .reduce((r, o) => {
             const key = o.agrupacio;
@@ -189,9 +189,9 @@ export class CostsController {
           }, new Map())
           .values()
       ];
-      return (groupData = groupData.filter(
+      return groupData.filter(
         ({ agrupacio, any_ }) => agrupacio !== "" && any_ === year
-      ));
+      );
     }
 
     groupDataByYears = groupDataByYears

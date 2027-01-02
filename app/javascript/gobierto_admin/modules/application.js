@@ -190,8 +190,6 @@ function addDatepickerBehaviors() {
           }
         });
       }
-
-      index++;
     });
   }
 }

@@ -50,5 +50,19 @@ module GobiertoPlans
       assert_equal expected.join("\n"), IndicatorDataDecorator.new(plan).csv
     end
 
+    def test_export_plan_to_csv_follows_the_position_of_the_projects
+      plan = gobierto_plans_plans(:multiple_indicators_plan)
+      statistical = gobierto_plans_nodes(:multiple_indicators_plan_statistical_project)
+      opinion = gobierto_plans_nodes(:multiple_indicators_plan_opinion_project)
+
+      [[statistical, opinion], [opinion, statistical]].each do |projects|
+        projects.each_with_index { |project, index| project.update_column(:position, index) }
+
+        exported_ids = CSV.parse(IndicatorDataDecorator.new(plan).csv, headers: true).map { |row| row["Node.external_id"] }.uniq
+
+        assert_equal projects.map(&:external_id), exported_ids
+      end
+    end
+
   end
 end

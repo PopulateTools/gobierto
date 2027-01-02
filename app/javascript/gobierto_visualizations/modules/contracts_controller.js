@@ -160,8 +160,9 @@ export class ContractsController {
   }
 
   setGlobalVariables([contractsData, tendersData]) {
-    let contractsDataMap = this._translate(contractsData, false)
-    let tendersDataMap = this._translate(tendersData, true)
+    // Translates the rows in place
+    this._translate(contractsData, false)
+    this._translate(tendersData, true)
     const sortByField = dateField => {
       return function(a, b) {
         const aDate = a[dateField],
@@ -230,7 +231,7 @@ export class ContractsController {
       };
     };
 
-    contractsDataMap = contractsData.map(({ final_amount_no_taxes = 0, initial_amount_no_taxes = 0, gobierto_start_date, assignee_id, document_number, ...rest }) => {
+    const contractsDataMap = contractsData.map(({ final_amount_no_taxes = 0, initial_amount_no_taxes = 0, gobierto_start_date, assignee_id, document_number, ...rest }) => {
       return {
         final_amount_no_taxes: (final_amount_no_taxes && !Number.isNaN(final_amount_no_taxes)) ? parseFloat(final_amount_no_taxes): 0.0,
         initial_amount_no_taxes: (initial_amount_no_taxes && !Number.isNaN(initial_amount_no_taxes)) ? parseFloat(initial_amount_no_taxes): 0.0,
@@ -244,7 +245,7 @@ export class ContractsController {
       }
     })
 
-    tendersDataMap = tendersData.map(({ initial_amount_no_taxes = 0, submission_date, ...rest }) => {
+    const tendersDataMap = tendersData.map(({ initial_amount_no_taxes = 0, submission_date, ...rest }) => {
 
       return {
         initial_amount_no_taxes: initial_amount_no_taxes ? parseFloat(initial_amount_no_taxes) : 0.0,

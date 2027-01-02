@@ -7,7 +7,7 @@ module GobiertoPlans
 
     def initialize(plan)
       @plan = plan
-      @collection = plan.indicators
+      @collection = sorted_indicators
       @columns = 0
     end
 
@@ -26,6 +26,13 @@ module GobiertoPlans
     end
 
     private
+
+    # Same order as the projects of the plan, and the position of the fields inside each project
+    def sorted_indicators
+      plan.indicators
+          .joins("INNER JOIN #{Node.table_name} ON #{Node.table_name}.id = custom_field_records.item_id AND custom_field_records.item_type = '#{Node.name}'")
+          .order("#{Node.table_name}.position", "#{Node.table_name}.id", "custom_fields.position", "custom_field_records.id")
+    end
 
     def csv_header
       header = %w(Node.Title Node.external_id custom_field)

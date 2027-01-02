@@ -1,4 +1,3 @@
-import 'sticky-kit/dist/sticky-kit.js';
 import {
   VisPopulationPyramid,
   VisRentDistribution,
@@ -121,8 +120,6 @@ $(document).on("turbolinks:load", function() {
 
   new EconomicTaxCard(".economic_tax", cityId).render();
 
-  $(".sections-nav").stick_in_parent();
-
   // Smooth scrolling
   $('.sections-nav a[href*="#"]').on("click", function(e) {
     // prevent default action and bubbling
@@ -131,11 +128,7 @@ $(document).on("turbolinks:load", function() {
     // set target to anchor's "href" attribute
     var target = $(this).attr("href");
     // scroll to each target
-    $(target).velocity("scroll", {
-      duration: 500,
-      offset: 0,
-      easing: "ease-in-out"
-    });
+    $(target)[0].scrollIntoView({ behavior: "smooth" });
   });
 
   // Show dataset info on click

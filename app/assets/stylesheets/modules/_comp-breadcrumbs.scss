@@ -30,6 +30,11 @@
   }
 }
 
+.breadcrumb.stick_ip {
+  position: sticky;
+  top: 0;
+}
+
 .breadcrumb.is_stuck {
   z-index: 10000;
 

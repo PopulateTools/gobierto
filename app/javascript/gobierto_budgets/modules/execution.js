@@ -31,12 +31,6 @@ $(document).on('turbolinks:load', function() {
       vis_expenses_execution.setScales();
       vis_expenses_execution.updateRender();
     }, 250));
-
-    $('.expenses_execution .tooltiped').tipsy({
-      gravity: 's',
-      trigger: 'hover',
-      html: true
-    });
   }
 
   function updateIncome(incomeKind) {
@@ -66,12 +60,6 @@ $(document).on('turbolinks:load', function() {
       vis_expenses_execution.setScales();
       vis_expenses_execution.updateRender();
     }, 250));
-
-    $('.income_execution .tooltiped').tipsy({
-      gravity: 's',
-      trigger: 'hover',
-      html: true
-    });
   }
 
   if ($('body.budgets_execution_index').length) {

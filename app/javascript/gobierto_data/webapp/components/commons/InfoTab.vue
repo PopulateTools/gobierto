@@ -89,6 +89,7 @@
 <script>
 import { formatNumbers } from '../../../../lib/shared';
 import { date } from '../../../../lib/vue/filters';
+import { marked } from 'marked';
 import { tabs } from '../../../lib/router';
 import IconButton from '../commons/Button.vue';
 import DownloadButton from '../commons/DownloadButton.vue';
@@ -96,7 +97,6 @@ import DownloadLink from '../commons/DownloadLink.vue';
 import InfoBlockText from '../commons/InfoBlockText.vue';
 
 //Parse markdown to HTML. Related: https://github.com/PopulateTools/issues/issues/1428#issuecomment-1026617835
-const marked = require('marked');
 
 export default {
   name: "InfoTab",
@@ -164,7 +164,7 @@ export default {
     compiledHTMLMarkdown() {
       /*This method is to remove only the <p>| |</p> and |<br> elements that CodeMirror adds when exporting from the editor. We need to remove them to convert the Markdown tables to HTML correctly.*/
       const descriptionHTML = this.descriptionDataset.replace(/\|<br>|<p>\||\|<\/p>/g, '|');
-      const markdownText = marked(descriptionHTML, {
+      const markdownText = marked.parse(descriptionHTML, {
         sanitize: false,
         tables: true
       })

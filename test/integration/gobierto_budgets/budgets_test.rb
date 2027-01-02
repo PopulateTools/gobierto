@@ -94,6 +94,22 @@ class GobiertoBudgets::BudgetsTest < ActionDispatch::IntegrationTest
     end
   end
 
+  def test_featured_budget_line
+    with(js: true, site: placed_site) do
+      visit @path
+
+      within ".featured_b_l" do
+        assert has_css?("strong", text: /\d€/, count: 2)
+
+        find("h2").execute_script("this.classList.add('first_line')")
+        click_link "Show me another"
+
+        assert has_no_css?("h2.first_line")
+        assert has_css?("strong", text: /\d€/, count: 2)
+      end
+    end
+  end
+
   def test_menu_subsections
     with_each_current_site(placed_site, organization_site) do
       visit @path

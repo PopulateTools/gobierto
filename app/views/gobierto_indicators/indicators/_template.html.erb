@@ -68,7 +68,7 @@
     <div class="item-extrainfo p_h_2 mt3" v-if="type == 'boolean' && model.attributes.links.length > 0">
       <%= t(".more") %>
       <a v-for="item in model.attributes.links" :href="item.link.url" target="_blank">
-        {{ item.link.title }} <i class="fas fa-share-square-o"></i>
+        {{ item.link.title }} <i class="far fa-share-square"></i>
       </a>
     </div>
     <div class="item-extrainfo p_h_2 mt3" v-if="type == 'numeric'">

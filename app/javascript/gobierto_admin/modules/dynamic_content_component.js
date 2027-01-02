@@ -1,6 +1,4 @@
-import Cleave from 'cleave.js'
-import 'geocomplete'
-
+/* global google */
 window.GobiertoAdmin.DynamicContentComponent = (function() {
   function DynamicContentComponent() {}
 
@@ -18,7 +16,6 @@ window.GobiertoAdmin.DynamicContentComponent = (function() {
 
     _handleGeocompleteBehavior(componentWrapper.find("input[data-behavior=geocomplete]"));
     _handleDateType(componentWrapper.find("input[data-type=date]"), componentLocale);
-    _handleCurrencyType(componentWrapper.find("input[data-type=currency]"));
   }
 
   function handleAddChild(wrapper, namespace) {
@@ -181,21 +178,47 @@ window.GobiertoAdmin.DynamicContentComponent = (function() {
     if (selector.data("type") === "date") {
       _handleDateType(selector, locale);
     }
-
-    if (selector.data("type") === "currency") {
-      _handleCurrencyType(selector);
-    }
   }
 
+  // Suggests addresses of Google Maps and saves the coordinates of the chosen one
   function _handleGeocompleteBehavior(selector) {
-    if (!selector.length) {
+    if (!selector.length || selector.data("autocomplete")) {
       return true;
     }
 
-    selector.geocomplete({
-      details: ".content-block-field",
-      detailsAttribute: "data-geo",
+    var fields = selector.closest(".content-block-field");
+    var autocomplete = new google.maps.places.Autocomplete(selector[0], {
+      types: ["geocode"],
       componentRestrictions: { country: "es" }
+    });
+
+    function setCoordinates(place) {
+      fields.find("[data-geo=lat]").val(place.geometry.location.lat());
+      fields.find("[data-geo=lng]").val(place.geometry.location.lng());
+    }
+
+    selector.data("autocomplete", autocomplete);
+
+    // Enter chooses an address, and does not send the form
+    selector.on("keypress", function(e) {
+      if (e.key === "Enter") e.preventDefault();
+    });
+
+    autocomplete.addListener("place_changed", function() {
+      var place = autocomplete.getPlace();
+
+      if (place.geometry) {
+        setCoordinates(place);
+        return;
+      }
+
+      // Enter without choosing any suggestion: the place only has the text
+      new google.maps.Geocoder().geocode({ address: place.name, componentRestrictions: { country: "es" } }, function(results, status) {
+        if (status !== "OK") return;
+
+        selector.val(results[0].formatted_address);
+        setCoordinates(results[0]);
+      });
     });
   }
 
@@ -210,19 +233,6 @@ window.GobiertoAdmin.DynamicContentComponent = (function() {
       onSelect: function onSelect(a, b, instance) {
         $(instance.el).trigger("datepicker-change");
       }
-    });
-  }
-
-  function _handleCurrencyType(selector) {
-    if (!selector.length) {
-      return true;
-    }
-
-    new Cleave(selector, {
-      numeral: true,
-      numeralThousandsGroupStyle: "thousand",
-      numeralDecimalMark: I18n.t('number.currency.format.separator'),
-      delimiter: I18n.t('number.currency.format.delimiter')
     });
   }
 

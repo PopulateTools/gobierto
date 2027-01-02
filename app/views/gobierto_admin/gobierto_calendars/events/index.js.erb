@@ -7,7 +7,7 @@ $('[data-scope]').removeClass('active');
 <% end %>
 
 <% if params[:events_page] %>
-  $('#events').velocity('scroll', { duration: 500 });
+  document.getElementById('events').scrollIntoView({ behavior: 'smooth' });
 <% elsif params[:archived_events_page] %>
-  $('#archived-list').velocity('scroll', { duration: 500 });
+  document.getElementById('archived-list').scrollIntoView({ behavior: 'smooth' });
 <% end %>

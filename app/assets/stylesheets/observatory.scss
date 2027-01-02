@@ -1,3 +1,5 @@
+/* stylelint-disable selector-id-pattern -- The charts have the same ids in the views and the scripts */
+@use "sass:color";
 @import "normalize.css";
 @import "purecss/build/pure-nr";
 @import "purecss/build/grids-responsive";
@@ -20,7 +22,14 @@
 @import 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@100;200;400;700&display=swap';
 
 .gobierto_observatory {
+  // Its content floats: without this it has no height where the menu can stick
+  .graphics {
+    display: flow-root;
+  }
+
   .sections-nav {
+    position: sticky;
+    top: 0;
     float: left;
     z-index: 1;
     font-weight: 600;
@@ -187,7 +196,7 @@
     }
 
     rect:hover {
-      fill: darken(#d52a59, 10%);
+      fill: color.adjust(#d52a59, $lightness: -10%);
     }
   }
 

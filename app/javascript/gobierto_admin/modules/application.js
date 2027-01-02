@@ -3,13 +3,10 @@ import 'devbridge-autocomplete'
 import 'magnific-popup'
 import EasyMDE from 'easymde'
 import { marked } from 'marked'
-import 'sticky-kit/dist/sticky-kit.js'
 import Turbolinks from 'turbolinks'
 import { AUTOCOMPLETE_DEFAULTS } from '../../lib/shared'
 
 $(document).on('turbolinks:load', function() {
-  $(".stick_in_parent").stick_in_parent();
-
   addDatepickerBehaviors();
   initializeDatepickersWithoutBehavior();
 

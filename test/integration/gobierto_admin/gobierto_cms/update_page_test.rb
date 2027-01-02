@@ -104,11 +104,7 @@ module GobiertoAdmin
       end
 
       def test_editor_toolbar_stays_visible_when_scrolling
-        with(site: site, js: true, admin: admin) do
-          window = page.current_window
-          original_size = window.size
-          window.resize_to(1200, 500)
-
+        with(site: site, js: true, admin: admin, window_size: :short) do
           visit edit_admin_cms_page_path(cms_page, collection_id: collection.id)
           assert has_css?(".editor-toolbar")
 
@@ -117,8 +113,6 @@ module GobiertoAdmin
 
           page.execute_script("window.scrollTo(0, 0)")
           assert has_no_css?(".editor-toolbar.is-sticky")
-        ensure
-          window&.resize_to(*original_size)
         end
       end
 

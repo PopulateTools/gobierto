@@ -1,13 +1,12 @@
-import * as flight from 'flightjs'
-
 function limit_length(input, length) {
   if (input === null)
     return "";
   return input.length > length ? input.substring(0, length - 3) + '...' : input
 }
 
-var budgetLineBreadcrumb = flight.component(function(){
-  this.after('initialize', function() {
+class BudgetLineBreadcrumb {
+  constructor(node) {
+    this.$node = $(node);
     this.areaName = this.$node.data('budget-line-area');
     this.state = this.$node.data('budget-line-breadcrumb');
     this.states = this.state.split('/');
@@ -35,9 +34,9 @@ var budgetLineBreadcrumb = flight.component(function(){
         this.renderLevel(level + 2, currentCode);
       }.bind(this));
     }.bind(this));
-  });
+  }
 
-  this.renderLineBreadcrumb = function($el, state, categories){
+  renderLineBreadcrumb($el, state, categories) {
     var html = "";
     var d = new Date();
     if (this.currentYear > d.getFullYear())
@@ -60,9 +59,9 @@ var budgetLineBreadcrumb = flight.component(function(){
       }
     }.bind(this));
     $el.html(html);
-  };
+  }
 
-  this.renderLevel1 = function(categories){
+  renderLevel1(categories) {
     var html = "";
     var $el = $('[data-level="1"] table');
     var selectedItem;
@@ -100,9 +99,9 @@ var budgetLineBreadcrumb = flight.component(function(){
     $el.data('current-code', this.currentKind);
     $el.parent().show();
     this.assignHandlersLevel1();
-  };
+  }
 
-  this.assignHandlersLevel1 = function(){
+  assignHandlersLevel1() {
     var that = this;
     var timeout;
 
@@ -133,9 +132,9 @@ var budgetLineBreadcrumb = flight.component(function(){
         timeout = null;
       }
     });
-  };
+  }
 
-  this.assignHandlers = function(level){
+  assignHandlers(level) {
     var that = this;
     var timeout;
 
@@ -176,9 +175,9 @@ var budgetLineBreadcrumb = flight.component(function(){
         timeout = null;
       }
     });
-  };
+  }
 
-  this.renderLevel = function(level, currentCode, callback){
+  renderLevel(level, currentCode, callback) {
     var url = '/presupuestos/budget_line_descendants/' + this.currentYear + '/' + this.areaName + '/' + this.currentKind + '.json';
     if (level > 2){
       url += '?parent_code=' + currentCode;
@@ -208,9 +207,11 @@ var budgetLineBreadcrumb = flight.component(function(){
       if (!$el.parent().is(':visible'))
         $el.parent().show();
     }
-  };
-});
+  }
+}
 
 $(document).on('turbolinks:load', function() {
-  budgetLineBreadcrumb.attachTo('[data-budget-line-breadcrumb]');
+  $('[data-budget-line-breadcrumb]').each(function() {
+    new BudgetLineBreadcrumb(this);
+  });
 });

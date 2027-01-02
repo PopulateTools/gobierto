@@ -57,6 +57,31 @@ class GobiertoBudgets::BudgetLineIntegrationTest < ActionDispatch::IntegrationTe
     end
   end
 
+  def test_breadcrumb_shows_the_budget_line_when_scrolling
+    with(default_test_context.merge(window_size: :short)) do
+      visit @path
+
+      within first(".breadcrumb .bread_links") do
+        assert has_link?("In what")
+        assert has_no_content?("Personal expenses (custom, translated)")
+      end
+
+      page.execute_script("window.scrollTo(0, 600)")
+
+      within first(".breadcrumb .bread_links") do
+        assert has_content?("Personal expenses (custom, translated)")
+      end
+      assert_equal 0, page.evaluate_script("document.querySelector('.breadcrumb').getBoundingClientRect().top").round
+
+      page.execute_script("window.scrollTo(0, 0)")
+
+      within first(".breadcrumb .bread_links") do
+        assert has_no_content?("Personal expenses (custom, translated)")
+        assert has_link?("In what")
+      end
+    end
+  end
+
   def test_metric_boxes
     budget_line_attrs = { organization_id: placed_site.organization_id, population: 10 }
     amount = 150

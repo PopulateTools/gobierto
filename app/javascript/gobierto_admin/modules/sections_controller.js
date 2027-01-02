@@ -1,4 +1,5 @@
 import 'jqtree';
+import { hideTooltip } from '../../lib/commons/modules/tooltip';
 
 window.GobiertoAdmin.SectionsController = (function() {
   function SectionsController() {}
@@ -74,7 +75,7 @@ window.GobiertoAdmin.SectionsController = (function() {
         if (node) {
           // Display the node name
           $tree.tree('removeNode', node);
-          $(".tipsy").remove()
+          hideTooltip()
         }
 
         $.ajax({
